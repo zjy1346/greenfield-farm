@@ -67,6 +67,6 @@ createServer((request, response) => {
     'cache-control': 'no-store',
   });
   createReadStream(file).pipe(response);
-}).listen(port, '127.0.0.1', () => {
+}).listen(port, process.env.EMBERBROOK_HOST ?? '127.0.0.1', () => {
   console.log(`game/ is on http://localhost:${port}`);
 });
