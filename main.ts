@@ -81,6 +81,13 @@ console.log(`🎨 v3 art direction: ${ART_DIRECTION}.`);
 // fishing, a farm cat companion, and six earnable deeds.
 export const SKILL_COUNT = 7;
 console.log(`🎓 v4: ${SKILL_COUNT} skills in the shop, market days, morning events, fishing, a cat.`);
+// v5: the kitchen (four two-crop recipes), Old Marta the neighbour
+// (daily seed gift, rotating advice), festival day (day 10, prices
+// doubled, bunting), crows and a buyable scarecrow, mystery seeds,
+// a 12-crop almanac collection, petting the cat, butterflies, hover
+// growth rings with days-left labels, and a Photo button that saves
+// a PNG of your farm.
+console.log('🍳 v5: kitchen recipes, Old Marta, festival day, crows, almanac, photo mode.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
