@@ -2,13 +2,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { build } from 'esbuild';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
-const [html, css, game, ui, guide, journal, renderer, ...fonts] = await Promise.all([
+const [html, css, game, ui, guide, journal, cookbook, renderer, ...fonts] = await Promise.all([
   read('./src/page.html'),
   read('./src/style.css'),
   read('./src/game.js'),
   read('./src/ui.js'),
   read('./src/field-guide.js'),
   read('./src/valley-journal.js'),
+  read('./src/valley-recipes.js'),
   build({
     entryPoints: ['src/world.js'],
     bundle: true,
@@ -35,6 +36,6 @@ const page = html
   .replace('<!-- STYLE -->', () => `<style>\n${fonts.join('\n')}\n${css}\n</style>`)
   .replace('<!-- GAME -->', () => inline(game))
   .replace('<!-- WORLD -->', () => inline(`/*\n${threeLicense.trim()}\n*/\n${engine}`))
-  .replace('<!-- UI -->', () => inline(ui + '\n' + guide + '\n' + journal));
+  .replace('<!-- UI -->', () => inline(ui + '\n' + guide + '\n' + journal + '\n' + cookbook));
 await writeFile(new URL('./game/index.html', import.meta.url), page);
 console.log(`Built offline game/index.html (${Buffer.byteLength(page).toLocaleString('en-US')} bytes)`);
