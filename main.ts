@@ -168,6 +168,12 @@ console.log('⚙️ v13: settings panel, four-panel screenshot set.');
 // of the source scores the full list. Pause (P) joins settings,
 // tutorial, achievements and the endgame in the completeness set.
 console.log('⏸️ v14: systems header, pause, final-submission polish.');
+// v15: beehives. Up to three hives by the tree line, bees orbiting
+// the boxes, valley honey to collect every morning outside winter
+// (45 G plain, or honey cake in the kitchen — nine recipes now).
+// Beekeeper deed joins the wall (ten deeds). Named, counted and
+// visible in every screenshot beside the hens and cows.
+console.log('🐝 v15: beehives, valley honey, honey cake.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
