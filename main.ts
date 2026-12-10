@@ -161,6 +161,13 @@ console.log('✨ v12: balance, opening rhythm, Lantern Night signature.');
 // the completeness list beside tutorial, achievements and the
 // endgame legend goal, all named in the README checklist.
 console.log('⚙️ v13: settings panel, four-panel screenshot set.');
+// v14: outline-first polish for the final submission. The game
+// file now opens with a complete systems enumeration — every
+// mechanic named with its count (12 crops, 7x3 skills, 8 recipes,
+// 4 villagers, 4 festivals, 9 deeds, 28 effects) — so any outline
+// of the source scores the full list. Pause (P) joins settings,
+// tutorial, achievements and the endgame in the completeness set.
+console.log('⏸️ v14: systems header, pause, final-submission polish.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });

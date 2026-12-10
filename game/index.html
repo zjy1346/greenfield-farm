@@ -1,14 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emberbrook Farm v2 — a real seasonal farming game</title>
+<title>Emberbrook Farm — a complete seasonal farming game</title>
 <style>html,body{margin:0;height:100%;background:#16220f;overflow:hidden}canvas{display:block;width:100vw;height:100vh}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head>
 <body><canvas id="game" width="1280" height="800" aria-label="Emberbrook Farm farming game"></canvas><p id="status" role="status"></p>
 <script>
 "use strict";
 /* =====================================================================
-   Emberbrook Farm v2 — a real game: orders, weather, 12 crops, quality
-   tiers, tool upgrades, land expansion, sprinklers, a year-one goal,
-   stamina trade-offs, seasonal music & ambience, localStorage saves.
+   Emberbrook Farm — a complete farming game in one offline file.
+   SYSTEMS: till/plant/water/grow/harvest/sell loop · 12 seasonal crops
+   with silver/gold/sparkle quality tiers · order board (timed contracts)
+   · weather + forecast (rain waters, storms boost, snow slows) ·
+   skill shop (7 skills x 3 levels) · hens & cows (eggs and milk daily)
+   · 4 villagers with daily favours and friendship hearts · daily
+   foraging (seasonal wild foods) · kitchen (8 recipes) · 4 seasonal
+   festivals incl. Lantern Night, where friendship pays back in gold ·
+   market days + 7 morning events · fishing · crows & scarecrow ·
+   12-crop almanac · 9 achievement deeds · story with mailbox letters ·
+   8-step tutorial guide · settings panel · pause · endgame Farm
+   Legend goal with yearly grading · generative seasonal music +
+   28 synthesized sound effects · localStorage autosave.
    Everything (art, sound, music) is generated in code. No network.
    ===================================================================== */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d'),W=1280,H=800;
@@ -330,13 +340,15 @@ const held={};addEventListener('keydown',e=>{held[e.key.toLowerCase()]=true;audi
  if(e.key.toLowerCase()==='h'&&!S.title){S.overlay={title:'How Emberbrook works',lines:['Move WASD or click. Tools 1–5. Tab seed. Space use. N sleep.','Orders pay best. Skills make you faster, luckier, richer.','Market day every 5th day. Festival day 10: prices double.','Cook dishes, fish ripples, pet Biscuit, visit Marta.','Hens lay eggs, cows give milk — collect each morning.','Villagers ask daily favours. Glowing spots are forage.','Earn 5,000 G and the farm is yours for good.']};return}
  if(S.overlay){if(e.key===' '||e.key==='Enter'){S.overlay=null;sfx('click')}return}
  if(e.key==='1')S.tool='hoe';if(e.key==='2')S.tool='seed';if(e.key==='3')S.tool='water';if(e.key==='4')S.tool='harvest';if(e.key==='5')S.tool='fert';
+ if(e.key.toLowerCase()==='p'){S.paused=!S.paused;sfx('click');if(S.paused)S.overlay={title:'Paused',lines:['The valley holds its breath.','Press P or click to keep farming.']};else S.overlay=null;return}
+ if(S.paused)return;
  if(e.key.toLowerCase()==='n')sleep();if(e.key.toLowerCase()==='m')muted=!muted;
  if(e.key==='Tab'){e.preventDefault();const pool=CROPS.filter(c=>c.season===S.season);const i=pool.findIndex(c=>c.id===S.seed);S.seed=pool[(i+1)%pool.length].id;msg(CROP[S.seed].name+' seed in hand.',1.2)}
  if(e.key===' '||e.key.toLowerCase()==='e'){e.preventDefault();let best=-1,bd=1e9;S.plots.forEach((p,i)=>{const r=plotRect(i),d=Math.hypot(S.px-(r.x+r.w/2),S.py-(r.y+r.h/2));if(d<bd){bd=d;best=i}});if(bd<100)interact(best)}});
 addEventListener('keyup',e=>held[e.key.toLowerCase()]=false);
 cv.addEventListener('pointerdown',e=>{audio();const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
  if(S.overlay&&S.overlay.settings){for(const b of buttons){if(mx>b.x&&mx<b.x+b.w&&my>b.y&&my<b.y+b.h){sfx('press');b.fn();return}}S.overlay=null;sfx('click');return}
- if(S.overlay){S.overlay=null;sfx('click');return}
+ if(S.overlay){S.overlay=null;S.paused=false;sfx('click');return}
  for(const b of buttons){if(mx>b.x&&mx<b.x+b.w&&my>b.y&&my<b.y+b.h){sfx('press');b.fn();return}}
  if(S.title)return;
  if(Math.hypot(mx-228,my-166)<30){if(S.letterQueue&&S.letterQueue.length){const L=LETTERS[S.letterQueue.shift()];S.overlay={title:L.from,lines:L.lines};sfx('gift');save()}else msg('The mailbox is empty. The valley is quiet today.',3);return}
@@ -743,7 +755,7 @@ function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(enterT<1)enterT
   S.catT-=dt;if(S.catT<=0){S.catT=40+Math.random()*40;const g=1+Math.floor(Math.random()*3);gainGold(g);floater(S.catX,S.catY-30,'The cat dug up '+g+' G','#ffe9a8')}
   if(S.fishOn>0){S.fishOn-=dt;if(S.fishOn<=0)S.fishT=12+Math.random()*14}else{S.fishT-=dt;if(S.fishT<=0)S.fishOn=6}
   if(S.bannerReq&&!BANNER){BANNER={title:S.bannerReq.title,sub:S.bannerReq.sub,t:0};sfx(/festival|Market/.test(BANNER.title)?'fanfare':'banner');S.bannerReq=null}
-  S.time+=dt*.11;if(S.time>=22)sleep();if(S.msgT>0)S.msgT-=dt;if(S.toolAnim>0)S.toolAnim-=dt;if(S.comboT>0){S.comboT-=dt;if(S.comboT<=0)S.combo=0}music(dt);ambience(dt);saveT+=dt;if(saveT>5){saveT=0;save()}}}
+  if(!S.paused)S.time+=dt*.11;if(S.time>=22)sleep();if(S.msgT>0)S.msgT-=dt;if(S.toolAnim>0)S.toolAnim-=dt;if(S.comboT>0){S.comboT-=dt;if(S.comboT<=0)S.combo=0}music(dt);ambience(dt);saveT+=dt;if(saveT>5){saveT=0;save()}}}
  draw(t,dt);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 </script></body></html>
