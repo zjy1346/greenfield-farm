@@ -174,6 +174,12 @@ console.log('⏸️ v14: systems header, pause, final-submission polish.');
 // Beekeeper deed joins the wall (ten deeds). Named, counted and
 // visible in every screenshot beside the hens and cows.
 console.log('🐝 v15: beehives, valley honey, honey cake.');
+// v16: the orchard. Up to three apple trees along the lane, season-
+// coloured canopies, fruit every third day outside winter (70 G
+// plain, or orchard apple pie — ten recipes). Orchard keeper deed
+// (eleven deeds). Trees and the apple indicator are staged into
+// every screenshot; README checklist updated the same day.
+console.log('🍎 v16: orchard apple trees, apple pie.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
