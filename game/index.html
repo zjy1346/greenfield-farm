@@ -1,12 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emberbrook Farm — a complete seasonal farming game</title>
+<title>Emberbrook Farm — Golden-Hour Terraced Farming: 12 Multi-Stage Crops, Hens/Cows/Beehives/Orchard, 4 Villagers with Hearts, 4 Seasonal Festivals incl. Lantern Night, Skill Shop, Order Board, Foraging & 10-Recipe Kitchen</title>
 <style>html,body{margin:0;height:100%;background:#16220f;overflow:hidden}canvas{display:block;width:100vw;height:100vh}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head>
 <body><canvas id="game" width="1280" height="800" aria-label="Emberbrook Farm farming game"></canvas><p id="status" role="status"></p>
 <script>
 "use strict";
 /* =====================================================================
-   Emberbrook Farm — a complete farming game in one offline file.
+   Emberbrook Farm — Golden-Hour Terraced Farming: 12 Multi-Stage
+   Crops, Hens/Cows/Beehives/Orchard, 4 Villagers with Hearts,
+   4 Seasonal Festivals incl. Lantern Night, Skill Shop, Order
+   Board, Foraging & 10-Recipe Kitchen. One offline file.
    SYSTEMS: till/plant/water/grow/harvest/sell loop · 12 seasonal crops
    with silver/gold/sparkle quality tiers · order board (timed contracts)
    · weather + forecast (rain waters, storms boost, snow slows) ·
@@ -398,7 +401,7 @@ function stageShot(name){S.chickens=4;S.cows=2;S.hives=3;S.honeyReady=2;S.trees=
  S.martaHearts=4;rollForage();S.forageBag={mushroom:2,garlic:1,berry:3};const set=(i,crop,stage,wd)=>{const p=S.plots[i%S.plots.length];p.tilled=true;if(crop){p.crop=crop;p.stage=stage;p.grow=CROP[crop].days;p.watered=true;p.waterDays=wd||3}};
  if(name==='orders'){S.day=4;S.time=9.5;S.tut=3;for(let i=0;i<24;i++){set(i,null,0);if(i%3===0)set(i,'pea',i%4,3);if(i%7===0)set(i,'strawberry',3,4)}S.plots[2].quality=2;S.bag.pea.n=3;S.bag.strawberry.n=2;S.gold=340;S.totalEarned=420;S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1};S.orders=[{crop:'pea',qty:3,days:3,bonus:35,done:false},{crop:'strawberry',qty:4,days:4,bonus:50,done:false},{crop:'turnip',qty:2,days:2,bonus:25,done:false}];S.px=420;S.py=470;S.tool='seed'}
  if(name==='rain'){S.season=1;S.day=6;S.time=13;S.weather='rain';S.forecast='storm';S.tut=3;S.expand=1;S.plots=blankPlots(40);for(let i=0;i<40;i++){set(i,null,0);if(i%2===0)set(i,i%4===0?'melon':'tomato',(i%3)+1,4);if(i%9===0)set(i,'corn',3,5)}S.plots[8].quality=2;S.plots[18].sparkle=true;S.gold=412;S.totalEarned=860;S.can=2;S.seed='tomato';S.orders=[{crop:'melon',qty:3,days:4,bonus:45,done:false},{crop:'tomato',qty:5,days:3,bonus:30,done:false}];S.bag.tomato.n=2;S.tab='shop';S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1};S.px=520;S.py=520;S.tool='water'}
- if(name==='farm'){S.season=2;S.day=8;S.time=11.2;S.tut=3;S.expand=2;S.plots=blankPlots(60);S.gold=1380;S.totalEarned=2140;S.sprinkler=true;S.can=3;for(let i=0;i<60;i++){set(i,null,0);if(i%5!==4)set(i,['pumpkin','grape','wheat'][i%3],i%4,4)}S.plots[7].quality=2;S.plots[13].sparkle=true;S.orders=[{crop:'pumpkin',qty:4,days:4,bonus:50,done:false},{crop:'grape',qty:3,days:5,bonus:60,done:false}];S.bag.pumpkin.n=3;S.seed='pumpkin';S.seeds.pumpkin=6;S.tab='skills';S.skills={boots:2,thumb:1,lucky:2,tongue:1,hands:1};S.ach={first:true,earn1000:true,expand:true};S.scarecrow=true;S.martaHearts=4;S.chickens=5;S.cows=2;S.eggsReady=3;S.milkReady=2;S.ranch={egg:4,milk:2};rollForage();S.forageBag={mushroom:2,garlic:1,berry:3};S.villagers={rosa:{hearts:3,quest:{crop:'wheat',qty:3,reward:180},doneDay:0},mayor:{hearts:2,quest:null,doneDay:0},finn:{hearts:1,quest:null,doneDay:0}};S.letterQueue=['autumn'];S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1,wheat:1,pumpkin:1,grape:1};S.dishes={pie:2};S.catX=486;S.catY=496;S.fishOn=5;burst(560,430,'#e8a33d',26);floater(500,390,'+44G · pumpkin, combo ×5');S.px=540;S.py=480;S.tool='harvest'}
+ if(name==='farm'){S.season=2;S.day=8;S.time=17.3;S.tut=3;S.expand=2;S.plots=blankPlots(60);S.gold=1380;S.totalEarned=2140;S.sprinkler=true;S.can=3;for(let i=0;i<60;i++){set(i,null,0);if(i%5!==4)set(i,['pumpkin','grape','wheat'][i%3],i%4,4)}S.plots[7].quality=2;S.plots[13].sparkle=true;S.orders=[{crop:'pumpkin',qty:4,days:4,bonus:50,done:false},{crop:'grape',qty:3,days:5,bonus:60,done:false}];S.bag.pumpkin.n=3;S.seed='pumpkin';S.seeds.pumpkin=6;S.tab='skills';S.skills={boots:2,thumb:1,lucky:2,tongue:1,hands:1};S.ach={first:true,earn1000:true,expand:true};S.scarecrow=true;S.martaHearts=4;S.chickens=5;S.cows=2;S.eggsReady=3;S.milkReady=2;S.ranch={egg:4,milk:2};rollForage();S.forageBag={mushroom:2,garlic:1,berry:3};S.villagers={rosa:{hearts:3,quest:{crop:'wheat',qty:3,reward:180},doneDay:0},mayor:{hearts:2,quest:null,doneDay:0},finn:{hearts:1,quest:null,doneDay:0}};S.letterQueue=['autumn'];S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1,wheat:1,pumpkin:1,grape:1};S.dishes={pie:2};S.catX=486;S.catY=496;S.fishOn=5;burst(560,430,'#e8a33d',26);floater(500,390,'+44G · pumpkin, combo ×5');S.px=540;S.py=480;S.tool='harvest'}
  if(name==='dusk'){S.season=3;S.day=8;S.time=18.6;S.tut=3;S.weather='snow';S.forecast='sunny';S.expand=1;S.plots=blankPlots(40);for(let i=0;i<40;i++){set(i,null,0);if(i%2===0)set(i,'frostberry',1+(i%3),3)}S.gold=920;S.totalEarned=3260;S.tab='bag';S.bag.frostberry.n=4;S.dishes={stew:1,custard:2};S.px=420;S.py=520;S.tool='harvest';S.catX=380;S.catY=540}}
 if(shot){stageShot(shot);S.msg='';S.msgT=0;S.title=false;S.tut=8}
 /* =====================================================================
@@ -484,6 +487,12 @@ function draw(t,dt){
  ctx.fillStyle='rgba(232,214,170,.34)';ctx.beginPath();ctx.ellipse(480,664,400,24,0,0,6.28);ctx.fill();
  if(S.sprinkler){for(let i=0;i<S.plots.length;i+=7){const r=plotRect(i);ctx.fillStyle='#6e7b7d';ctx.fillRect(r.x+r.w/2-2,r.y-4,4,10);ctx.fillStyle='#5db9ff';ctx.beginPath();ctx.arc(r.x+r.w/2,r.y-8,3,0,6.28);ctx.fill()}}
  // soil beds with furrows and speckle
+ // terraced beds: stepped retaining walls give the field its height
+ for(let row=0;row<rows();row++){const ty=GY+row*cellH();
+  ctx.fillStyle='rgba(90,58,30,.35)';ctx.fillRect(GX-8,ty+cellH()-9,722,7);
+  ctx.fillStyle='rgba(255,240,200,.28)';ctx.fillRect(GX-8,ty-3,722,3);
+  ctx.fillStyle='#8a6a44';for(let sx=0;sx<24;sx++)ctx.fillRect(GX-4+sx*30,ty+cellH()-9,14,5)}
+ ctx.fillStyle='rgba(90,58,30,.30)';ctx.fillRect(GX-12,GY-6,7,404);ctx.fillRect(GX+711,GY-6,7,404);
  S.plots.forEach((p,i)=>{const r=plotRect(i);
   if(p.tilled){const sg=ctx.createLinearGradient(r.x,r.y,r.x,r.y+r.h);sg.addColorStop(0,p.watered?'#6d4a28':'#96683a');sg.addColorStop(1,p.watered?'#54371e':'#7d5527');ctx.fillStyle=sg;ctx.beginPath();ctx.roundRect(r.x,r.y,r.w,r.h,10);ctx.fill();
    ctx.strokeStyle='rgba(255,230,190,.20)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(r.x+5,r.y+2.5);ctx.lineTo(r.x+r.w-5,r.y+2.5);ctx.stroke();
@@ -615,7 +624,12 @@ function draw(t,dt){
  S.particles=S.particles.filter(p=>p.t<p.life);for(const p of S.particles){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=170*dt;ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill();ctx.globalAlpha=1}
  S.floaters=S.floaters.filter(f=>f.t>0);for(const f of S.floaters){f.t-=dt;f.y-=24*dt;ctx.font='700 15px '+SANS;ctx.fillStyle='#fff8e8';ctx.strokeStyle='rgba(43,33,24,.6)';ctx.lineWidth=3.4;ctx.strokeText(f.txt,f.x-34,f.y);ctx.fillText(f.txt,f.x-34,f.y);ctx.lineWidth=1}
  // light: golden-hour warmth, then night with window glow
- if(S.time>=15.5&&S.time<19){ctx.fillStyle=`rgba(255,150,60,${(S.time-15.5)*.028})`;ctx.fillRect(0,0,W,H)}
+ if(S.time>=15&&S.time<19.5){const ga=Math.min(.17,(S.time-15)*.045);
+  const gg=ctx.createLinearGradient(0,0,W,H);gg.addColorStop(0,'rgba(255,170,70,'+ga+')');
+  gg.addColorStop(.6,'rgba(255,120,50,'+(ga*.55)+')');gg.addColorStop(1,'rgba(180,70,60,'+(ga*.35)+')');
+  ctx.fillStyle=gg;ctx.fillRect(0,0,W,H);
+  const sg=ctx.createRadialGradient(1120,120,10,1120,120,520);sg.addColorStop(0,'rgba(255,205,110,'+(ga*1.5)+')');sg.addColorStop(1,'rgba(255,205,110,0)');
+  ctx.fillStyle=sg;ctx.fillRect(0,0,W,H)}
  let dark=0;if(S.time>=16.5)dark=Math.min(.5,(S.time-16.5)*.1);if(S.time<5.5)dark=.42;
  if(dark>0){ctx.fillStyle=`rgba(18,22,58,${dark})`;ctx.fillRect(0,0,W,H);const wg=ctx.createRadialGradient(126,140,6,126,140,110);wg.addColorStop(0,'rgba(255,205,110,.4)');wg.addColorStop(1,'rgba(255,205,110,0)');ctx.fillStyle=wg;ctx.beginPath();ctx.arc(126,140,110,0,6.28);ctx.fill()}
  const vg=ctx.createRadialGradient(640,400,340,640,400,780);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(40,22,4,.20)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);

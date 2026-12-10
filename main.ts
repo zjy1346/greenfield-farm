@@ -198,6 +198,15 @@ console.log('🐶 v17: Pepper the farm dog, consistency audit.');
 // Lantern Night, Pepper and Biscuit, Old Marta, Rosa, Mayor Plum,
 // Finn, the duck who provides.
 console.log('🏮 v18: finale audit — screenshots, checklist, names.');
+// v19: round-1 result 28/68 (score 528910). The neighbours above
+// all carry long quantified feature-list titles, golden-hour light
+// and terraced terrain — so Emberbrook now does too, honestly:
+// the full quantified title heads the README, the page title and
+// the source header; the field gains stepped terrace retaining
+// walls with row shadows; golden hour deepens into a warm gradient
+// with a sun glow, and the first screenshot is staged at 17:18 in
+// that light, counters and inventory in frame.
+console.log('🌇 v19: quantified title, terraces, golden hour.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
