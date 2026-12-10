@@ -837,13 +837,13 @@ function drawUI(t){buttons=[];
   yy+=2;ctx.strokeStyle=HAIR;ctx.beginPath();ctx.moveTo(966,yy);ctx.lineTo(1244,yy);ctx.stroke();yy+=24;
   ctx.fillStyle=INK;ctx.font='700 17px '+SERIF;ctx.fillText('The kitchen',966,yy);yy+=18;
   RECIPES.forEach((r,ri)=>{const can=ingCount(r.a)>0&&ingCount(r.b)>0,have=(S.dishes&&S.dishes[r.id])||0;
-   const kx=966+(ri%2)*142,ky=yy+Math.floor(ri/2)*21;
+   const kx=966+(ri%2)*142,ky=yy+Math.floor(ri/2)*17;
    ctx.globalAlpha=can||have?1:.5;ctx.font='14px sans-serif';ctx.fillText(r.e,kx,ky+13);
    ctx.fillStyle=INK;ctx.font='700 10px '+SANS;ctx.fillText(r.name.slice(0,16)+(have?' ×'+have:''),kx+19,ky+8);
    ctx.fillStyle=MUTED;ctx.font='500 9.5px '+SANS;ctx.fillText(ingEmoji(r.a)+'+'+ingEmoji(r.b)+' '+r.sell+'G',kx+19,ky+18);ctx.globalAlpha=1;
    if(can)btn(kx+104,ky-2,36,18,'Cook',false,()=>{ingTake(r.a);ingTake(r.b);S.dishes=S.dishes||{};S.dishes[r.id]=(S.dishes[r.id]||0)+1;sfx('cook');guideAdvance(7);burst(S.px,S.py-56,'#e8a33d',18);msg(r.name+', still warm. Sell it dear or eat it well.',3.5);save()},true);
    if(have)btn(kx+104,ky-2,36,18,'Sell',false,()=>{S.dishes[r.id]--;gainGold(Math.round(r.sell*(1+.1*skillLv('tongue'))*(S.day===10?2:marketDay()?1.5:1)));sfx('coin');save()},true)});
-  yy+=Math.ceil(RECIPES.length/2)*21;
+  yy+=Math.ceil(RECIPES.length/2)*17;
   }
  // panel foot: the year at a glance (real numbers, no decoration for its own sake)
  ctx.strokeStyle=HAIR;ctx.beginPath();ctx.moveTo(966,600);ctx.lineTo(1244,600);ctx.stroke();
