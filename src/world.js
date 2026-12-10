@@ -728,6 +728,604 @@ export function createValley(canvas, app) {
   const {mat:water,clock}=waterMaterial('#3d9893');
   const {mat:fall,clock:fallClock}=waterMaterial('#81beba');
   const backdrop=group(scene), field=group(scene), plotModels=group(scene), objects=group(scene);
+
+  // ---- v37 fine modelling pass (build session, authored) ----
+  // A denser, more hand-placed valley: market stalls, drying racks,
+  // stone lanterns, flower borders, crates and barrels, signposts,
+  // bird houses, hay bales, laundry lines, a greenhouse, a well,
+  // stepping-stone paths, mushroom rings and festival bunting.
+  // Everything is placed from the tables below so the scene reads
+  // as a lived-in farm at thumbnail size, not an empty diorama.
+  const detail=group(scene);
+  const woodDark='#5d3d20', woodMid='#8b563b', woodPale='#c7a367';
+  const cream='#f3e6c8', terracotta='#b85c38', sage='#7d9b6a';
+  const brass='#c9973f', iron='#4a4a52', rope='#b9a888';
+
+  function crate(x,z,ry,fill){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    block(g,woodMid,0,.26,0,.72,.52,.72);
+    block(g,woodDark,0,.52,0,.78,.07,.78);
+    block(g,woodDark,0,.05,0,.78,.07,.78);
+    for(const s of [-1,1]){
+      block(g,woodDark,s*.36,.26,0,.06,.5,.74);
+      block(g,woodDark,0,.26,s*.36,.74,.5,.06);
+    }
+    if(fill) for(let i=0;i<5;i++)
+      ball(g,fill,-.2+(i%3)*.2,.6,-.14+Math.floor(i/3)*.28,.13,.12,.13);
+    return g;
+  }
+  function barrel(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    model(g,taperGeo,woodMid,0,.42,0,.34,.84,.34);
+    model(g,tubeGeo,iron,0,.68,0,.355,.06,.355);
+    model(g,tubeGeo,iron,0,.2,0,.345,.06,.345);
+    model(g,tubeGeo,woodPale,0,.85,0,.3,.04,.3);
+    return g;
+  }
+  function stoneLantern(x,z,h){
+    const g=group(detail,x,0,z);
+    block(g,'#8a8578',0,.09,0,.42,.18,.42);
+    model(g,tubeGeo,'#9b9587',0,h*.42,0,.11,h*.62,.11);
+    block(g,'#a8a294',0,h*.78,0,.4,.09,.4);
+    block(g,'#ffcf76',0,h*.92,0,.26,.2,.26);
+    model(g,coneGeo,'#7d786c',0,h*1.12,0,.36,.26,.36);
+    ball(g,'#6d685c',0,h*1.3,0,.07,.07,.07);
+    return g;
+  }
+  function signpost(x,z,ry,boards){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    model(g,tubeGeo,woodDark,0,.85,0,.07,1.7,.07);
+    boards.forEach((b,i)=>{
+      const y=1.55-i*.34;
+      block(g,woodPale,b[1]*.34,y,0,.78,.24,.05);
+      block(g,woodDark,b[1]*.34,y,.035,.6,.05,.02);
+      ball(g,brass,b[1]*.66,y,0,.045,.045,.045);
+    });
+    ball(g,terracotta,0,1.78,0,.09,.09,.09);
+    return g;
+  }
+  function marketStall(x,z,ry,awning,goods){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    for(const sx of [-1,1]) for(const sz of [-1,1])
+      model(g,tubeGeo,woodDark,sx*1.05,1.05,sz*.62,.06,2.1,.06);
+    block(g,woodMid,0,.78,0,2.3,.1,1.35);
+    block(g,woodDark,0,.4,.6,2.3,.68,.08);
+    for(let i=0;i<6;i++)
+      block(g,i%2?cream:awning,-1.05+i*.42,2.28,.08,.42,.06,1.7)
+        .rotation.x=.32;
+    goods.forEach((c,i)=>{
+      const gx=-.85+(i%4)*.56, gz=i<4?-.28:.3;
+      block(g,woodPale,gx,.9,gz,.44,.14,.44);
+      for(let j=0;j<4;j++)
+        ball(g,c,gx-.1+(j%2)*.2,1.04,gz-.1+Math.floor(j/2)*.2,.1,.1,.1);
+    });
+    model(g,tubeGeo,brass,0,2.62,0,.03,.5,.03);
+    model(g,coneGeo,awning,.16,2.78,0,.3,.34,.05).rotation.z=-1.2;
+    return g;
+  }
+  function dryingRack(x,z,ry,clothes){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    for(const s of [-1,1]){
+      model(g,tubeGeo,woodDark,s*1.15,.8,0,.055,1.6,.055);
+      block(g,woodDark,s*1.15,.05,0,.4,.08,.4);
+    }
+    beam(g,rope,new Vector3(-1.15,1.55,0),new Vector3(1.15,1.5,0),.025,tubeGeo,false);
+    clothes.forEach((c,i)=>{
+      const cx=-.85+i*.55;
+      block(g,c,cx,1.18,0,.44,.66,.03);
+      block(g,'#ffffff',cx-.14,1.53,0,.05,.09,.05);
+      block(g,'#ffffff',cx+.14,1.53,0,.05,.09,.05);
+    });
+    return g;
+  }
+  function hayBale(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    const bale=model(g,tubeGeo,'#dfbc62',0,.46,0,.46,.92,.46);
+    bale.rotation.z=Math.PI/2;
+    for(const s of [-.28,0,.28]){
+      const band=model(g,tubeGeo,'#b98d3e',s,.46,0,.475,.05,.475);
+      band.rotation.z=Math.PI/2;
+    }
+    return g;
+  }
+  function birdHouse(x,z,ry,paint){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    model(g,tubeGeo,woodDark,0,.9,0,.06,1.8,.06);
+    block(g,paint,0,2.05,0,.52,.62,.52);
+    model(g,coneGeo,terracotta,0,2.55,0,.46,.4,.46);
+    ball(g,'#2b2118',0,2.14,.27,.09,.09,.04);
+    model(g,tubeGeo,woodPale,0,1.92,.34,.03,.3,.03).rotation.x=Math.PI/2;
+    return g;
+  }
+  function flowerBorder(x0,z0,x1,z1,n,cols){
+    for(let i=0;i<n;i++){
+      const t=n===1?0:i/(n-1);
+      const x=x0+(x1-x0)*t+range(i*3+1,-.14,.14);
+      const z=z0+(z1-z0)*t+range(i*5+2,-.14,.14);
+      model(detail,tubeGeo,sage,x,.17,z,.03,.34,.03,false);
+      ball(detail,cols[i%cols.length],x,.4,z,.11,.1,.11,false);
+      ball(detail,'#fff3cf',x,.47,z,.05,.045,.05,false);
+      ball(detail,'#5b7545',x+.09,.2,z+.05,.09,.05,.06,false);
+    }
+  }
+  function steppingPath(x0,z0,x1,z1,n){
+    for(let i=0;i<n;i++){
+      const t=n===1?0:i/(n-1);
+      const x=x0+(x1-x0)*t+range(i*7+3,-.2,.2);
+      const z=z0+(z1-z0)*t+range(i*11+4,-.2,.2);
+      const s=model(detail,discGeo,i%2?'#a8a294':'#948c77',x,.035,z,.42,.05,.34,false);
+      s.rotation.y=hash(i*13)*3.14;
+    }
+  }
+  function mushroomRing(x,z,r,n){
+    for(let i=0;i<n;i++){
+      const a=i/n*Math.PI*2, mx=x+Math.cos(a)*r, mz=z+Math.sin(a)*r;
+      model(detail,tubeGeo,'#f3e6c8',mx,.1,mz,.05,.2,.05,false);
+      model(detail,coneGeo,i%3?'#c9552e':'#e8c15a',mx,.26,mz,.16,.16,.16,false);
+      ball(detail,'#ffffff',mx+.05,.33,mz,.035,.03,.035,false);
+    }
+  }
+  function bunting(x0,y0,z0,x1,y1,z1,cols){
+    const a=new Vector3(x0,y0,z0), b=new Vector3(x1,y1,z1);
+    beam(detail,rope,a,b,.02,tubeGeo,false);
+    for(let i=1;i<10;i++){
+      const t=i/10, p=a.clone().lerp(b,t);
+      p.y-=Math.sin(t*Math.PI)*.34;
+      const flag=model(detail,coneGeo,cols[i%cols.length],p.x,p.y-.17,p.z,.15,.34,.03,false);
+      flag.rotation.x=Math.PI;
+    }
+  }
+  function greenhouse(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    block(g,'#8a8578',0,.18,0,3.1,.36,2.2);
+    const glass=new MeshBasicMaterial({color:'#bfe3dd',transparent:true,opacity:.42,depthWrite:false});
+    const walls=model(g,boxGeo,glass,0,1.25,0,3,1.8,2.1,false);
+    walls.castShadow=false;
+    const roof=model(g,coneGeo,glass,0,2.62,0,2.05,1,1.5,false);
+    roof.rotation.y=Math.PI/4; roof.castShadow=false;
+    for(const sx of [-1.5,-.75,0,.75,1.5]){
+      block(g,'#e8e2d2',sx,1.25,1.06,.07,1.8,.07);
+      block(g,'#e8e2d2',sx,1.25,-1.06,.07,1.8,.07);
+    }
+    block(g,'#e8e2d2',0,2.16,1.06,3.05,.08,.08);
+    block(g,'#e8e2d2',0,2.16,-1.06,3.05,.08,.08);
+    block(g,woodDark,0,.95,1.08,.66,1.5,.06);
+    ball(g,brass,.22,.95,1.13,.05,.05,.05);
+    for(let i=0;i<6;i++){
+      const px=-1.15+(i%3)*1.15, pz=i<3?-.5:.45;
+      model(g,taperGeo,terracotta,px,.55,pz,.2,.34,.2);
+      ball(g,i%2?'#4d894c':'#72a650',px,1.02,pz,.3,.36,.3);
+      ball(g,'#e23b2e',px+.16,1.12,pz+.1,.07,.07,.07);
+      ball(g,'#e8c15a',px-.15,.94,pz-.08,.06,.06,.06);
+    }
+    return g;
+  }
+  function well(x,z){
+    const g=group(detail,x,0,z);
+    model(g,tubeGeo,'#8a8578',0,.42,0,.72,.84,.72);
+    model(g,tubeGeo,'#3d6e8a',0,.8,0,.6,.06,.6);
+    for(const s of [-1,1]) model(g,tubeGeo,woodDark,s*.78,1.05,0,.07,2.1,.07);
+    const roof=model(g,coneGeo,terracotta,0,2.42,0,1.05,.62,1.05);
+    roof.rotation.y=Math.PI/4;
+    const axle=model(g,tubeGeo,woodMid,0,1.78,0,.09,1.5,.09);
+    axle.rotation.z=Math.PI/2;
+    beam(g,rope,new Vector3(0,1.78,0),new Vector3(0,1.18,0),.025,tubeGeo,false);
+    model(g,taperGeo,woodMid,0,1.02,0,.2,.32,.2);
+    model(g,tubeGeo,'#6db8cf',0,1.16,0,.17,.04,.17);
+    for(let i=0;i<8;i++){
+      const a=i/8*Math.PI*2;
+      pebble(g,'#a8a294',Math.cos(a)*.86,.09,Math.sin(a)*.86,.17,.12,.15);
+    }
+    return g;
+  }
+  function scarecrow(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    model(g,tubeGeo,woodDark,0,1,0,.06,2,.06);
+    const arms=model(g,tubeGeo,woodDark,0,1.52,0,.05,1.7,.05);
+    arms.rotation.z=Math.PI/2-.14;
+    block(g,'#7a8ab5',0,1.28,0,.56,.78,.3);
+    block(g,'#a8542c',0,.86,0,.5,.34,.28);
+    ball(g,'#e8d9a8',0,1.92,0,.27,.3,.27);
+    model(g,tubeGeo,'#dfbc62',0,2.14,0,.44,.07,.44);
+    model(g,taperGeo,'#dfbc62',0,2.3,0,.27,.26,.27);
+    for(const s of [-1,1]){
+      ball(g,'#dfbc62',s*.86,1.58-s*.1,0,.14,.2,.14);
+      model(g,coneGeo,'#c9a44a',s*.3,.42,0,.13,.5,.13);
+    }
+    ball(g,'#2b2118',-.09,1.96,.25,.035,.045,.03);
+    ball(g,'#2b2118',.09,1.96,.25,.035,.045,.03);
+    return g;
+  }
+  function bench(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    for(let i=0;i<3;i++) block(g,woodMid,0,.52,-.2+i*.2,1.7,.07,.16);
+    for(let i=0;i<2;i++) block(g,woodMid,0,.86+i*.26,-.34,1.7,.14,.06);
+    for(const s of [-1,1]){
+      block(g,iron,s*.72,.26,.16,.09,.52,.09);
+      block(g,iron,s*.72,.26,-.24,.09,.52,.09);
+      block(g,iron,s*.72,.78,-.34,.09,.62,.09);
+    }
+    return g;
+  }
+  function lampPost(x,z){
+    const g=group(detail,x,0,z);
+    model(g,taperGeo,iron,0,1.35,0,.09,2.7,.09);
+    model(g,tubeGeo,iron,0,.16,0,.24,.32,.24);
+    block(g,'#ffcf76',0,2.86,0,.34,.42,.34);
+    model(g,coneGeo,iron,0,3.22,0,.34,.3,.34);
+    ball(g,brass,0,3.42,0,.06,.06,.06);
+    return g;
+  }
+  function cart(x,z,ry,load){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    block(g,woodMid,0,.72,0,1.9,.12,1.05);
+    for(const s of [-1,1]){
+      block(g,woodDark,0,.98,s*.5,1.9,.42,.07);
+      block(g,woodDark,s*.92,.98,0,.07,.42,1.05);
+      const wheel=model(g,tubeGeo,woodDark,s*.55,.46,.58,.46,.09,.46);
+      wheel.rotation.x=Math.PI/2;
+      const hub=model(g,tubeGeo,brass,s*.55,.46,.64,.1,.06,.1);
+      hub.rotation.x=Math.PI/2;
+      beam(g,woodDark,new Vector3(-.9,.68,s*.34),new Vector3(-1.85,.28,s*.42),.05,tubeGeo);
+    }
+    load.forEach((c,i)=>ball(g,c,-.6+(i%3)*.6,1.05,-.24+Math.floor(i/3)*.48,.3,.26,.3));
+    return g;
+  }
+  function beehiveStack(x,z,n){
+    const g=group(detail,x,0,z);
+    block(g,woodDark,0,.14,0,.86,.28,.86);
+    for(let i=0;i<n;i++){
+      block(g,i%2?'#f2d07a':'#e8c15a',0,.48+i*.42,0,.78,.4,.78);
+      block(g,woodDark,0,.48+i*.42,.4,.3,.07,.03);
+    }
+    model(g,coneGeo,terracotta,0,.62+n*.42,0,.62,.36,.62);
+    return g;
+  }
+  function woodPile(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    const rows=[[4,0],[3,.34],[2,.66]];
+    rows.forEach(([count,y],r)=>{
+      for(let i=0;i<count;i++){
+        const log=model(g,tubeGeo,r%2?woodMid:woodDark,-.55+i*.37+(r*.18),.2+y,0,.17,1.15,.17);
+        log.rotation.x=Math.PI/2;
+        const end=model(g,tubeGeo,'#e8d9a8',-.55+i*.37+(r*.18),.2+y,.59,.15,.03,.15);
+        end.rotation.x=Math.PI/2;
+      }
+    });
+    return g;
+  }
+  function compostBins(x,z){
+    const g=group(detail,x,0,z);
+    for(let b=0;b<3;b++){
+      const bx=-1.05+b*1.05;
+      for(let i=0;i<4;i++) block(g,woodMid,bx,.24+i*.3,.42,.95,.2,.06);
+      for(const s of [-1,1]) block(g,woodDark,bx+s*.46,.55,0,.07,1.1,.9);
+      ball(g,b===1?'#5d4630':'#6c8147',bx,1.12,0,.42,.2,.38);
+    }
+    return g;
+  }
+  function rainBarrel(x,z){
+    const g=group(detail,x,0,z);
+    barrel(x,z,.4);
+    const pipe=model(g,tubeGeo,'#8a97a3',.42,1.5,0,.07,1.5,.07);
+    pipe.rotation.z=.5;
+    model(g,tubeGeo,'#6db8cf',0,.9,0,.3,.04,.3);
+    return g;
+  }
+  function trellis(x,z,ry,vine){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    for(const s of [-1,1]) model(g,tubeGeo,woodDark,s*.95,1.1,0,.06,2.2,.06);
+    for(let i=0;i<4;i++) block(g,woodPale,0,.45+i*.5,0,1.95,.06,.05);
+    for(let i=0;i<14;i++){
+      const vx=-.85+hash(i*3+x)*1.7, vy=.5+hash(i*5+z)*1.6;
+      ball(g,vine,vx,vy,.09,.17,.2,.1,false);
+      if(i%3===0) ball(g,'#8e6ad9',vx+.1,vy-.16,.14,.07,.1,.07,false);
+    }
+    return g;
+  }
+  function coldFrame(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    block(g,woodMid,0,.3,0,1.7,.6,1.05);
+    const lid=model(g,boxGeo,new MeshBasicMaterial({
+      color:'#cfe8e2',transparent:true,opacity:.45,depthWrite:false}),
+      0,.72,0,1.74,.06,1.1,false);
+    lid.rotation.x=-.18; lid.castShadow=false;
+    for(let i=0;i<6;i++)
+      ball(g,'#72a650',-.62+(i%3)*.62,.68,-.24+Math.floor(i/3)*.48,.17,.14,.17,false);
+    return g;
+  }
+  function toolRack(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    for(const s of [-1,1]) model(g,tubeGeo,woodDark,s*.8,.85,0,.06,1.7,.06);
+    block(g,woodMid,0,1.55,0,1.75,.09,.09);
+    const tools=['#c9552e','#7d9b6a','#c9973f','#7a8ab5','#a8542c'];
+    tools.forEach((c,i)=>{
+      const tx=-.62+i*.31;
+      model(g,tubeGeo,woodPale,tx,.95,.08,.035,1.15,.035);
+      block(g,c,tx,1.62,.08,.16,.24,.05);
+    });
+    return g;
+  }
+  function picnicSet(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    block(g,woodPale,0,.78,0,1.9,.09,1.05);
+    for(const s of [-1,1]){
+      block(g,woodMid,0,.48,s*.82,1.9,.08,.34);
+      block(g,woodDark,s*.72,.4,0,.1,.8,.95);
+    }
+    block(g,'#c9552e',-.4,.86,0,.62,.03,.62);
+    ball(g,'#e8c15a',-.4,.95,0,.14,.1,.14);
+    model(g,taperGeo,terracotta,.45,.92,.2,.11,.2,.11);
+    ball(g,'#e89c9a',.45,1.1,.2,.13,.13,.13);
+    return g;
+  }
+  function swingSet(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    for(const s of [-1,1]){
+      beam(g,woodDark,new Vector3(s*1.25,0,-.55),new Vector3(s*1.25,2.2,0),.06,tubeGeo);
+      beam(g,woodDark,new Vector3(s*1.25,0,.55),new Vector3(s*1.25,2.2,0),.06,tubeGeo);
+    }
+    const bar=model(g,tubeGeo,woodMid,0,2.2,0,.06,2.7,.06);
+    bar.rotation.z=Math.PI/2;
+    for(const sx of [-.55,.55]){
+      for(const s of [-1,1])
+        beam(g,rope,new Vector3(sx+s*.24,2.18,0),new Vector3(sx+s*.24,1.02,0),.02,tubeGeo,false);
+      block(g,woodPale,sx,.98,0,.62,.07,.34);
+    }
+    return g;
+  }
+  function duckHouse(x,z,ry){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    for(const sx of [-1,1]) for(const sz of [-1,1])
+      model(g,tubeGeo,woodDark,sx*.5,.3,sz*.42,.06,.6,.06);
+    block(g,'#e8dcc0',0,.95,0,1.25,.72,1.05);
+    const roof=model(g,coneGeo,terracotta,0,1.62,0,.95,.55,.95);
+    roof.rotation.y=Math.PI/4;
+    ball(g,'#2b2118',0,.98,.54,.17,.2,.04);
+    const ramp=block(g,woodPale,0,.42,.85,.5,.06,1);
+    ramp.rotation.x=.62;
+    return g;
+  }
+  function irrigationLine(x0,z0,x1,z1,n){
+    beam(detail,'#8a97a3',new Vector3(x0,.32,z0),new Vector3(x1,.32,z1),.055,tubeGeo);
+    for(let i=0;i<n;i++){
+      const t=n===1?0:i/(n-1);
+      const x=x0+(x1-x0)*t, z=z0+(z1-z0)*t;
+      model(detail,tubeGeo,brass,x,.52,z,.045,.42,.045,false);
+      model(detail,coneGeo,'#6db8cf',x,.8,z,.17,.2,.17,false);
+    }
+  }
+  function fenceRun(x0,z0,x1,z1,n,paint){
+    for(let i=0;i<n;i++){
+      const t=n===1?0:i/(n-1);
+      const x=x0+(x1-x0)*t, z=z0+(z1-z0)*t;
+      block(detail,paint,x,.42,z,.13,.84,.06);
+      model(detail,coneGeo,paint,x,.92,z,.1,.18,.06,false);
+    }
+    beam(detail,paint,new Vector3(x0,.62,z0),new Vector3(x1,.62,z1),.045,boxGeo,false);
+    beam(detail,paint,new Vector3(x0,.3,z0),new Vector3(x1,.3,z1),.045,boxGeo,false);
+  }
+  function rockCluster(x,z,n,seed){
+    for(let i=0;i<n;i++){
+      const a=hash(seed+i*3)*6.28, r=hash(seed+i*7)*.85;
+      pebble(detail,stones[i%stones.length],
+        x+Math.cos(a)*r,.16+hash(seed+i)*.2,z+Math.sin(a)*r,
+        .24+hash(seed+i*11)*.34,.2+hash(seed+i*13)*.28,.24+hash(seed+i*17)*.3);
+    }
+    ball(detail,'#6c8147',x,.34,z,.3,.14,.26,false);
+  }
+  function shrub(x,z,s,cols){
+    model(detail,tubeGeo,woodDark,x,.3*s,z,.07*s,.6*s,.07*s,false);
+    for(let i=0;i<5;i++){
+      const a=i/5*6.28;
+      ball(detail,cols[i%cols.length],
+        x+Math.cos(a)*.34*s,(.72+hash(i+x)*.3)*s,z+Math.sin(a)*.34*s,
+        .42*s,.4*s,.42*s,false);
+    }
+    ball(detail,cols[0],x,1.08*s,z,.5*s,.46*s,.5*s,false);
+  }
+  function pineTree(x,z,s){
+    model(detail,tubeGeo,woodDark,x,.7*s,z,.14*s,1.4*s,.14*s);
+    const tiers=[[1.05,1.55],[.82,2.35],[.56,3.1],[.32,3.78]];
+    tiers.forEach(([r,y],i)=>
+      model(detail,coneGeo,i%2?'#3b7259':'#2f6249',x,y*s,z,r*s,1.25*s,r*s));
+    ball(detail,'#c9552e',x+.4*s,1.9*s,z+.3*s,.09*s,.11*s,.09*s,false);
+    ball(detail,'#e8c15a',x-.36*s,2.6*s,z+.22*s,.08*s,.1*s,.08*s,false);
+  }
+  function blossomTree(x,z,s,cols){
+    model(detail,tubeGeo,'#5d4030',x,.85*s,z,.17*s,1.7*s,.17*s);
+    beam(detail,'#5d4030',new Vector3(x,1.35*s,z),
+      new Vector3(x+.75*s,2.1*s,z+.25*s),.09*s,tubeGeo);
+    beam(detail,'#5d4030',new Vector3(x,1.5*s,z),
+      new Vector3(x-.7*s,2.25*s,z-.2*s),.08*s,tubeGeo);
+    const puffs=[[0,2.65,0,.95],[.8,2.35,.3,.66],[-.75,2.5,-.25,.7],
+      [.3,3.05,-.35,.62],[-.35,3.1,.35,.58],[0,2.25,.65,.55]];
+    puffs.forEach(([dx,y,dz,r],i)=>
+      ball(detail,cols[i%cols.length],x+dx*s,y*s,z+dz*s,r*s,r*.82*s,r*s));
+  }
+  function sunDial(x,z){
+    const g=group(detail,x,0,z);
+    model(g,taperGeo,'#a8a294',0,.45,0,.3,.9,.3);
+    model(g,tubeGeo,'#c9c2b2',0,.94,0,.52,.08,.52);
+    for(let i=0;i<12;i++){
+      const a=i/12*6.28;
+      ball(g,brass,Math.cos(a)*.42,1,Math.sin(a)*.42,.035,.03,.035,false);
+    }
+    const gnomon=block(g,brass,0,1.14,0,.05,.34,.4);
+    gnomon.rotation.x=-.6;
+    return g;
+  }
+  function archway(x,z,ry,vine){
+    const g=group(detail,x,0,z); g.rotation.y=ry;
+    for(const s of [-1,1]){
+      model(g,tubeGeo,woodDark,s*1.05,1.25,0,.09,2.5,.09);
+      ball(g,terracotta,s*1.05,2.58,0,.13,.13,.13);
+    }
+    beam(g,woodDark,new Vector3(-1.05,2.5,0),new Vector3(0,2.95,0),.07,tubeGeo);
+    beam(g,woodDark,new Vector3(1.05,2.5,0),new Vector3(0,2.95,0),.07,tubeGeo);
+    for(let i=0;i<16;i++){
+      const t=i/15, ax=-1.05+t*2.1, ay=2.5+Math.sin(t*Math.PI)*.45;
+      ball(g,vine,ax,ay,.12,.19,.17,.14,false);
+      if(i%3===0) ball(g,'#e89c9a',ax,ay-.18,.2,.08,.08,.08,false);
+    }
+    return g;
+  }
+  function pumpkinPatch(x,z,n){
+    for(let i=0;i<n;i++){
+      const px=x+range(i*3+21,-1.3,1.3), pz=z+range(i*5+22,-.9,.9);
+      ball(detail,'#5b7545',px,.14,pz,.5,.16,.44,false);
+      ball(detail,i%4?'#e07b2a':'#f0e6d2',px,.26,pz,.3,.25,.3);
+      model(detail,tubeGeo,'#4e6e3a',px,.52,pz,.045,.14,.045,false);
+    }
+  }
+  function sunflowerRow(x0,z0,x1,z1,n){
+    for(let i=0;i<n;i++){
+      const t=n===1?0:i/(n-1);
+      const x=x0+(x1-x0)*t, z=z0+(z1-z0)*t, h=1.5+hash(i*7+x)*.6;
+      model(detail,tubeGeo,'#4e7d3a',x,h/2,z,.045,h,.045,false);
+      ball(detail,'#5b8c46',x+.18,h*.45,z,.2,.09,.13,false);
+      ball(detail,'#5b8c46',x-.18,h*.62,z,.2,.09,.13,false);
+      const head=model(detail,tubeGeo,'#f2b63c',x,h+.12,z+.06,.3,.09,.3,false);
+      head.rotation.x=1.15;
+      const face=model(detail,tubeGeo,'#6d4a26',x,h+.16,z+.12,.19,.1,.19,false);
+      face.rotation.x=1.15;
+    }
+  }
+  function lavenderRow(x0,z0,x1,z1,n){
+    for(let i=0;i<n;i++){
+      const t=n===1?0:i/(n-1);
+      const x=x0+(x1-x0)*t, z=z0+(z1-z0)*t;
+      ball(detail,'#7d9b6a',x,.24,z,.34,.26,.34,false);
+      for(let j=0;j<5;j++){
+        const a=j/5*6.28;
+        model(detail,tubeGeo,'#8e7cc9',
+          x+Math.cos(a)*.17,.52,z+Math.sin(a)*.17,.05,.34,.05,false);
+      }
+    }
+  }
+  function herbSpiral(x,z){
+    const herbs=['#72a650','#8e7cc9','#e8c15a','#c9552e','#7d9b6a','#e89c9a'];
+    for(let i=0;i<26;i++){
+      const a=i*.62, r=.22+i*.075;
+      const hx=x+Math.cos(a)*r, hz=z+Math.sin(a)*r;
+      pebble(detail,stones[i%stones.length],hx,.09,hz,.15,.11,.14,false);
+      ball(detail,herbs[i%herbs.length],hx,.3,hz,.17,.19,.17,false);
+    }
+    model(detail,taperGeo,terracotta,x,.3,z,.24,.5,.24);
+    ball(detail,'#4d894c',x,.72,z,.32,.34,.32);
+  }
+  function fishPondRocks(x,z){
+    for(let i=0;i<11;i++){
+      const a=i/11*6.28;
+      pebble(detail,stones[i%stones.length],
+        x+Math.cos(a)*1.65,.18,z+Math.sin(a)*1.25,
+        .34,.26,.3);
+    }
+    for(let i=0;i<5;i++){
+      const a=i*1.35+.4;
+      const rx=x+Math.cos(a)*1.35, rz=z+Math.sin(a)*1.02;
+      model(detail,tubeGeo,'#6c8147',rx,.55,rz,.035,1.1,.035,false);
+      model(detail,tubeGeo,'#8a5a34',rx,1.14,rz,.07,.3,.07,false);
+    }
+    ball(detail,'#7d9b6a',x-.5,.06,z+.3,.42,.05,.36,false);
+    ball(detail,'#e89c9a',x-.5,.14,z+.3,.11,.09,.11,false);
+    ball(detail,'#7d9b6a',x+.55,.06,z-.25,.36,.05,.3,false);
+  }
+  function clotheslineFlags(){
+    bunting(-11.5,3.4,-6.5,-6.5,3.9,-8.6,['#c9552e','#e8c15a','#7d9b6a','#7a8ab5']);
+    bunting(5.5,3.8,-9.5,10.5,3.3,-7.5,['#e89c9a','#f3e6c8','#c9552e','#e8c15a']);
+    bunting(-12,3.1,4.5,-8,3.6,7.5,['#7a8ab5','#e8c15a','#c9552e','#7d9b6a']);
+    bunting(7.5,3.5,6.5,11.5,3.1,4.8,['#e8c15a','#7d9b6a','#e89c9a','#f3e6c8']);
+  }
+  // ---- placement: the lived-in valley ----
+  marketStall(-10.8,2.6,.5,'#c9552e',['#e23b2e','#e8c15a','#72a650','#8e6ad9','#f28c28','#e89c9a','#b03a5e','#7d9b6a']);
+  marketStall(10.6,1.8,-.55,'#7a8ab5',['#f2b63c','#c9552e','#a8d88a','#e8dcc0','#8e7cc9','#e07b2a','#5db9e8','#e89c9a']);
+  greenhouse(-11.2,-3.4,.28);
+  well(-8.6,5.6);
+  scarecrow(3.4,-5.2,-.3);
+  scarecrow(-4.6,3.8,.4);
+  dryingRack(-9.4,8.2,.35,['#f3e6c8','#c9552e','#7a8ab5','#e8c15a']);
+  dryingRack(9.8,7.6,-.4,['#e89c9a','#7d9b6a','#f3e6c8','#8e7cc9']);
+  picnicSet(8.9,5.2,-.5);
+  swingSet(-11.6,6.4,.7);
+  duckHouse(-6.2,8.6,.2);
+  sunDial(6.4,8.4);
+  archway(0,9.3,0,'#5b8c46');
+  archway(-12.4,-.6,1.35,'#7d9b6a');
+  trellis(11.8,-3.2,-.5,'#4d894c');
+  trellis(-12.2,-6.8,.6,'#5b8c46');
+  coldFrame(7.8,-6.4,-.25);
+  coldFrame(-7.6,-7.4,.3);
+  toolRack(-10.2,-6.2,.45);
+  compostBins(11.4,4.6);
+  woodPile(-11.8,-8.6,.3);
+  rainBarrel(-9.8,-5.4);
+  cart(6.8,3.4,-.7,['#e07b2a','#dfbc62','#e07b2a','#72a650','#dfbc62','#e23b2e']);
+  cart(-6.8,-2.2,2.6,['#8e6ad9','#e8c15a','#c9552e','#a8d88a','#e89c9a','#f2b63c']);
+  beehiveStack(12,-.8,3);
+  beehiveStack(-12.6,3.4,2);
+  bench(-5.4,7.8,.25);
+  bench(5.8,6.9,-.35);
+  bench(0.4,-8.9,0);
+  lampPost(-7.2,1.6); lampPost(7.4,.8);
+  lampPost(-3.2,8.8); lampPost(3.6,8.8);
+  lampPost(-11,-1.4); lampPost(11.2,-5.6);
+  stoneLantern(-4.4,-6.6,1.5); stoneLantern(4.8,-6.2,1.7);
+  stoneLantern(-8.2,3.2,1.4); stoneLantern(8.6,3.6,1.55);
+  signpost(-1.8,9.6,.2,[[0,1],[0,-1],[0,1]]);
+  signpost(9.2,-8.2,-.6,[[0,-1],[0,1]]);
+  signpost(-10.6,-9.2,.7,[[0,1],[0,-1]]);
+  birdHouse(-6.6,-8.8,.4,'#c9552e');
+  birdHouse(6.2,-9,.2,'#7a8ab5');
+  birdHouse(12.2,6.8,-.7,'#e8c15a');
+  birdHouse(-12.8,8.8,.9,'#7d9b6a');
+  hayBale(9.6,-7.8,.4); hayBale(10.7,-6.9,1.2); hayBale(-9.2,-9.4,.8);
+  crate(-9.6,4.4,.3,'#e23b2e'); crate(-8.8,4.9,-.2,'#e8c15a');
+  crate(9.4,-4.6,.5,'#72a650'); crate(10.2,-3.9,.1,'#f28c28');
+  crate(-3.8,-8.4,.2,'#8e6ad9'); crate(4.2,-8.5,-.3,'#e89c9a');
+  barrel(-10.4,3.6,.2); barrel(-9.7,3.1,.9);
+  barrel(10.8,-5.2,.4); barrel(11.5,-4.5,1.1);
+  barrel(5.2,8.9,.6); barrel(-5.6,8.7,.3);
+  pumpkinPatch(8.2,-8.6,9);
+  pumpkinPatch(-8.4,-8.9,7);
+  herbSpiral(-6.4,6.9);
+  fishPondRocks(-6.2,8.6);
+  mushroomRing(11.6,8.9,1.05,9);
+  mushroomRing(-12.3,-4.9,.85,8);
+  sunflowerRow(-7.5,-9.7,7.5,-9.7,13);
+  lavenderRow(-12.6,-2.4,-12.6,2.4,9);
+  lavenderRow(12.6,-2.2,12.6,2.6,9);
+  flowerBorder(-12.4,9.6,-1.4,9.6,17,['#e89c9a','#e8c15a','#c9552e','#f3e6c8']);
+  flowerBorder(1.4,9.6,12.4,9.6,17,['#8e7cc9','#e89c9a','#f2b63c','#ffffff']);
+  flowerBorder(-12.8,-9.8,12.8,-9.8,25,['#c9552e','#e8c15a','#e89c9a','#7d9b6a']);
+  steppingPath(-1.6,9.4,-8.4,5.8,8);
+  steppingPath(1.6,9.4,8.8,5.4,8);
+  steppingPath(0,-8.8,0,-4.2,6);
+  steppingPath(-11,2.4,-6.6,-1.8,7);
+  steppingPath(11,1.6,6.8,-2.4,7);
+  irrigationLine(-6.5,-6.9,6.5,-6.9,9);
+  irrigationLine(-6.5,4.9,6.5,4.9,9);
+  fenceRun(-12.8,10.1,-1.6,10.1,15,'#f3e6c8');
+  fenceRun(1.6,10.1,12.8,10.1,15,'#f3e6c8');
+  fenceRun(-13.1,-10.2,13.1,-10.2,27,woodPale);
+  rockCluster(-13,-7.6,7,31); rockCluster(13,-8.2,7,47);
+  rockCluster(-13.2,5.8,6,59); rockCluster(13.2,6.2,6,71);
+  rockCluster(0,10.6,5,83);
+  shrub(-12.9,-.2,1.15,['#5b8c46','#72a650','#e89c9a']);
+  shrub(12.9,.2,1.1,['#4d894c','#7d9b6a','#e8c15a']);
+  shrub(-7.8,9.9,1,['#72a650','#5b8c46','#c9552e']);
+  shrub(7.9,9.9,1.05,['#5b8c46','#8e7cc9','#72a650']);
+  shrub(-13.1,-10,1.25,['#4d894c','#72a650','#e89c9a']);
+  shrub(13.1,-10,1.2,['#72a650','#5b8c46','#f2b63c']);
+  pineTree(-13.4,-5.4,1.15); pineTree(13.4,-6,1.25);
+  pineTree(-13.6,1.8,.95); pineTree(13.6,2.2,1);
+  pineTree(-9.8,-10.6,1.3); pineTree(9.9,-10.6,1.2);
+  blossomTree(-12.7,7.9,1.05,['#e89c9a','#f2c4ce','#e8a7b8']);
+  blossomTree(12.7,8.1,1,['#f2c4ce','#e89c9a','#ffffff']);
+  blossomTree(-4.9,-10.4,.9,['#e8a7b8','#e89c9a','#f2c4ce']);
+  blossomTree(5.1,-10.4,.95,['#ffffff','#f2c4ce','#e89c9a']);
+  clotheslineFlags();
+  // ---- end v37 fine modelling pass ----
   const targets=group(scene);
   const hits=[], plotHits=[], actorHits=[];
   let labels=[], critters=[], sails, farmer, cat, dog, tool, layers=[];

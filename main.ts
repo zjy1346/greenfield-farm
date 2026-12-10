@@ -1,6 +1,9 @@
 // Emberbrook Farm · True 3D hand-in for make.fun's farming game bounty.
-// The committed game/index.html is already bundled and plays offline.
-// Run npm ci && npm run build after editing src/. Packaging needs only Node.
+// game/index.html is a generated bundle (git-ignored). Regenerate it
+// with: npm ci && npm run build   (build.mjs inlines src/ + Three.js)
+// If the bundle is missing and dependencies are present, this file
+// rebuilds it before packaging so a fresh checkout still hands in.
+import { execSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
@@ -43,6 +46,10 @@ const farm = {
   ],
 };
 
+if (!existsSync(join(here, 'game', 'index.html')) &&
+    existsSync(join(here, 'node_modules', 'esbuild'))) {
+  execSync('node build.mjs', { cwd: here, stdio: 'inherit' });
+}
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });

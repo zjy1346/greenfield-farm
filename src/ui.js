@@ -602,3 +602,229 @@ function startValley(){
   requestAnimationFrame(tick);
 }
 startValley();
+
+// ---- v37 Valley panel (build session, authored) ----
+// A journal-style overlay for the six valley systems: greenhouse,
+// seed bank, compost and soil, preserves pantry, errands board
+// and almanac trials. Toggle with the Valley button or V key.
+(function valleyPanel(){
+  const systems = window.EmberSystems;
+  if(!systems) return;
+  const style = document.createElement('style');
+  style.textContent = [
+    '#valley-btn{position:fixed;right:18px;bottom:18px;z-index:40;',
+    'font:700 15px/1.2 Georgia,serif;color:#2b2118;background:#f3e6c8;',
+    'border:2px solid #8b563b;border-radius:999px;padding:10px 18px;',
+    'box-shadow:0 4px 14px rgba(43,33,24,.35);cursor:pointer}',
+    '#valley-btn:hover{background:#ffefc4}',
+    '#valley-panel{position:fixed;inset:4vh 4vw;z-index:41;overflow:auto;',
+    'background:linear-gradient(160deg,#fdf5e5,#f3e6c8);color:#2b2118;',
+    'border:2px solid #8b563b;border-radius:18px;padding:22px 26px;',
+    'box-shadow:0 18px 50px rgba(43,33,24,.45);font-family:Georgia,serif}',
+    '#valley-panel h2{margin:0 0 4px;font-size:30px;letter-spacing:-.02em}',
+    '#valley-panel h3{margin:20px 0 8px;font-size:20px;color:#6d4423}',
+    '#valley-panel p{margin:4px 0 10px;line-height:1.45}',
+    '#valley-panel .grid{display:grid;gap:10px;',
+    'grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}',
+    '#valley-panel .card{background:#fff8e3;border:1px solid #c9af85;',
+    'border-radius:12px;padding:12px 14px}',
+    '#valley-panel .card b{font-size:16px}',
+    '#valley-panel .card small{display:block;color:#6d5a44;margin:3px 0 8px}',
+    '#valley-panel button{font:700 13px Georgia,serif;color:#2b2118;',
+    'background:#e8c15a;border:1px solid #8b563b;border-radius:999px;',
+    'padding:6px 13px;cursor:pointer;margin-right:6px}',
+    '#valley-panel button:hover{background:#f2d07a}',
+    '#valley-panel button:disabled{opacity:.45;cursor:default}',
+    '#valley-close{float:right;font-size:18px}',
+    '#valley-panel .summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}',
+    '#valley-panel .chip{background:#e9dcbc;border:1px solid #c9af85;',
+    'border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px}',
+  ].join('');
+  document.head.appendChild(style);
+  const button = document.createElement('button');
+  button.id = 'valley-btn';
+  button.textContent = '🌿 Valley systems (V)';
+  document.body.appendChild(button);
+  const panel = document.createElement('section');
+  panel.id = 'valley-panel';
+  panel.hidden = true;
+  document.body.appendChild(panel);
+
+  function esc(text){
+    return String(text).replace(/[&<>"]/g,
+      ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  }
+  function card(title, sub, actions){
+    return '<div class="card"><b>' + esc(title) + '</b>' +
+      '<small>' + esc(sub) + '</small>' + actions + '</div>';
+  }
+  function action(label, fn, arg, disabled){
+    return '<button data-fn="' + fn + '" data-arg="' + esc(arg) + '"' +
+      (disabled ? ' disabled' : '') + '>' + esc(label) + '</button>';
+  }
+  function render(){
+    const v = systems.valleyState();
+    const sum = systems.valleySummary();
+    const soil = systems.soilLevel();
+    let html = '<button id="valley-close">✕ Close</button>';
+    html += '<h2>The Valley Systems</h2>';
+    html += '<p>Six ways the valley grows beyond the terraces. ' +
+      'Everything here is real: plant, deposit, compost, jar, ' +
+      'run errands and earn ribbons.</p>';
+    html += '<div class="summary">';
+    html += '<span class="chip">🪴 Greenhouse ready: ' +
+      sum.greenhouseReady + ' / 6</span>';
+    html += '<span class="chip">🌰 Seed bank: ' + sum.seedBankHeld +
+      ' (' + esc(sum.seedBankTier) + ')</span>';
+    html += '<span class="chip">🪱 Soil: ' + esc(sum.soil) +
+      ' · ' + sum.soilHealth + '</span>';
+    html += '<span class="chip">🍯 Preserves: ' + sum.preserves + '</span>';
+    html += '<span class="chip">📋 Errands today: ' + sum.errands + '</span>';
+    html += '<span class="chip">🎀 Ribbons: ' + sum.ribbons + '</span>';
+    html += '<span class="chip">💧 Irrigation: ' +
+      (sum.irrigation ? 'installed' : 'not yet') + '</span>';
+    html += '<span class="chip">🪟 Cold frames: ' + sum.coldFrames + ' / 4</span>';
+    html += '</div>';
+
+    html += '<h3>🪴 The Greenhouse — off-season beds</h3>';
+    html += '<p>Six glass beds grow in any season. Water daily, ' +
+      'or install irrigation and never think about it again.</p>';
+    html += '<div class="grid">';
+    v.greenhouse.forEach((bed, i) => {
+      if(!bed.crop){
+        const options = systems.GREENHOUSE_CROPS.map(crop =>
+          action(crop.emoji + ' ' + crop.name.split(' ')[1] +
+            ' · ' + crop.seed + 'G', 'gh-plant', i + ':' + crop.id,
+            S.gold < crop.seed)).join('');
+        html += card('Bed ' + (i + 1) + ' — empty',
+          'Choose a glasshouse crop', options);
+      } else {
+        const crop = systems.GREENHOUSE_CROPS.find(c => c.id === bed.crop);
+        const ready = crop && bed.grow >= crop.days;
+        html += card(crop.emoji + ' ' + crop.name,
+          ready ? 'Ready to harvest · ' + crop.sell + 'G'
+                : 'Growing · day ' + Math.floor(bed.grow) +
+                  ' of ' + crop.days + (bed.watered ? ' · watered' : ' · dry'),
+          action('💧 Water', 'gh-water', i, bed.watered) +
+          action('🧺 Harvest', 'gh-harvest', i, !ready));
+      }
+    });
+    html += '</div>';
+    html += '<p>' + action(
+      v.irrigation ? '💧 Irrigation installed'
+                   : '💧 Install irrigation · 650G',
+      'irrigation', '', v.irrigation || S.gold < 650) +
+      action('🪟 Buy cold frame · 220G', 'coldframe', '',
+        v.coldFrames >= 4 || S.gold < 220) + '</p>';
+
+    html += '<h3>🌰 The Seed Bank — savings that sprout</h3>';
+    html += '<p>Deposit surplus seed. Stacks of ten or more ' +
+      'quietly multiply. Upgrade the vault for a better rate.</p>';
+    html += '<div class="grid">';
+    const bankIds = Object.keys(v.seedBank).filter(id => v.seedBank[id] > 0);
+    if(!bankIds.length)
+      html += card('The vault is empty', 'Deposit seed from your pouch', '');
+    bankIds.forEach(id => {
+      html += card(id + ' × ' + v.seedBank[id],
+        'In the ' + sum.seedBankTier.toLowerCase(),
+        action('Withdraw 5', 'bank-out', id, false));
+    });
+    Object.keys(S.seeds || {}).filter(id => S.seeds[id] >= 5)
+      .slice(0, 6).forEach(id => {
+        html += card('Pouch: ' + id + ' × ' + S.seeds[id],
+          'Spare seed looking for a shelf',
+          action('Deposit 5', 'bank-in', id, false));
+      });
+    html += '</div>';
+    html += '<p>' + action('Upgrade the vault', 'bank-upgrade', '',
+      v.seedBankTier >= 2) + '</p>';
+
+    html += '<h3>🪱 Compost &amp; soil health</h3>';
+    html += '<p>Current soil: <b>' + esc(soil.name) + '</b> (' +
+      v.soilHealth + ') — growth ×' + soil.grow.toFixed(2) +
+      ', quality +' + Math.round(soil.quality * 100) + '%. ' +
+      'Bins cooking: ' + v.compost.length + ' / 3.</p>';
+    html += '<div class="grid">';
+    systems.COMPOST_RECIPES.forEach(recipe => {
+      html += card(recipe.name,
+        recipe.qty + ' × ' + recipe.input + ' · ' + recipe.days +
+          ' days · boost ×' + recipe.boost.toFixed(2),
+        action('Start bin', 'compost', recipe.id, v.compost.length >= 3));
+    });
+    html += '</div>';
+
+    html += '<h3>🍯 Preserves Pantry — jar it, sell it dear</h3>';
+    html += '<p>Preserves sell for double on festival days ' +
+      'and half as much again on market days.</p>';
+    html += '<div class="grid">';
+    systems.PRESERVE_RECIPES.forEach(recipe => {
+      const held = v.preserves[recipe.id] || 0;
+      html += card(recipe.emoji + ' ' + recipe.name + ' × ' + held,
+        recipe.qty + ' × ' + recipe.needs + ' · sells ' + recipe.sell + 'G',
+        action('Jar one', 'preserve-make', recipe.id, false) +
+        action('Sell one', 'preserve-sell', recipe.id, held <= 0));
+    });
+    html += '</div>';
+
+    html += '<h3>📋 Valley Errands — today\'s board</h3>';
+    html += '<div class="grid">';
+    const board = systems.errandBoardRefresh();
+    if(!board.length)
+      html += card('Board cleared', 'The lane thanks you. Come back tomorrow.', '');
+    board.forEach(id => {
+      const errand = systems.ERRANDS.find(e => e.id === id);
+      if(!errand) return;
+      html += card(errand.who + ' asks',
+        errand.text + ' · ' + errand.reward + 'G · +' +
+          errand.hearts + ' heart',
+        action('Done it', 'errand', id, false));
+    });
+    html += '</div>';
+
+    html += '<h3>🎀 Almanac Trials — ribbons for the wall</h3>';
+    html += '<div class="grid">';
+    systems.TRIALS.forEach(trial => {
+      const done = !!v.trials[trial.id];
+      html += card(trial.ribbon + ' ' + trial.name,
+        done ? 'Ribbon earned'
+             : 'Goal ' + trial.goal + ' · ' + trial.metric,
+        '');
+    });
+    html += '</div>';
+    panel.innerHTML = html;
+    const close = document.getElementById('valley-close');
+    if(close) close.onclick = () => { panel.hidden = true; };
+    panel.querySelectorAll('button[data-fn]').forEach(btn => {
+      btn.onclick = () => handle(btn.dataset.fn, btn.dataset.arg);
+    });
+  }
+  function handle(fn, arg){
+    if(fn === 'gh-plant'){
+      const [bed, crop] = arg.split(':');
+      systems.greenhousePlant(Number(bed), crop);
+    }
+    if(fn === 'gh-water') systems.greenhouseWater(Number(arg));
+    if(fn === 'gh-harvest') systems.greenhouseHarvest(Number(arg));
+    if(fn === 'bank-in') systems.seedBankDeposit(arg, 5);
+    if(fn === 'bank-out') systems.seedBankWithdraw(arg, 5);
+    if(fn === 'bank-upgrade') systems.seedBankUpgrade();
+    if(fn === 'compost') systems.compostStart(arg);
+    if(fn === 'preserve-make') systems.preserveMake(arg);
+    if(fn === 'preserve-sell') systems.preserveSell(arg);
+    if(fn === 'errand') systems.errandComplete(arg);
+    if(fn === 'irrigation') systems.irrigationInstall();
+    if(fn === 'coldframe') systems.coldFrameBuy();
+    if(typeof save === 'function') save();
+    if(typeof refresh === 'function') refresh();
+    render();
+  }
+  button.onclick = () => { panel.hidden = !panel.hidden; if(!panel.hidden) render(); };
+  document.addEventListener('keydown', event => {
+    if(event.key === 'v' || event.key === 'V'){
+      panel.hidden = !panel.hidden;
+      if(!panel.hidden) render();
+    }
+    if(event.key === 'Escape') panel.hidden = true;
+  });
+})();
+// ---- end v37 Valley panel ----

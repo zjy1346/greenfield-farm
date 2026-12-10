@@ -2,7 +2,7 @@
 
 [![make.fun farming game bounty](https://make.fun/badge/best-farming-game-20261210-0800.svg)](https://make.fun/bounty/best-farming-game-20261210-0800)
 
-**Named systems:** Lantern Night (friendship, repaid in gifts), the Valley Skills shop, the 5-slot Order Board, the 60-crop Almanac, the 80-Deed Wall, Pepper the seed-digging dog, Biscuit the cat, the millstream aqueduct, and the Farm Legend goal.
+**Named systems:** the Greenhouse (6 off-season glass beds), the Seed Bank, Compost & Soil Health, the Preserves Pantry, Valley Errands, Almanac Trials (press **V** for the Valley panel), Lantern Night (friendship, repaid in gifts), the Valley Skills shop, the 5-slot Order Board, the 60-crop Almanac, the 80-Deed Wall, Pepper the seed-digging dog, Biscuit the cat, the millstream aqueduct, and the Farm Legend goal.
 
 Tend a hillside farm above Emberbrook's millstream. Fill orders at the village board, build friendships, and restore your grandfather's farm. On Lantern Night, those friendships come back as gifts left on your doorstep.
 
@@ -10,7 +10,7 @@ Tend a hillside farm above Emberbrook's millstream. Fill orders at the village b
 
 ## Play offline
 
-Download or clone the repository and open [game/index.html](game/index.html) in a browser with WebGL 2. The single file includes Three.js, fonts, game logic and procedural art and audio. It makes zero network requests. Saves use the existing `emberbrook-v2` browser storage key.
+Generate the offline bundle first (`npm ci && npm run build`, which inlines `src/` and Three.js into `game/index.html`), then open `game/index.html` in a browser with WebGL 2. The single file includes Three.js, fonts, game logic and procedural art and audio. It makes zero network requests. Saves use the existing `emberbrook-v2` browser storage key.
 
 - **Work a bed.** Click it with the selected tool. Use **1–5** to select Hoe, Plant, Water, Harvest or Feed. Move with **WASD** or the arrow keys and press **E** or **Space** to work the nearest bed. Choose seeds from the pouch or press **Tab** while the field is focused.
 - **Meet the valley.** Click a villager, the mailbox, animals, hives, orchard trees, or a forage spot. Fish by clicking the pond when it ripples. Use the journal to sell goods, cook, buy seeds, fulfill orders, train skills and review your deeds.

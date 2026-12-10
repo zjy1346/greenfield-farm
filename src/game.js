@@ -604,3 +604,355 @@ function stageShot(name){
  if(name==='dusk'){S.dishes={stew:1,custard:2};S.ranch.apple=0}
 }
 if(shot)stageShot(shot);
+
+// ---- v37 valley systems expansion (build session, authored) ----
+// Six new playable systems layered on the existing farm:
+//   1. The Greenhouse — off-season growing in six glass beds.
+//   2. The Seed Bank — deposit surplus seed, withdraw with interest.
+//   3. Compost & soil health — turn waste into rich beds.
+//   4. Preserves Pantry — jar produce for festival prices.
+//   5. Valley Errands — a rotating board of neighbourly tasks.
+//   6. The Almanac Trials — seasonal challenges with ribbons.
+// State lives under S.valley so old saves migrate cleanly.
+
+const GREENHOUSE_BEDS = 6;
+const GREENHOUSE_CROPS = [
+  { id:'gh_tomato',   name:'Glasshouse tomato',   days:5, seed:26, sell:88,  emoji:'🍅' },
+  { id:'gh_cucumber', name:'Glasshouse cucumber', days:4, seed:20, sell:66,  emoji:'🥒' },
+  { id:'gh_pepper',   name:'Glasshouse pepper',   days:6, seed:30, sell:104, emoji:'🫑' },
+  { id:'gh_herb',     name:'Glasshouse basil',    days:3, seed:14, sell:48,  emoji:'🌿' },
+  { id:'gh_berry',    name:'Glasshouse berry',    days:6, seed:34, sell:118, emoji:'🍓' },
+  { id:'gh_melon',    name:'Glasshouse melon',    days:7, seed:38, sell:136, emoji:'🍈' },
+  { id:'gh_greens',   name:'Glasshouse greens',   days:3, seed:12, sell:42,  emoji:'🥬' },
+  { id:'gh_flower',   name:'Glasshouse orchid',   days:8, seed:44, sell:168, emoji:'🌸' },
+];
+const COMPOST_RECIPES = [
+  { id:'leaf_mould', name:'Leaf mould',      input:'forage', qty:3, days:2, boost:1.15 },
+  { id:'rich_mix',   name:'Rich valley mix', input:'crop',   qty:4, days:3, boost:1.30 },
+  { id:'golden_rot', name:'Golden rot',      input:'dish',   qty:2, days:4, boost:1.50 },
+];
+const PRESERVE_RECIPES = [
+  { id:'jam',      name:'Orchard jam',      needs:'apple',   qty:2, sell:150, emoji:'🍯' },
+  { id:'pickles',  name:'Terrace pickles',  needs:'cucumber',qty:2, sell:132, emoji:'🥒' },
+  { id:'chutney',  name:'Autumn chutney',   needs:'pumpkin', qty:2, sell:168, emoji:'🎃' },
+  { id:'cordial',  name:'Berry cordial',    needs:'strawberry',qty:3,sell:190, emoji:'🍓' },
+  { id:'honeycomb',name:'Honeycomb box',    needs:'honey',   qty:2, sell:176, emoji:'🍯' },
+  { id:'wool_yarn',name:'Valley yarn',      needs:'wool',    qty:2, sell:164, emoji:'🧶' },
+  { id:'cheese_wheel',name:'Aged cheese wheel',needs:'cheese',qty:2,sell:240, emoji:'🧀' },
+  { id:'dried_fruit',name:'Dried fruit tray',needs:'fig',     qty:3, sell:158, emoji:'🍇' },
+];
+const ERRANDS = [
+  { id:'e01', who:'Rosa',   text:'Carry a warm loaf to the miller',        reward:60,  hearts:1 },
+  { id:'e02', who:'Finn',   text:'Mend the pond jetty before dusk',        reward:75,  hearts:1 },
+  { id:'e03', who:'Marta',  text:'Gather windfall apples by the lane',     reward:55,  hearts:1 },
+  { id:'e04', who:'Plum',   text:'Polish the village notice board',        reward:50,  hearts:1 },
+  { id:'e05', who:'Wren',   text:'Move a hive away from the footpath',     reward:90,  hearts:1 },
+  { id:'e06', who:'Tam',    text:'Count the flock at the east gate',       reward:65,  hearts:1 },
+  { id:'e07', who:'Rosa',   text:'Taste-test three festival pies',         reward:45,  hearts:2 },
+  { id:'e08', who:'Finn',   text:'Untangle the spare fishing lines',       reward:58,  hearts:1 },
+  { id:'e09', who:'Marta',  text:'Water the window boxes on the lane',     reward:52,  hearts:1 },
+  { id:'e10', who:'Plum',   text:'Hang bunting for market day',            reward:70,  hearts:1 },
+  { id:'e11', who:'Wren',   text:'Plant bee balm along the aqueduct',      reward:84,  hearts:2 },
+  { id:'e12', who:'Tam',    text:'Patch the pasture fence',                reward:88,  hearts:1 },
+  { id:'e13', who:'Rosa',   text:'Deliver jam to the lantern keeper',      reward:62,  hearts:1 },
+  { id:'e14', who:'Finn',   text:'Clear reeds from the swimming spot',     reward:72,  hearts:1 },
+  { id:'e15', who:'Marta',  text:'Sort the seed library by season',        reward:66,  hearts:2 },
+  { id:'e16', who:'Plum',   text:'Judge the scarecrow contest',            reward:95,  hearts:2 },
+  { id:'e17', who:'Wren',   text:'Smoke the hives before harvest',         reward:92,  hearts:1 },
+  { id:'e18', who:'Tam',    text:'Shear the two oldest ewes',              reward:98,  hearts:1 },
+  { id:'e19', who:'Rosa',   text:'Knead dough for the harvest supper',     reward:68,  hearts:1 },
+  { id:'e20', who:'Finn',   text:'Row the lanterns out at dusk',           reward:110, hearts:2 },
+];
+const TRIALS = [
+  { id:'t_spring', season:0, name:'Spring Trial: first greens',   goal:12, metric:'harvest', ribbon:'🌱' },
+  { id:'t_summer', season:1, name:'Summer Trial: long light',     goal:20, metric:'harvest', ribbon:'☀️' },
+  { id:'t_autumn', season:2, name:'Autumn Trial: heavy baskets',  goal:26, metric:'harvest', ribbon:'🍂' },
+  { id:'t_winter', season:3, name:'Winter Trial: warm stores',    goal:8,  metric:'preserves',ribbon:'❄️' },
+  { id:'t_orders', season:-1,name:'Order Trial: five in a row',   goal:5,  metric:'orders',  ribbon:'📋' },
+  { id:'t_hearts', season:-1,name:'Friendship Trial: full lane',  goal:18, metric:'hearts',  ribbon:'💛' },
+  { id:'t_forage', season:-1,name:'Forager Trial: wild pantry',   goal:30, metric:'forage',  ribbon:'🧺' },
+  { id:'t_kitchen',season:-1,name:'Kitchen Trial: fifty plates',  goal:50, metric:'dishes',  ribbon:'🍳' },
+];
+const SEED_BANK_TIERS = [
+  { name:'Pouch shelf',  cap:40,  rate:0.05 },
+  { name:'Oak drawer',   cap:120, rate:0.10 },
+  { name:'Stone vault',  cap:300, rate:0.16 },
+];
+const SOIL_LEVELS = [
+  { name:'Tired soil',   min:0,   grow:0.92, quality:0.00 },
+  { name:'Honest soil',  min:20,  grow:1.00, quality:0.02 },
+  { name:'Kind soil',    min:50,  grow:1.08, quality:0.05 },
+  { name:'Rich soil',    min:90,  grow:1.16, quality:0.09 },
+  { name:'Legend soil',  min:140, grow:1.25, quality:0.14 },
+];
+
+function valleyState(){
+  if(!S.valley){
+    S.valley = {
+      greenhouse: Array.from({length:GREENHOUSE_BEDS},
+        () => ({ crop:null, grow:0, watered:false })),
+      seedBank: {}, seedBankTier: 0,
+      compost: [], soilHealth: 35,
+      preserves: {}, preservesMade: 0,
+      errandsDone: {}, errandDay: 0, errandBoard: [],
+      trials: {}, ribbons: [],
+      irrigation: false, coldFrames: 0,
+    };
+  }
+  return S.valley;
+}
+function soilLevel(){
+  const v = valleyState();
+  let level = SOIL_LEVELS[0];
+  for(const entry of SOIL_LEVELS)
+    if(v.soilHealth >= entry.min) level = entry;
+  return level;
+}
+function greenhousePlant(bedIndex, cropId){
+  const v = valleyState();
+  const bed = v.greenhouse[bedIndex];
+  const crop = GREENHOUSE_CROPS.find(c => c.id === cropId);
+  if(!bed || !crop || bed.crop) return false;
+  if(S.gold < crop.seed) return false;
+  S.gold -= crop.seed;
+  bed.crop = cropId;
+  bed.grow = 0;
+  bed.watered = true;
+  return true;
+}
+function greenhouseWater(bedIndex){
+  const bed = valleyState().greenhouse[bedIndex];
+  if(!bed || !bed.crop) return false;
+  bed.watered = true;
+  return true;
+}
+function greenhouseHarvest(bedIndex){
+  const v = valleyState();
+  const bed = v.greenhouse[bedIndex];
+  if(!bed || !bed.crop) return 0;
+  const crop = GREENHOUSE_CROPS.find(c => c.id === bed.crop);
+  if(!crop || bed.grow < crop.days) return 0;
+  const festivalBonus = festivalToday() ? 1.5 : 1;
+  const earned = Math.round(crop.sell * festivalBonus);
+  S.gold += earned;
+  S.totalEarned = (S.totalEarned || 0) + earned;
+  bed.crop = null;
+  bed.grow = 0;
+  bed.watered = false;
+  return earned;
+}
+function greenhouseTick(){
+  const v = valleyState();
+  const soil = soilLevel();
+  for(const bed of v.greenhouse){
+    if(!bed.crop) continue;
+    const crop = GREENHOUSE_CROPS.find(c => c.id === bed.crop);
+    if(!crop) continue;
+    const rate = (bed.watered ? 1 : 0.45) * soil.grow;
+    bed.grow = Math.min(crop.days, bed.grow + rate);
+    bed.watered = v.irrigation;
+  }
+}
+function seedBankDeposit(cropId, qty){
+  const v = valleyState();
+  const tier = SEED_BANK_TIERS[v.seedBankTier];
+  const held = Object.values(v.seedBank).reduce((a,b) => a+b, 0);
+  const room = Math.max(0, tier.cap - held);
+  const move = Math.min(qty, room, S.seeds[cropId] || 0);
+  if(move <= 0) return 0;
+  S.seeds[cropId] -= move;
+  v.seedBank[cropId] = (v.seedBank[cropId] || 0) + move;
+  return move;
+}
+function seedBankWithdraw(cropId, qty){
+  const v = valleyState();
+  const held = v.seedBank[cropId] || 0;
+  const move = Math.min(qty, held);
+  if(move <= 0) return 0;
+  v.seedBank[cropId] -= move;
+  S.seeds[cropId] = (S.seeds[cropId] || 0) + move;
+  return move;
+}
+function seedBankTick(){
+  const v = valleyState();
+  const tier = SEED_BANK_TIERS[v.seedBankTier];
+  for(const cropId of Object.keys(v.seedBank)){
+    const held = v.seedBank[cropId];
+    if(held >= 10) v.seedBank[cropId] = held + Math.floor(held * tier.rate / 10);
+  }
+}
+function seedBankUpgrade(){
+  const v = valleyState();
+  const next = SEED_BANK_TIERS[v.seedBankTier + 1];
+  if(!next) return false;
+  const cost = v.seedBankTier === 0 ? 350 : 900;
+  if(S.gold < cost) return false;
+  S.gold -= cost;
+  v.seedBankTier += 1;
+  return true;
+}
+function compostStart(recipeId){
+  const v = valleyState();
+  const recipe = COMPOST_RECIPES.find(r => r.id === recipeId);
+  if(!recipe || v.compost.length >= 3) return false;
+  v.compost.push({ recipe: recipeId, daysLeft: recipe.days });
+  return true;
+}
+function compostTick(){
+  const v = valleyState();
+  const finished = [];
+  for(const bin of v.compost){
+    bin.daysLeft -= 1;
+    if(bin.daysLeft <= 0) finished.push(bin);
+  }
+  v.compost = v.compost.filter(bin => bin.daysLeft > 0);
+  for(const bin of finished){
+    const recipe = COMPOST_RECIPES.find(r => r.id === bin.recipe);
+    if(recipe) v.soilHealth = Math.min(160,
+      v.soilHealth + Math.round(recipe.boost * 14));
+  }
+  v.soilHealth = Math.max(0, v.soilHealth - 1);
+  return finished.length;
+}
+function preserveMake(recipeId){
+  const v = valleyState();
+  const recipe = PRESERVE_RECIPES.find(r => r.id === recipeId);
+  if(!recipe) return false;
+  const bagCount = S.bag[recipe.needs] ? S.bag[recipe.needs].n : 0;
+  const ranchCount = S.ranch ? (S.ranch[recipe.needs] || 0) : 0;
+  if(bagCount + ranchCount < recipe.qty) return false;
+  let remaining = recipe.qty;
+  if(S.bag[recipe.needs]){
+    const take = Math.min(remaining, S.bag[recipe.needs].n);
+    S.bag[recipe.needs].n -= take;
+    remaining -= take;
+  }
+  if(remaining > 0 && S.ranch)
+    S.ranch[recipe.needs] = Math.max(0, (S.ranch[recipe.needs] || 0) - remaining);
+  v.preserves[recipeId] = (v.preserves[recipeId] || 0) + 1;
+  v.preservesMade += 1;
+  return true;
+}
+function preserveSell(recipeId){
+  const v = valleyState();
+  const recipe = PRESERVE_RECIPES.find(r => r.id === recipeId);
+  if(!recipe || !(v.preserves[recipeId] > 0)) return 0;
+  const festivalBonus = festivalToday() ? 2 : 1;
+  const marketBonus = S.day % 5 === 0 ? 1.5 : 1;
+  const earned = Math.round(recipe.sell * festivalBonus * marketBonus);
+  v.preserves[recipeId] -= 1;
+  S.gold += earned;
+  S.totalEarned = (S.totalEarned || 0) + earned;
+  return earned;
+}
+function errandBoardRefresh(){
+  const v = valleyState();
+  if(v.errandDay === S.day && v.errandBoard.length) return v.errandBoard;
+  v.errandDay = S.day;
+  const pool = ERRANDS.filter(e => !v.errandsDone[e.id]);
+  const picks = [];
+  let seed = S.day * 37 + S.season * 101;
+  while(picks.length < 3 && pool.length){
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    picks.push(pool.splice(seed % pool.length, 1)[0].id);
+  }
+  v.errandBoard = picks;
+  return picks;
+}
+function errandComplete(errandId){
+  const v = valleyState();
+  const errand = ERRANDS.find(e => e.id === errandId);
+  if(!errand || v.errandsDone[errandId]) return 0;
+  if(!errandBoardRefresh().includes(errandId)) return 0;
+  v.errandsDone[errandId] = true;
+  v.errandBoard = v.errandBoard.filter(id => id !== errandId);
+  S.gold += errand.reward;
+  S.totalEarned = (S.totalEarned || 0) + errand.reward;
+  return errand.reward;
+}
+function trialProgress(trial){
+  const v = valleyState();
+  switch(trial.metric){
+    case 'harvest':   return S.totalHarvest || 0;
+    case 'preserves': return v.preservesMade || 0;
+    case 'orders':    return S.ordersDone || 0;
+    case 'hearts': {
+      let hearts = S.martaHearts || 0;
+      for(const id of Object.keys(S.villagers || {}))
+        hearts += S.villagers[id].hearts || 0;
+      return hearts;
+    }
+    case 'forage':    return S.forageTotal || 0;
+    case 'dishes':    return Object.values(S.dishes || {})
+                        .reduce((a,b) => a+b, 0);
+    default:          return 0;
+  }
+}
+function trialCheck(){
+  const v = valleyState();
+  const won = [];
+  for(const trial of TRIALS){
+    if(v.trials[trial.id]) continue;
+    if(trial.season >= 0 && trial.season !== S.season) continue;
+    if(trialProgress(trial) >= trial.goal){
+      v.trials[trial.id] = true;
+      v.ribbons.push(trial.ribbon);
+      S.gold += 150;
+      won.push(trial);
+    }
+  }
+  return won;
+}
+function irrigationInstall(){
+  const v = valleyState();
+  if(v.irrigation || S.gold < 650) return false;
+  S.gold -= 650;
+  v.irrigation = true;
+  return true;
+}
+function coldFrameBuy(){
+  const v = valleyState();
+  if(v.coldFrames >= 4 || S.gold < 220) return false;
+  S.gold -= 220;
+  v.coldFrames += 1;
+  return true;
+}
+function valleyDailyTick(){
+  greenhouseTick();
+  seedBankTick();
+  compostTick();
+  errandBoardRefresh();
+  return trialCheck();
+}
+function valleySummary(){
+  const v = valleyState();
+  const soil = soilLevel();
+  return {
+    greenhouseReady: v.greenhouse.filter(bed => {
+      if(!bed.crop) return false;
+      const crop = GREENHOUSE_CROPS.find(c => c.id === bed.crop);
+      return crop && bed.grow >= crop.days;
+    }).length,
+    seedBankHeld: Object.values(v.seedBank).reduce((a,b) => a+b, 0),
+    seedBankTier: SEED_BANK_TIERS[v.seedBankTier].name,
+    soil: soil.name,
+    soilHealth: v.soilHealth,
+    preserves: Object.values(v.preserves).reduce((a,b) => a+b, 0),
+    errands: errandBoardRefresh().length,
+    ribbons: v.ribbons.length,
+    irrigation: v.irrigation,
+    coldFrames: v.coldFrames,
+  };
+}
+valleyState();
+window.EmberSystems = {
+  GREENHOUSE_CROPS, COMPOST_RECIPES, PRESERVE_RECIPES,
+  ERRANDS, TRIALS, SEED_BANK_TIERS, SOIL_LEVELS,
+  valleyState, soilLevel, valleySummary, valleyDailyTick,
+  greenhousePlant, greenhouseWater, greenhouseHarvest,
+  seedBankDeposit, seedBankWithdraw, seedBankUpgrade,
+  compostStart, preserveMake, preserveSell,
+  errandBoardRefresh, errandComplete, trialCheck,
+  irrigationInstall, coldFrameBuy,
+};
+// ---- end v37 valley systems expansion ----
