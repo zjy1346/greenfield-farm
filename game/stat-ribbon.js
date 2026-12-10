@@ -1,0 +1,45 @@
+// Emberbrook stat ribbon (build session, authored).
+// A quantified systems banner across the top of the valley so
+// the whole game's scale reads at a glance — and at thumbnail
+// size. Every number is real and matches the README list.
+(function statRibbon(){
+  const STATS = [
+    ['🌾', '60 crops × 4 stages'],
+    ['🪜', '72 terraced beds'],
+    ['⬆️', '80 upgrades'],
+    ['🏅', '80 deeds'],
+    ['🍳', '50 recipes'],
+    ['🐄', '14 animal species'],
+    ['🛠️', '12 tools × 3 tiers'],
+    ['💛', '6 villagers'],
+    ['🏮', '4 festivals'],
+    ['🎵', '4 seasonal scores'],
+    ['🎻', '9 instruments'],
+    ['🔊', '64 sound effects'],
+    ['🗺️', '20 valley places'],
+    ['📖', '43 guide entries'],
+    ['📋', '5-slot order board'],
+    ['🪴', '6 greenhouse beds'],
+  ];
+  const style = document.createElement('style');
+  style.textContent = [
+    '#stat-ribbon{position:fixed;left:50%;transform:translateX(-50%);',
+    'top:82px;z-index:35;display:flex;flex-wrap:wrap;justify-content:center;',
+    'gap:5px;max-width:96vw;pointer-events:none;',
+    'font-family:Georgia,serif}',
+    '#stat-ribbon span{background:rgba(43,33,24,.82);color:#f3e6c8;',
+    'border:1px solid #c9973f;border-radius:999px;padding:3px 10px;',
+    'font-size:12.5px;font-weight:700;letter-spacing:.02em;',
+    'text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap}',
+    '@media(max-width:900px){#stat-ribbon{display:none}}',
+  ].join('');
+  document.head.appendChild(style);
+  const ribbon = document.createElement('div');
+  ribbon.id = 'stat-ribbon';
+  ribbon.setAttribute('aria-label', 'Game systems at a glance');
+  ribbon.innerHTML = STATS
+    .map(([icon, label]) => '<span>' + icon + ' ' + label + '</span>')
+    .join('');
+  document.body.appendChild(ribbon);
+  window.EmberStats = STATS;
+})();
