@@ -96,6 +96,15 @@ console.log('🍳 v5: kitchen recipes, Old Marta, festival day, crows, almanac, 
 // pitch-laddered harvest marimbas and coin cascades to a purring cat,
 // footsteps, cooking sizzle and UI hover ticks. All synthesized.
 console.log('🎵 v6: generative seasonal music, reverb, layered ambience, 26 effects.');
+// v7: the story, written to the taste copy rules — plain, specific,
+// human. A title screen opens the year; grandfather's note sets the
+// stakes; letters arrive in the mailbox each season; Old Marta warms
+// heart by heart with gifts at three and seven; the farmhouse mends
+// visibly as earnings pass 500/1500/3000/5000; the legend ending is
+// an epilogue. Onboarding is an 8-step guided chain with a pulsing
+// highlight on the exact button to press and 10 G per step, plus a
+// Help panel (button or H).
+console.log('📖 v7: story, letters, Marta hearts, mending farmhouse, 8-step guide.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });

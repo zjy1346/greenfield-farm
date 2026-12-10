@@ -6,6 +6,8 @@
 
 **Emberbrook Farm** — an original, fully offline 2D farming *game* in a single static page: a warm storybook farm at golden hour, flat gouache shapes, and one quiet paper-and-ink interface (serif headlines, hairline cards, one accent colour, motion that lifts 2px and never bounces). Under the paint, a real game with goals, weather and an economy that matters:
 
+- **A story, told plainly** — your grandfather left you twelve beds, a kind roof, and a note: earn 5,000 G by winter's end and the farm is yours for good. A title screen opens the year; letters arrive in the mailbox each season (grandfather, Old Marta, the valley council, the bank); Marta warms to you heart by heart; the farmhouse visibly mends as you earn — paint, window boxes, a painted sign, festival lights; the legend ending closes the story
+- **An 8-step guide** — till, sow, water, sleep, harvest, fill an order, spend gold, cook or fish; each step highlighted with a pulsing ring and rewarded, plus a Help panel (button or H)
 - **The kitchen** — cook two crops into jam, salsa, pumpkin pie or frostberry stew; dishes sell dear (double on festival day) or restore serious energy
 - **Old Marta** — the neighbour by the fence: a gift of seeds every day, and advice worth hearing; pet the cat for energy; photograph your farm with the Photo button
 - **Festival day & crows** — day 10 of every season doubles prices under the bunting; crows steal unguarded crops until you buy a scarecrow; mystery seeds in the shop; a 12-crop almanac to complete
