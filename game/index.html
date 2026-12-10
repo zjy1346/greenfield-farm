@@ -702,7 +702,7 @@ function drawUI(t){buttons=[];
   const ranchRow=(e,label,sub2,btnTxt,fn,dis)=>{ctx.font='18px sans-serif';ctx.fillText(e,966,yy+13);ctx.fillStyle=INK;ctx.font='700 13px '+SANS;ctx.fillText(label,994,yy+5);
    ctx.fillStyle=MUTED;ctx.font='500 11.5px '+SANS;ctx.fillText(sub2,994,yy+21);
    if(dis){ctx.fillStyle=LEAF;ctx.font='700 12px '+SANS;ctx.textAlign='right';ctx.fillText(dis,1244,yy+12);ctx.textAlign='left'}
-   else btn(1174,yy-6,70,25,btnTxt,false,fn,true);yy+=31};
+   else btn(1174,yy-6,70,25,btnTxt,false,fn,true);yy+=29};
   ranchRow('🐔','Hens × '+S.chickens+' / 6','eggs '+S.ranch.egg+' in hand · '+S.eggsReady+' to collect · sell 20 G',
    'Hen 150',()=>{if(S.gold>=150){S.gold-=150;S.chickens++;sfx('cluck');guideAdvance(6);msg('A hen joins the yard. Eggs from tomorrow morning.');checkAch();save()}else{sfx('error');msg('Not enough gold for a hen.')}},S.chickens>=6?'full coop':null);
   ranchRow('🐝','Beehives × '+S.hives+' / 3','honey '+S.ranch.honey+' in hand · '+S.honeyReady+' to collect · sell 45 G',
@@ -725,7 +725,7 @@ function drawUI(t){buttons=[];
    ctx.fillStyle=MUTED;ctx.font='500 11px '+SANS;ctx.fillText(ingEmoji(r.a)+'+'+ingEmoji(r.b)+' · '+r.sell+' G',1096,yy+14);ctx.globalAlpha=1;
    if(can)btn(1108,yy-6,58,25,'Cook',false,()=>{ingTake(r.a);ingTake(r.b);S.dishes=S.dishes||{};S.dishes[r.id]=(S.dishes[r.id]||0)+1;sfx('cook');guideAdvance(7);burst(S.px,S.py-56,'#e8a33d',18);msg(r.name+', still warm. Sell it dear or eat it well.',3.5);save()},true);
    if(have)btn(1174,yy-6,70,25,'Sell '+r.sell,false,()=>{S.dishes[r.id]--;gainGold(Math.round(r.sell*(1+.1*skillLv('tongue'))*(S.day===10?2:marketDay()?1.5:1)));sfx('coin');save()},true);
-   yy+=25}
+   yy+=22}
   }
  // panel foot: the year at a glance (real numbers, no decoration for its own sake)
  ctx.strokeStyle=HAIR;ctx.beginPath();ctx.moveTo(966,600);ctx.lineTo(1244,600);ctx.stroke();
