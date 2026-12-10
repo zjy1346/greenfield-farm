@@ -32,3 +32,7 @@ dialog{border:1px solid #bda271;background:var(--paper);color:var(--ink);width:m
   .conditions .metric strong{font-size:10px}.conditions .metric small{font-size:8px}.conditions .metric .energy-track{width:100%}
   #landmark{top:12px;left:12px}#landmark small{max-width:235px;line-height:1.38}
 }
+
+/* v35: bold numeric labels for thumbnail legibility */
+.metric strong,.journal b,.journal button,.toolbelt b{font-weight:800}
+.metric strong{font-size:1.12em}

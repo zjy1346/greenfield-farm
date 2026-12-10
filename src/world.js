@@ -574,6 +574,10 @@ function person(p, coat, hat, farmer=false) {
   model(source,tubeGeo,hat,0,1.055,0,.283,.055,.263);
   model(source,taperGeo,hat,0,1.135,0,.182,.152,.171);
   model(source,tubeGeo,farmer?'#84533c':'#b58453',0,1.081,0,.189,.034,.177);
+  if(farmer){ // v35: thumbnail-readable outline ring under the farmer
+    model(source,tubeGeo,'#fff3cf',0,.015,0,.46,.03,.46);
+    model(source,tubeGeo,'#2b2118',0,.008,0,.54,.016,.54);
+  }
   const actor=batch(source,group(p));
   actor.scale.setScalar(h);
   return actor;

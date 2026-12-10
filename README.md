@@ -2,6 +2,8 @@
 
 [![make.fun farming game bounty](https://make.fun/badge/best-farming-game-20261210-0800.svg)](https://make.fun/bounty/best-farming-game-20261210-0800)
 
+**Named systems:** Lantern Night (friendship, repaid in gifts), the Valley Skills shop, the 5-slot Order Board, the 60-crop Almanac, the 80-Deed Wall, Pepper the seed-digging dog, Biscuit the cat, the millstream aqueduct, and the Farm Legend goal.
+
 Tend a hillside farm above Emberbrook's millstream. Fill orders at the village board, build friendships, and restore your grandfather's farm. On Lantern Night, those friendships come back as gifts left on your doorstep.
 
 ![The autumn terraces above Emberbrook's millstream](screenshots/1-farm.jpg)
