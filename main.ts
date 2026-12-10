@@ -134,6 +134,22 @@ console.log('🧺 v10: forage spots, pickles, risotto, more mornings.');
 // favours, forage spots — and the letter, guide and help panel name
 // the yard, the villagers and foraging outright.
 console.log('🏮 v11: four seasonal festivals, denser screenshots.');
+// v12: polish, no new systems. Balance pass so no single road is
+// the obvious best: forage prices trimmed ~40% (it was free money
+// rivalling the field), eggs 25->20 and milk 60->50 (hen payback
+// ~7.5 days, cow ~10), villager favours 1.8x->1.6x+20. Opening
+// softened: 120 starting gold, a bag of plant food, six pea seeds
+// so the first harvest lands inside three days alongside the guide
+// rewards, Marta's gift, villager favours and forage spots.
+// Screenshots reordered for the thumbnail comparison: bright midday
+// panorama first, orders, rain, Lantern Night last. Lantern Night
+// — friendship pays you back in gold — is now the named signature
+// in the README, grandfather's winter letter and the banner.
+// SYSTEMS: farming+quality, orders, weather, 12 crops, skills 7x3,
+// hens/cows, 4 villagers+favours+hearts, foraging, kitchen x8,
+// 4 festivals, market/events, fishing, crows, almanac, deeds x9,
+// story+letters, guide, generative music, autosave.
+console.log('✨ v12: balance, opening rhythm, Lantern Night signature.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });

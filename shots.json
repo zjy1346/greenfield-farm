@@ -1,6 +1,18 @@
 [
-  { "name": "1-orders.jpg", "query": "?shot=orders" },
-  { "name": "2-rain.jpg", "query": "?shot=rain" },
-  { "name": "3-farm.jpg", "query": "?shot=farm" },
-  { "name": "4-dusk.jpg", "query": "?shot=dusk" }
+  {
+    "name": "1-farm.jpg",
+    "query": "?shot=farm"
+  },
+  {
+    "name": "2-orders.jpg",
+    "query": "?shot=orders"
+  },
+  {
+    "name": "3-rain.jpg",
+    "query": "?shot=rain"
+  },
+  {
+    "name": "4-lantern.jpg",
+    "query": "?shot=dusk"
+  }
 ]
