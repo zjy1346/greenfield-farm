@@ -751,8 +751,8 @@ function drawUI(t){buttons=[];
  if(S.tab==='shop'){ctx.fillStyle=INK;ctx.font='700 19px '+SERIF;ctx.fillText('Seeds for '+SEASONS[S.season].toLowerCase(),966,yy);yy+=22;
   for(const c of CROPS.filter(c=>c.season===S.season)){ctx.font='20px sans-serif';ctx.fillText(c.emoji,966,yy+16);
    ctx.fillStyle=INK;ctx.font='700 14px '+SANS;ctx.fillText(c.name,996,yy+8);ctx.fillStyle=MUTED;ctx.font='500 12px '+SANS;ctx.fillText('×'+S.seeds[c.id]+' in hand · '+c.days+' days · sells '+c.sell+' G',996,yy+26);
-   btn(1176,yy-4,68,26,'Buy '+c.seed+' G',false,()=>{if(S.gold>=c.seed){S.gold-=c.seed;S.seeds[c.id]++;sfx('coin');guideAdvance(6);save()}else{sfx('error');msg('Not enough gold for that.')}},true);yy+=33}
-  yy+=8;ctx.strokeStyle=HAIR;ctx.beginPath();ctx.moveTo(966,yy);ctx.lineTo(1244,yy);ctx.stroke();yy+=30;
+   btn(1176,yy-4,68,26,'Buy '+c.seed+' G',false,()=>{if(S.gold>=c.seed){S.gold-=c.seed;S.seeds[c.id]++;sfx('coin');guideAdvance(6);save()}else{sfx('error');msg('Not enough gold for that.')}},true);yy+=30}
+  yy+=4;ctx.strokeStyle=HAIR;ctx.beginPath();ctx.moveTo(966,yy);ctx.lineTo(1244,yy);ctx.stroke();yy+=24;
   ctx.fillStyle=INK;ctx.font='700 19px '+SERIF;ctx.fillText('Make the farm bigger',966,yy);yy+=20;
   const ups=[['Watering can, level '+S.can,S.can>=3?'It reaches five beds now.':'Water more beds at once.',S.can===1?150:S.can===2?350:null,()=>{S.can++;sfx('level');msg('A better can. It waters '+(S.can===2?'three':'five')+' beds at once.')}],
    ['Plant food, one bag','Faster growth, finer quality.',15,()=>{S.fert++;sfx('coin');save()}],
@@ -764,7 +764,7 @@ function drawUI(t){buttons=[];
    ['More land',EXPAND[S.expand+1]?('Open the field to '+EXPAND[S.expand+1].cols+'×'+EXPAND[S.expand+1].rows+' beds.'):'Every bed you could want.',EXPAND[S.expand+1]?EXPAND[S.expand+1].cost:null,()=>{const nx=EXPAND[S.expand+1];const old=S.plots;S.expand++;const np=blankPlots(nx.cols*nx.rows);old.forEach((p,i)=>np[i]=p);S.plots=np;sfx('level');msg('New beds, fresh soil. '+nx.cols+'×'+nx.rows+' now.')}]];
   for(const u of ups){ctx.fillStyle=INK;ctx.font='700 14px '+SANS;ctx.fillText(u[0],966,yy+8);ctx.fillStyle=MUTED;ctx.font='500 12px '+SANS;ctx.fillText(u[1],966,yy+26);
    if(u[2]!=null)btn(1176,yy-4,68,28,u[2]+' G',false,()=>{if(S.gold>=u[2]){S.gold-=u[2];u[3]();save()}else{sfx('error');msg('Not enough gold for that.')}},true);
-   else{ctx.fillStyle=LEAF;ctx.font='700 12px '+SANS;ctx.textAlign='right';ctx.fillText('yours',1244,yy+14);ctx.textAlign='left'}yy+=30}}
+   else{ctx.fillStyle=LEAF;ctx.font='700 12px '+SANS;ctx.textAlign='right';ctx.fillText('yours',1244,yy+14);ctx.textAlign='left'}yy+=27}}
  if(S.tab==='skills'){ctx.fillStyle=INK;ctx.font='700 19px '+SERIF;ctx.fillText('The skill shop',966,yy);yy+=6;
   ctx.fillStyle=MUTED;ctx.font='500 12.5px '+SANS;ctx.fillText('Gold buys know-how. Three levels deep.',966,yy+16);yy+=28;
   for(const sk of SKILLS){const lv=skillLv(sk.id),maxed=lv>=3,cost=maxed?null:sk.cost[lv];
