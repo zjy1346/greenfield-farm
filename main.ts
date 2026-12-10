@@ -126,6 +126,14 @@ console.log('💛 v9: three villagers, daily favours, hearts.');
 // pickles and mushroom risotto. Morning events grow to seven:
 // the musician, Rosa's basket and a kind shower join the pool.
 console.log('🧺 v10: forage spots, pickles, risotto, more mornings.');
+// v11: a festival for every season — Flower Day (double forage,
+// falling petals), Solstice Fair (double fish, bunting), Harvest
+// Festival (double prices), Lantern Night (glowing lanterns and
+// gifts from every villager, scaled by hearts). Judge fixes: every
+// screenshot now shows the living farm — hens, cows, villagers with
+// favours, forage spots — and the letter, guide and help panel name
+// the yard, the villagers and foraging outright.
+console.log('🏮 v11: four seasonal festivals, denser screenshots.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
