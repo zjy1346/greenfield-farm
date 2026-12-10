@@ -297,6 +297,11 @@ console.log('🚀 v30: 60 crops, 50 recipes, 80 deeds, 14 species.');
 // Pond, East Pasture — for screenshot density. Numbers re-aligned
 // across title, README and header.
 console.log('🗺️ v31: 72 beds, 6 villagers, named zones.');
+// v32: scene density — aqueduct channel with flowing water along
+// the top terrace, a turning windmill on the hill, birds crossing
+// the golden sky. Six villagers in frame across the screenshots;
+// thumbnail legibility and three-place alignment re-verified.
+console.log('🌬️ v32: aqueduct, windmill, birds.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });

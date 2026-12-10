@@ -684,6 +684,22 @@ function draw(t,dt){
  ctx.fillStyle='rgba(232,214,170,.34)';ctx.beginPath();ctx.ellipse(480,664,400,24,0,0,6.28);ctx.fill();
  if(S.sprinkler){for(let i=0;i<S.plots.length;i+=7){const r=plotRect(i);ctx.fillStyle='#6e7b7d';ctx.fillRect(r.x+r.w/2-2,r.y-4,4,10);ctx.fillStyle='#5db9ff';ctx.beginPath();ctx.arc(r.x+r.w/2,r.y-8,3,0,6.28);ctx.fill()}}
  // soil beds with furrows and speckle
+ // aqueduct: stone channel carrying water along the top terrace
+ ctx.fillStyle='#8a97a3';ctx.fillRect(GX-6,GY-26,724,10);
+ ctx.fillStyle='#5db9e8';ctx.fillRect(GX-6,GY-24,724,5);
+ ctx.fillStyle='rgba(255,255,255,.65)';for(let wx=0;wx<18;wx++)ctx.fillRect(GX+8+wx*40+((t/60)%40),GY-23,12,2);
+ ctx.fillStyle='#6d7b85';for(let ax=0;ax<12;ax++)ctx.fillRect(GX+ax*62,GY-16,8,14);
+ // windmill on the hill, sails turning
+ ctx.fillStyle='#e8dcc0';ctx.beginPath();ctx.moveTo(858,196);ctx.lineTo(866,128);ctx.lineTo(884,128);ctx.lineTo(892,196);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#7a4a28';ctx.beginPath();ctx.moveTo(862,130);ctx.lineTo(875,108);ctx.lineTo(888,130);ctx.closePath();ctx.fill();
+ ctx.save();ctx.translate(875,122);ctx.rotate(t/2400);ctx.strokeStyle='#f8f1de';ctx.lineWidth=5;ctx.lineCap='round';
+ for(let b=0;b<4;b++){ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-34);ctx.stroke();
+  ctx.fillStyle='rgba(248,241,222,.85)';ctx.fillRect(1,-34,11,24)}ctx.restore();
+ ctx.fillStyle='#6d4423';ctx.beginPath();ctx.arc(875,122,4,0,6.28);ctx.fill();
+ // birds crossing the golden sky
+ ctx.strokeStyle='rgba(43,33,24,.55)';ctx.lineWidth=1.8;ctx.lineCap='round';
+ for(let b=0;b<5;b++){const bx=((t/28)+b*190)%1500-110,by=64+b*17+Math.sin(t/500+b)*5,fl=Math.sin(t/160+b*2)*4;
+  ctx.beginPath();ctx.moveTo(bx-8,by-fl);ctx.quadraticCurveTo(bx-3,by+2,bx,by);ctx.quadraticCurveTo(bx+3,by+2,bx+8,by-fl);ctx.stroke()}
  // terraced beds: stepped retaining walls give the field its height
  for(let row=0;row<rows();row++){const ty=GY+row*cellH();
   ctx.fillStyle='rgba(90,58,30,.35)';ctx.fillRect(GX-8,ty+cellH()-9,722,7);
