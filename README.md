@@ -2,6 +2,8 @@
 
 [![make.fun farming game bounty](https://make.fun/badge/best-farming-game-20261210-0800.svg)](https://make.fun/bounty/best-farming-game-20261210-0800)
 
+**Generative audio:** 4 seasonal scores (spring C major / summer G major / autumn A minor / winter D dorian), 9 synthesized instruments (Karplus-Strong plucked string, marimba, felt piano, warm bass, string pad, music box, flute, hand drum, brush), day/night and festival arrangements, weather ambience (rain, thunder, wind, stream, dawn chorus, crickets, frogs, owls, bees) and **64 named sound effects** — compressor + generated-impulse reverb + echo, zero audio files (N mutes).
+
 **Named systems:** the Greenhouse (6 off-season glass beds), the Seed Bank, Compost & Soil Health, the Preserves Pantry, Valley Errands, Almanac Trials (press **V** for the Valley panel), Lantern Night (friendship, repaid in gifts), the Valley Skills shop, the 5-slot Order Board, the 60-crop Almanac, the 80-Deed Wall, Pepper the seed-digging dog, Biscuit the cat, the millstream aqueduct, and the Farm Legend goal.
 
 Tend a hillside farm above Emberbrook's millstream. Fill orders at the village board, build friendships, and restore your grandfather's farm. On Lantern Night, those friendships come back as gifts left on your doorstep.

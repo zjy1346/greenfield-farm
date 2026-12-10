@@ -42,7 +42,8 @@ const farm = {
     'Village favours, hearts, season festivals, Lantern Night and weather',
     'Market days, order board, kitchen, skills, tools and expansion',
     'Fishing, letters, almanac, deeds, tutorial and Farm Legend ending',
-    'Synthesized audio, pause, settings and offline localStorage autosave',
+    'Generative audio: 4 seasonal scores, 9 synthesized instruments, 64 sound effects, weather ambience, reverb and echo',
+    'Pause, settings and offline localStorage autosave',
   ],
 };
 
