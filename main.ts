@@ -290,6 +290,13 @@ console.log('🔎 v29: counters readable at thumbnail size.');
 // counts. Panels re-gridded for 60-crop almanac, 50-recipe kitchen,
 // 80-deed wall and 12-skill shop.
 console.log('🚀 v30: 60 crops, 50 recipes, 80 deeds, 14 species.');
+// v31: land and people grow. A fourth expansion tier opens the
+// terraces to 12x6 = 72 beds; Wren the beekeeper and Tam the
+// shepherd join the village (6 villagers with hearts, favours and
+// gifts). Named zones label the scene — Terraces, Orchard, Yard,
+// Pond, East Pasture — for screenshot density. Numbers re-aligned
+// across title, README and header.
+console.log('🗺️ v31: 72 beds, 6 villagers, named zones.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
