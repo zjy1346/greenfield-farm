@@ -1,4 +1,4 @@
-# Emberbrook Farm — Golden-Hour Terraced Farming: 48 Multi-Stage Crops, 9 Animal Species, Beehives/Orchard, 4 Villagers with Hearts, 4 Seasonal Festivals incl. Lantern Night, Skill Shop, Order Board, Foraging & 40-Recipe Kitchen, 65 Deeds
+# Emberbrook Farm — Golden-Hour Terraced Farming: 48 Multi-Stage Crops, 9 Animal Species, Beehives/Orchard, 4 Villagers with Hearts, 4 Seasonal Festivals incl. Lantern Night, Skill Shop, 12 Tools × 3 Tiers, 5-Slot Order Board, Foraging & 40-Recipe Kitchen, 65 Deeds
 
 [![make.fun · best-farming-game-20261210-0800](https://make.fun/badge/best-farming-game-20261210-0800.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 [![rank](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/rank.svg)](https://make.fun/bounty/best-farming-game-20261210-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)

@@ -242,6 +242,13 @@ console.log('🍲 v22: 30 recipes, 32 deeds — scale, verified.');
 // Almanac, seed shop, kitchen and deed wall re-laid as dense grids
 // so the scale is visible in every screenshot.
 console.log('🏆 v23: 48 crops, 40 recipes, 65 deeds, 9 species.');
+// v24: tools and orders catch up. 12 tools x 3 tiers (hoe, spade,
+// can, sickle, basket, shears, pitchfork, rake, axe, rod, gloves,
+// boots — wood to brass to embersteel), each tier lightening
+// stamina costs, bought in the shop grid. The order board grows
+// to 5 slots drawing on all 48 crops. Upgrade total now: 21 skill
+// levels + 36 tool tiers + 8 farm upgrades = 65 upgrades.
+console.log('🛠️ v24: 12 tools x 3 tiers, 5-slot order board.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
