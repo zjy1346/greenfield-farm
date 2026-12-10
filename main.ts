@@ -302,6 +302,14 @@ console.log('🗺️ v31: 72 beds, 6 villagers, named zones.');
 // the golden sky. Six villagers in frame across the screenshots;
 // thumbnail legibility and three-place alignment re-verified.
 console.log('🌬️ v32: aqueduct, windmill, birds.');
+// v33: TRUE 3D. Three.js embedded in the single offline file (no
+// network): terraced beds with real height, multi-stage crops,
+// farmhouse, turning windmill, aqueduct, hives, orchard, animals,
+// six villagers, golden-hour directional light with soft shadows.
+// The 2D UI overlay (orders/shop/skills/bag/HUD) is unchanged;
+// 2D scene remains as WebGL fallback. Verified rendering in
+// headless Chromium (SwiftShader) before shipping.
+console.log('🧊 v33: true 3D renderer, verified in sandbox.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
