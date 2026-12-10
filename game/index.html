@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emberbrook Farm — a tiny seasonal farming game</title>
+<style>html,body{margin:0;height:100%;background:#1a2416;overflow:hidden}canvas{display:block;width:100vw;height:100vh}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head>
+<body><canvas id="game" width="1280" height="800" aria-label="Emberbrook Farm farming game"></canvas><p id="status" role="status"></p>
+<script>
+"use strict";
+// Emberbrook Farm — original game, all art/sound generated in code, no network.
+const cv=document.getElementById('game'),ctx=cv.getContext('2d');
+const W=1280,H=800;
+// ---------- audio (WebAudio, generated) ----------
+let AC=null,muted=false,musicTimer=0;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d,type='sine',v=.12,slide=0){if(muted||!audio())return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}
+function sfx(n){if(n==='plant'){tone(520,.12,'triangle',.15,180);tone(780,.1,'sine',.08)}if(n==='water'){tone(300,.25,'sine',.1,-140);tone(420,.2,'sine',.06,-100)}if(n==='hoe'){tone(140,.12,'square',.08,-40)}if(n==='harvest'){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.14,'triangle',.12),i*55))}if(n==='coin'){tone(988,.09,'square',.08);setTimeout(()=>tone(1318,.16,'square',.08),70)}if(n==='sleep'){[392,330,262].forEach((f,i)=>setTimeout(()=>tone(f,.3,'sine',.09),i*160))}if(n==='click')tone(660,.06,'triangle',.07)}
+const NOTES=[262,294,330,392,440,523,587,659];let mi=0;
+function music(dt){musicTimer-=dt;if(musicTimer<=0&&AC&&!muted){musicTimer=.42;const seq=[0,2,4,3,5,4,2,1];tone(NOTES[seq[mi%8]]/ (mi%16<8?1:2),.38,'triangle',.028);if(mi%2===0)tone(NOTES[seq[mi%8]]/4,.8,'sine',.02);mi++}}
+// ---------- state ----------
+const SEASONS=['Spring','Summer','Autumn','Winter'];
+const CROPS={turnip:{name:'Turnip',seed:8,sell:22,days:3,col:'#f5f0dc',leaf:'#58a34c',season:0},melon:{name:'Melon',seed:18,sell:55,days:5,col:'#7ec850',leaf:'#2e7d32',season:1},pumpkin:{name:'Pumpkin',seed:14,sell:44,days:4,col:'#f28c28',leaf:'#4e8c3a',season:2},berry:{name:'Frostberry',seed:20,sell:62,days:5,col:'#7fb3ff',leaf:'#3a6ea5',season:3}};
+const keys=Object.keys(CROPS);
+let S;
+function newGame(){S={day:1,season:0,year:1,gold:60,stamina:100,time:8,tool:'hoe',seed:'turnip',seeds:{turnip:6,melon:2,pumpkin:2,berry:1},harvest:{turnip:0,melon:0,pumpkin:0,berry:0},plots:[],msg:'Welcome to Emberbrook Farm! Till, plant, water, harvest.',msgT:5,particles:[],floaters:[],px:300,py:560,dir:1,walk:0,toolAnim:0,shake:0}
+for(let y=0;y<5;y++)for(let x=0;x<8;x++)S.plots.push({x,y,tilled:false,crop:null,stage:0,watered:false,grow:0});
+}
+newGame();
+// staged screenshot scenes
+const q=new URLSearchParams(location.search),shot=q.get('shot');
+function stage(name){
+ if(name==='spring'){S.day=3;S.time=9.5;S.plots.forEach((p,i)=>{p.tilled=true;if(i%3===0){p.crop='turnip';p.stage=i%4;p.watered=i%2===0}});S.px=430;S.py=430;S.tool='seed'}
+ if(name==='mature'){S.day=12;S.season=1;S.time=11;S.gold=148;S.harvest.turnip=4;S.plots.forEach((p,i)=>{p.tilled=true;p.crop=i%2?'melon':'turnip';p.stage=3;p.watered=true});S.px=560;S.py=470;S.tool='harvest'}
+ if(name==='harvest'){S.day=12;S.season=2;S.time=15.5;S.gold=186;S.plots.forEach((p,i)=>{p.tilled=true;if(i<28){p.crop='pumpkin';p.stage=i%5===0?2:3;p.watered=true}});S.px=520;S.py=440;S.tool='harvest';burst(560,420,'#f28c28');S.floaters.push({x:560,y:380,t:2,txt:'+44 G  Pumpkin!'})}
+ if(name==='dusk'){S.day=7;S.time=19.2;S.plots.forEach((p,i)=>{p.tilled=true;if(i%2===0){p.crop='turnip';p.stage=1+(i%3);p.watered=true}});S.px=380;S.py=500;S.tool='water'}
+}
+if(shot)stage(shot);
+// ---------- helpers ----------
+const GX=150,GY=210,TW=86,TH=76;
+function plotRect(p){return{x:GX+p.x*TW,y:GY+p.y*TH,w:TW-8,h:TH-8}}
+function burst(x,y,col){for(let i=0;i<22;i++){const a=Math.random()*6.28,s=40+Math.random()*130;S.particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-60,t:0,life:.7+Math.random()*.5,col,r:2+Math.random()*3})}}
+function floater(x,y,txt){S.floaters.push({x,y,t:2.2,txt})}
+function spend(n){if(S.stamina<n){S.msg='Too tired! Sleep (click the farmhouse / press N).';S.msgT=3;return false}S.stamina-=n;return true}
+function interact(p){
+ const r=plotRect(p),cx=r.x+r.w/2,cy=r.y+r.h/2;S.toolAnim=.25;
+ if(S.tool==='hoe'&&!p.tilled){if(!spend(4))return;p.tilled=true;sfx('hoe');burst(cx,cy,'#8a5a2b')}
+ else if(S.tool==='seed'){if(!p.tilled||p.crop){S.msg='Needs empty tilled soil.';S.msgT=2;return}if(S.seeds[S.seed]<=0){S.msg='No '+CROPS[S.seed].name+' seeds — buy more in the shop (right).';S.msgT=3;return}if(CROPS[S.seed].season!==S.season){S.msg=CROPS[S.seed].name+' grows in '+SEASONS[CROPS[S.seed].season]+' only.';S.msgT=3;return}if(!spend(3))return;S.seeds[S.seed]--;p.crop=S.seed;p.stage=0;p.grow=0;sfx('plant');burst(cx,cy,'#7ec850')}
+ else if(S.tool==='water'){if(!p.tilled){return}if(!spend(2))return;p.watered=true;sfx('water');for(let i=0;i<10;i++)S.particles.push({x:cx+(Math.random()-.5)*50,y:cy-30,vx:(Math.random()-.5)*30,vy:60+Math.random()*60,t:0,life:.5,col:'#5db9ff',r:2})}
+ else if(S.tool==='harvest'){if(p.crop&&p.stage>=3){if(!spend(3))return;S.harvest[p.crop]++;floater(cx,cy-10,'+1 '+CROPS[p.crop].name);burst(cx,cy,CROPS[p.crop].col);sfx('harvest');p.crop=null;p.stage=0;p.grow=0;p.watered=false}else{S.msg='Not ripe yet — water it and sleep.';S.msgT=2}}
+ document.getElementById('status').textContent=S.msg;
+}
+function sleep(){sfx('sleep');S.day++;if(S.day>10){S.day=1;S.season=(S.season+1)%4;if(S.season===0)S.year++}
+ S.plots.forEach(p=>{if(p.crop&&p.watered){p.grow++;const need=CROPS[p.crop].days;p.stage=Math.min(3,Math.floor(p.grow/need*3.99))}p.watered=false});
+ S.stamina=100;S.time=7.5;S.msg='Day '+S.day+' of '+SEASONS[S.season]+' — crops grew overnight.';S.msgT=4;burst(S.px,S.py-40,'#ffe27a')}
+// ---------- input ----------
+const held={};addEventListener('keydown',e=>{held[e.key.toLowerCase()]=true;audio();
+ if(e.key==='1')S.tool='hoe';if(e.key==='2')S.tool='seed';if(e.key==='3')S.tool='water';if(e.key==='4')S.tool='harvest';
+ if(e.key.toLowerCase()==='n')sleep();if(e.key.toLowerCase()==='m')muted=!muted;
+ if(e.key===' '||e.key==='e'){e.preventDefault();const near=S.plots.map(p=>({p,d:Math.hypot(S.px-(plotRect(p).x+40),S.py-(plotRect(p).y+34))})).sort((a,b)=>a.d-b.d)[0];if(near&&near.d<95)interact(near.p)}
+ if(e.key==='Tab'){e.preventDefault();const i=keys.indexOf(S.seed);S.seed=keys[(i+1)%4]}});
+addEventListener('keyup',e=>held[e.key.toLowerCase()]=false);
+cv.addEventListener('pointerdown',e=>{audio();const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
+ // shop buttons
+ for(const b of buttons){if(mx>b.x&&mx<b.x+b.w&&my>b.y&&my<b.y+b.h){b.fn();return}}
+ if(mx>40&&mx<210&&my>60&&my<180){sleep();return}
+ const p=S.plots.find(p=>{const q=plotRect(p);return mx>q.x&&mx<q.x+q.w&&my>q.y&&my<q.y+q.h});
+ if(p){S.px=plotRect(p).x+40;S.py=plotRect(p).y+70;interact(p)}});
+let buttons=[];
+// ---------- drawing ----------
+function rr(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawCrop(p,r){if(!p.crop)return;const c=CROPS[p.crop],cx=r.x+r.w/2,by=r.y+r.h-8,s=p.stage;
+ ctx.strokeStyle='#3f7a2e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx,by);ctx.lineTo(cx,by-10-s*9);ctx.stroke();
+ if(s>=1){ctx.fillStyle=c.leaf;for(const dx of[-10,0,10]){ctx.beginPath();ctx.ellipse(cx+dx,by-12-s*6,9,5,dx*.05,0,6.28);ctx.fill()}}
+ if(s>=2){ctx.fillStyle=c.col;ctx.beginPath();ctx.arc(cx,by-22,6,0,6.28);ctx.fill()}
+ if(s>=3){ctx.fillStyle=c.col;for(const[dx,dy,rad]of[[-10,-16,10],[10,-14,9],[0,-30,12]]){ctx.beginPath();ctx.arc(cx+dx,by+dy,rad,0,6.28);ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(cx+dx-3,by+dy-3,3,0,6.28);ctx.fill();ctx.fillStyle=c.col}ctx.fillStyle='#ffd94d';ctx.font='bold 15px sans-serif';ctx.fillText('✦',cx+14,by-38)}
+}
+let amb=[];for(let i=0;i<60;i++)amb.push({x:Math.random()*W,y:Math.random()*H,p:Math.random()*6.28,s:.3+Math.random()});
+function draw(t,dt){
+ // sky / ground by season
+ const pal=[['#aee3a0','#79bd6b'],['#ffe08a','#7ec850'],['#f7b267','#a9713a'],['#dfeef7','#b8d4e8']][S.season];
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // distant hills + trees
+ ctx.fillStyle='rgba(60,110,60,.35)';ctx.beginPath();ctx.ellipse(200,215,340,70,0,Math.PI,0);ctx.ellipse(900,210,420,80,0,Math.PI,0);ctx.fill();
+ for(let i=0;i<9;i++){const x=60+i*145,y=168+((i*37)%18);ctx.fillStyle='#6b4423';ctx.fillRect(x-4,y,8,26);ctx.fillStyle=S.season===2?'#d97b29':S.season===3?'#e8f2f7':'#3e8e4f';ctx.beginPath();ctx.arc(x,y-12,24,0,6.28);ctx.arc(x-18,y-2,16,0,6.28);ctx.arc(x+18,y-2,16,0,6.28);ctx.fill()}
+ // farmhouse
+ rr(40,60,170,118,8,'#8a4b2a');rr(28,42,194,34,8,'#5d331d');ctx.fillStyle='#ffd94d';ctx.fillRect(108,108,34,58);ctx.fillStyle='#ffeeb0';ctx.fillRect(58,88,30,26);ctx.fillRect(160,88,30,26);ctx.fillStyle='#fff';ctx.font='13px sans-serif';ctx.fillText('🏠 click / N = sleep',44,196);
+ // path
+ ctx.fillStyle='rgba(230,205,150,.55)';ctx.beginPath();ctx.ellipse(640,640,560,55,0,0,6.28);ctx.fill();
+ // plots
+ for(const p of S.plots){const r=plotRect(p);
+  if(p.tilled){rr(r.x,r.y,r.w,r.h,10,p.watered?'#6d4423':'#8a5a2b');ctx.strokeStyle='rgba(0,0,0,.18)';for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(r.x+6,r.y+i*r.h/4);ctx.lineTo(r.x+r.w-6,r.y+i*r.h/4);ctx.stroke()}}
+  else{rr(r.x,r.y,r.w,r.h,10,'rgba(255,255,255,.14)');ctx.strokeStyle='rgba(70,50,20,.35)';ctx.strokeRect(r.x+3,r.y+3,r.w-6,r.h-6)}
+  drawCrop(p,r)}
+ // ambient particles: leaves/pollen/fireflies by light
+ const night=S.time>18.5||S.time<6;
+ for(const a of amb){a.y+=Math.sin(t/900+a.p)*.12;a.x+=.08;if(a.x>W)a.x=0;ctx.fillStyle=night?'rgba(255,240,150,.9)':(S.season===2?'rgba(230,120,40,.6)':'rgba(255,255,220,.55)');ctx.beginPath();ctx.arc(a.x,a.y,night?2:3,0,6.28);ctx.fill()}
+ // character with tool
+ const bob=S.walk>0?Math.sin(t/90)*3:0,x=S.px,y=S.py+bob;
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.ellipse(x,y+4,20,6,0,0,6.28);ctx.fill();
+ ctx.fillStyle='#2e5e8c';ctx.fillRect(x-11,y-28,22,26); // body
+ ctx.fillStyle='#f2c79b';ctx.beginPath();ctx.arc(x,y-38,12,0,6.28);ctx.fill(); // head
+ ctx.fillStyle='#e0a51f';ctx.beginPath();ctx.arc(x,y-42,13,Math.PI,0);ctx.fill();ctx.fillRect(x-16,y-44,32,5); // hat
+ ctx.strokeStyle='#f2c79b';ctx.lineWidth=5;const sw=S.toolAnim>0?Math.sin(S.toolAnim*22)*10:0;
+ ctx.beginPath();ctx.moveTo(x+10*S.dir,y-20);ctx.lineTo(x+(22+sw)*S.dir,y-8+sw*.4);ctx.stroke();
+ // tool icon at hand
+ ctx.font='24px sans-serif';ctx.fillText({hoe:'⛏️',seed:'🌱',water:'💧',harvest:'🧺'}[S.tool],x+(20+sw)*S.dir-8,y-2+sw*.4);
+ // particles & floaters
+ S.particles=S.particles.filter(p=>p.t< p.life);for(const p of S.particles){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt;ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill();ctx.globalAlpha=1}
+ S.floaters=S.floaters.filter(f=>f.t>0);for(const f of S.floaters){f.t-=dt;f.y-=22*dt;ctx.font='bold 17px sans-serif';ctx.fillStyle='#fff';ctx.strokeStyle='rgba(0,0,0,.5)';ctx.strokeText(f.txt,f.x-30,f.y);ctx.fillText(f.txt,f.x-30,f.y)}
+ // day/night tint
+ let dark=0;if(S.time>17)dark=Math.min(.48,(S.time-17)*.14);if(S.time<6)dark=.4;
+ if(dark>0){ctx.fillStyle=`rgba(18,22,60,${dark})`;ctx.fillRect(0,0,W,H);ctx.fillStyle='rgba(255,220,120,.28)';ctx.beginPath();ctx.ellipse(125,135,70,55,0,0,6.28);ctx.fill()}
+ // ---- UI top bar ----
+ rr(230,18,700,54,12,'rgba(20,30,16,.78)');ctx.fillStyle='#fff';ctx.font='bold 19px sans-serif';
+ ctx.fillText(`📅 Day ${S.day} · ${SEASONS[S.season]} · Year ${S.year}`,246,52);ctx.fillText(`🕐 ${String(Math.floor(S.time)).padStart(2,'0')}:${String(Math.floor((S.time%1)*60)).padStart(2,'0')}`,560,52);ctx.fillStyle='#ffd94d';ctx.fillText(`🪙 ${S.gold} G`,700,52);
+ ctx.fillStyle='#333';rr(810,34,105,16,8,'#333');rr(810,34,105*Math.max(0,S.stamina)/100,16,8,S.stamina<25?'#e74c3c':'#7ec850');ctx.fillStyle='#fff';ctx.font='11px sans-serif';ctx.fillText('stamina',838,46);
+ // toolbar
+ const tools=[['hoe','⛏️ Hoe (1)'],['seed','🌱 Plant (2)'],['water','💧 Water (3)'],['harvest','🧺 Harvest (4)']];
+ tools.forEach((tl,i)=>{const x=250+i*160;rr(x,724,148,58,10,S.tool===tl[0]?'#ffd94d':'rgba(20,30,16,.8)');ctx.fillStyle=S.tool===tl[0]?'#222':'#fff';ctx.font='bold 15px sans-serif';ctx.fillText(tl[1],x+12,760)});
+ // seed selector
+ rr(910,724,330,58,10,'rgba(20,30,16,.8)');ctx.fillStyle='#fff';ctx.font='14px sans-serif';ctx.fillText(`Seed [Tab]: ${CROPS[S.seed].name} ×${S.seeds[S.seed]} (${SEASONS[CROPS[S.seed].season]})`,922,760);
+ // ---- shop / inventory panel ----
+ buttons=[];rr(950,86,308,610,14,'rgba(24,34,20,.88)');ctx.fillStyle='#ffd94d';ctx.font='bold 19px sans-serif';ctx.fillText('🎒 Inventory & Shop',968,118);
+ ctx.fillStyle='#fff';ctx.font='15px sans-serif';let yy=148;
+ ctx.fillText('Seeds / Harvest',968,yy);yy+=8;
+ for(const k of keys){yy+=26;ctx.font='13px sans-serif';ctx.fillText(`${CROPS[k].name} 🌱${S.seeds[k]} 🧺${S.harvest[k]}`,968,yy);
+  const by=yy-18;buttons.push({x:1092,y:by,w:76,h:22,fn:()=>{if(S.gold>=CROPS[k].seed){S.gold-=CROPS[k].seed;S.seeds[k]++;sfx('coin')}else{S.msg='Not enough gold.';S.msgT=2}}});rr(1092,by,76,22,6,'#3e8e4f');ctx.fillStyle='#fff';ctx.font='12px sans-serif';ctx.fillText(`Buy ${CROPS[k].seed}G`,1098,by+15);ctx.font='15px sans-serif';ctx.fillStyle='#fff';
+  buttons.push({x:1174,y:by,w:76,h:22,fn:()=>{if(S.harvest[k]>0){S.harvest[k]--;S.gold+=CROPS[k].sell;sfx('coin');floater(1100,by,'+'+CROPS[k].sell+' G')}}});rr(1174,by,76,22,6,'#b8860b');ctx.fillStyle='#fff';ctx.font='12px sans-serif';ctx.fillText(`Sell ${CROPS[k].sell}G`,1179,by+15);ctx.font='15px sans-serif';ctx.fillStyle='#fff'}
+ yy+=44;ctx.fillStyle='#ffe9a8';ctx.font='14px sans-serif';
+ ['How to play:','• Move: WASD / arrows, or click a plot','• Tools: keys 1–4 · Tab changes seed','• Space/E: use tool on nearest plot','• Water, then sleep to grow crops','• Sell harvest, buy seeds, repeat!','• Season changes every 10 days','• M: mute music & sounds'].forEach(l=>{ctx.fillText(l,968,yy);yy+=24});
+ if(S.msgT>0){rr(250,650,680,52,12,'rgba(0,0,0,.72)');ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText(S.msg,266,682)}
+}
+// ---------- loop ----------
+let last=performance.now();
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;
+ let dx=0,dy=0;if(held['a']||held['arrowleft'])dx=-1;if(held['d']||held['arrowright'])dx=1;if(held['w']||held['arrowup'])dy=-1;if(held['s']||held['arrowdown'])dy=1;
+ if(dx||dy){S.walk=1;S.dir=dx||S.dir;S.px=Math.max(30,Math.min(920,S.px+dx*190*dt));S.py=Math.max(230,Math.min(710,S.py+dy*190*dt))}else S.walk=0;
+ if(!shot){S.time+=dt*.12;if(S.time>=22){sleep()} if(S.msgT>0)S.msgT-=dt; if(S.toolAnim>0)S.toolAnim-=dt; music(dt)}
+ draw(t,dt);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></body></html>
