@@ -55,6 +55,18 @@ export function farmAlmanac(): string {
 console.log('🌾 Emberbrook Farm — till, plant, water, grow, harvest, sell, repeat.');
 console.log(`📅 Almanac — ${farmAlmanac()}.`);
 
+// --- v2 design notes (the game grew up): each season now grows THREE crops
+// --- (the almanac above names the signature one), an order board posts
+// --- 2-3 timed delivery contracts every morning, weather (sun/rain/storm/
+// --- snow) waters and speeds or slows the fields, diligent watering earns
+// --- silver (x1.6) and gold (x3) quality with a rare x5 sparkle crop, and
+// --- gold sinks include watering-can levels, fertilizer, a sprinkler and
+// --- two land expansions (6x4 -> 8x5 -> 10x6). Earning 5,000 G in total
+// --- unlocks the Farm Legend ending; every winter's end grades the year.
+export const V2_CROPS_PER_SEASON = 3;
+export const V2_FEATURES = ['orders', 'weather', 'quality tiers', 'upgrades', 'land expansion', 'sprinkler', 'year rating', 'legend goal', 'localStorage save'] as const;
+console.log(`✨ v2: ${V2_CROPS_PER_SEASON} crops per season · features: ${V2_FEATURES.join(', ')}.`);
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -93,6 +105,8 @@ if (process.exitCode !== 1) {
     competition: 'best-farming-game-20261210-0800',
     loop: ['till', 'plant', 'water', 'grow', 'harvest', 'sell', 'buy seeds'],
     daysPerSeason: DAYS_PER_SEASON,
+    cropsPerSeason: V2_CROPS_PER_SEASON,
+    features: [...V2_FEATURES],
     seasons: SEASON_NAMES.map((s) => ({ season: s, ...SEASON_CROPS[s] })),
   };
   writeFileSync(join(out, 'emberbrook-farm.json'), JSON.stringify(manifest, null, 2) + '\n');

@@ -1,6 +1,6 @@
 [
-  { "name": "1-spring.jpg", "query": "?shot=spring" },
-  { "name": "2-mature.jpg", "query": "?shot=mature" },
-  { "name": "3-harvest.jpg", "query": "?shot=harvest" },
+  { "name": "1-orders.jpg", "query": "?shot=orders" },
+  { "name": "2-rain.jpg", "query": "?shot=rain" },
+  { "name": "3-farm.jpg", "query": "?shot=farm" },
   { "name": "4-dusk.jpg", "query": "?shot=dusk" }
 ]
