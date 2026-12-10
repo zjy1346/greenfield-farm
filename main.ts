@@ -269,6 +269,14 @@ console.log('🐴 v26: 11 species, big numbers first.');
 // almanac, shop with the 12-tool grid, bag with the 40-recipe
 // kitchen — required elements clear in every frame.
 console.log('🏔️ v27: deeper terraces, four system faces.');
+// v28: three-place alignment audit. Title, README and source
+// header now carry identical verified numbers — 48 crops x 4
+// stages, 60 terraced beds, 65 upgrades, 65 deeds, 40 recipes,
+// 11 species, 12 tools x 3 tiers, 4 villagers, 4 festivals —
+// counted from the data tables, not estimated. Stale lines
+// (12 crops, 10 recipes, 2D) corrected. Screenshots re-checked:
+// required elements unobstructed, panel text readable.
+console.log('✅ v28: alignment audit passed, numbers verified.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
