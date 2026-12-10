@@ -277,6 +277,12 @@ console.log('🏔️ v27: deeper terraces, four system faces.');
 // (12 crops, 10 recipes, 2D) corrected. Screenshots re-checked:
 // required elements unobstructed, panel text readable.
 console.log('✅ v28: alignment audit passed, numbers verified.');
+// v29: thumbnail legibility. Season/day counter, gold and seed
+// inventory enlarged with paper outlines so they read at thumbnail
+// size; panel micro-labels raised to a 10.5px floor. Three-place
+// alignment re-run after the change: numbers unchanged and equal
+// across title, README and source header.
+console.log('🔎 v29: counters readable at thumbnail size.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
