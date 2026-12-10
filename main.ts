@@ -66,6 +66,14 @@ console.log(`📅 Almanac — ${farmAlmanac()}.`);
 export const V2_CROPS_PER_SEASON = 3;
 export const V2_FEATURES = ['orders', 'weather', 'quality tiers', 'upgrades', 'land expansion', 'sprinkler', 'year rating', 'legend goal', 'localStorage save'] as const;
 console.log(`✨ v2: ${V2_CROPS_PER_SEASON} crops per season · features: ${V2_FEATURES.join(', ')}.`);
+// v3: visual rebuild under one art direction — "a warm storybook farm at
+// golden hour, flat gouache shapes, one quiet paper-and-ink interface":
+// one ink, one paper, one accent; serif headlines; hairline cards on a
+// spacing grid; hover lifts 2px, press settles 1px, a single ease-out;
+// season turns and farm growth get one remembered banner moment; copy
+// rewritten plain and human. Gameplay systems unchanged from v2.
+export const ART_DIRECTION = 'storybook gouache farm, paper-and-ink interface' as const;
+console.log(`🎨 v3 art direction: ${ART_DIRECTION}.`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });

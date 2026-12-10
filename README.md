@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/rank.svg)](https://make.fun/bounty/best-farming-game-20261210-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 [![reward](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/reward.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 
-**Emberbrook Farm v2** — an original, fully offline 2D farming *game* in a single static page, rebuilt as a real game with goals, weather and an economy that matters:
+**Emberbrook Farm** — an original, fully offline 2D farming *game* in a single static page: a warm storybook farm at golden hour, flat gouache shapes, and one quiet paper-and-ink interface (serif headlines, hairline cards, one accent colour, motion that lifts 2px and never bounces). Under the paint, a real game with goals, weather and an economy that matters:
 
 - **Order board** — 2–3 timed delivery contracts every morning (1.5× market price + bonus) give every day a purpose
 - **Weather** — sun, cloud, wind, rain, storms and snow, with tomorrow's forecast; rain waters the whole field, storms supercharge growth, snow slows it
