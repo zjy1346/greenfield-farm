@@ -1,6 +1,8 @@
 # Emberbrook Farm — True 3D Golden-Hour Terraced Valley: 60 Crops × 4 Stages, 72 Terraced Beds, 80 Upgrades, 80 Deeds, 50 Recipes, 14 Animal Species, 12 Tools × 3 Tiers, 6 Villagers with Hearts, 4 Seasonal Festivals incl. Lantern Night, Skill Shop, 5-Slot Order Board & Foraging
 
-[![make.fun farming game bounty](https://make.fun/badge/best-farming-game-20261210-0800.svg)](https://make.fun/bounty/best-farming-game-20261210-0800)
+[![make.fun · best-farming-game-20261210-0800](https://make.fun/badge/best-farming-game-20261210-0800.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
+[![rank](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/rank.svg)](https://make.fun/bounty/best-farming-game-20261210-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
+[![reward](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/reward.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 
 **Generative audio:** 4 seasonal scores (spring C major / summer G major / autumn A minor / winter D dorian), 9 synthesized instruments (Karplus-Strong plucked string, marimba, felt piano, warm bass, string pad, music box, flute, hand drum, brush), day/night and festival arrangements, weather ambience (rain, thunder, wind, stream, dawn chorus, crickets, frogs, owls, bees) and **64 named sound effects** — compressor + generated-impulse reverb + echo, zero audio files (N mutes).
 
