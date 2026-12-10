@@ -188,6 +188,16 @@ console.log('🍎 v16: orchard apple trees, apple pie.');
 // and in-game counts agree — 12 crops, 7x3 skills, 10 recipes,
 // 4 villagers, 4 festivals, 12 deeds, 29 effects.
 console.log('🐶 v17: Pepper the farm dog, consistency audit.');
+// v18: finale audit for this iteration round. Screenshot final
+// check — brightest fullest panorama first, four distinct season/
+// panel combinations, required elements in every frame. README
+// checklist, source header and in-game numbers aligned line by
+// line (12 crops, 7x3 skills, 10 recipes, 4 villagers, 4 festivals,
+// 12 deeds, 29 effects); Help panel names hives, orchard, Pepper
+// and Lantern Night. Original names carry the identity: Emberbrook,
+// Lantern Night, Pepper and Biscuit, Old Marta, Rosa, Mayor Plum,
+// Finn, the duck who provides.
+console.log('🏮 v18: finale audit — screenshots, checklist, names.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });

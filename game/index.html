@@ -10,15 +10,16 @@
    SYSTEMS: till/plant/water/grow/harvest/sell loop · 12 seasonal crops
    with silver/gold/sparkle quality tiers · order board (timed contracts)
    · weather + forecast (rain waters, storms boost, snow slows) ·
-   skill shop (7 skills x 3 levels) · hens & cows (eggs and milk daily)
+   skill shop (7 skills x 3 levels) · hens, cows, beehives & orchard
+   (eggs, milk, honey, apples) · Pepper the farm dog & Biscuit the cat
    · 4 villagers with daily favours and friendship hearts · daily
-   foraging (seasonal wild foods) · kitchen (8 recipes) · 4 seasonal
+   foraging (seasonal wild foods) · kitchen (10 recipes) · 4 seasonal
    festivals incl. Lantern Night, where friendship pays back in gold ·
    market days + 7 morning events · fishing · crows & scarecrow ·
-   12-crop almanac · 9 achievement deeds · story with mailbox letters ·
+   12-crop almanac · 12 achievement deeds · story with mailbox letters ·
    8-step tutorial guide · settings panel · pause · endgame Farm
    Legend goal with yearly grading · generative seasonal music +
-   28 synthesized sound effects · localStorage autosave.
+   29 synthesized sound effects · localStorage autosave.
    Everything (art, sound, music) is generated in code. No network.
    ===================================================================== */
 const cv=document.getElementById('game'),ctx=cv.getContext('2d'),W=1280,H=800;
@@ -347,7 +348,7 @@ function sleep(){guideAdvance(3);sfx('sleep');setTimeout(()=>sfx('wake'),900);co
 // ---------------- input ----------------
 const held={};addEventListener('keydown',e=>{held[e.key.toLowerCase()]=true;audio();
  if(S.title&&(e.key===' '||e.key==='Enter')){S.title=false;sfx('wake');return}
- if(e.key.toLowerCase()==='h'&&!S.title){S.overlay={title:'How Emberbrook works',lines:['Move WASD or click. Tools 1–5. Tab seed. Space use. N sleep.','Orders pay best. Skills make you faster, luckier, richer.','Market day every 5th day. Festival day 10: prices double.','Cook dishes, fish ripples, pet Biscuit, visit Marta.','Hens lay eggs, cows give milk — collect each morning.','Villagers ask daily favours. Glowing spots are forage.','Earn 5,000 G and the farm is yours for good.']};return}
+ if(e.key.toLowerCase()==='h'&&!S.title){S.overlay={title:'How Emberbrook works',lines:['Move WASD or click. Tools 1–5. Tab seed. Space use. N sleep.','Orders pay best. Skills make you faster, luckier, richer.','Market day every 5th day. Festival day 10: prices double.','Cook dishes, fish ripples, pet Biscuit, visit Marta.','Hens, cows, hives and orchard — collect each morning.','Villagers ask daily favours. Glowing spots are forage.','Pepper digs up seeds. Lantern Night repays friendship.','Earn 5,000 G and the farm is yours for good.']};return}
  if(S.overlay){if(e.key===' '||e.key==='Enter'){S.overlay=null;sfx('click')}return}
  if(e.key==='1')S.tool='hoe';if(e.key==='2')S.tool='seed';if(e.key==='3')S.tool='water';if(e.key==='4')S.tool='harvest';if(e.key==='5')S.tool='fert';
  if(e.key.toLowerCase()==='p'){S.paused=!S.paused;sfx('click');if(S.paused)S.overlay={title:'Paused',lines:['The valley holds its breath.','Press P or click to keep farming.']};else S.overlay=null;return}
@@ -648,7 +649,7 @@ function drawUI(t){buttons=[];
  const obj=tutTxt||(S.day===10?'Festival day. Everything sells for double. Bring pies.':marketDay()?'Market day: everything sells half again as dear.':S.orders.length?'Fill orders. Earn '+GOAL.toLocaleString('en-US')+' G and the valley calls you a legend.':'A quiet day. Plant something you would like to eat.');
  panel(228,80,716,32);ctx.fillStyle=ACCENT;ctx.beginPath();ctx.arc(248,96,4,0,6.28);ctx.fill();
  ctx.fillStyle=INK;ctx.font='500 13.5px '+SANS;ctx.fillText(obj,262,100.5);
- btn(716,84,64,24,'? Help',false,()=>{S.overlay={title:'How Emberbrook works',lines:['Move WASD or click. Tools 1–5. Tab seed. Space use. N sleep.','Orders pay best. Skills make you faster, luckier, richer.','Market day every 5th day. Festival day 10: prices double.','Cook dishes, fish ripples, pet Biscuit, visit Marta.','Hens lay eggs, cows give milk — collect each morning.','Villagers ask daily favours. Glowing spots are forage.','Earn 5,000 G and the farm is yours for good.']}},true);
+ btn(716,84,64,24,'? Help',false,()=>{S.overlay={title:'How Emberbrook works',lines:['Move WASD or click. Tools 1–5. Tab seed. Space use. N sleep.','Orders pay best. Skills make you faster, luckier, richer.','Market day every 5th day. Festival day 10: prices double.','Cook dishes, fish ripples, pet Biscuit, visit Marta.','Hens, cows, hives and orchard — collect each morning.','Villagers ask daily favours. Glowing spots are forage.','Pepper digs up seeds. Lantern Night repays friendship.','Earn 5,000 G and the farm is yours for good.']}},true);
  btn(788,84,66,24,'⚙ Settings',false,()=>{S.overlay={title:'Settings',settings:true,lines:[]}},true);
  btn(862,84,68,24,'📷 Photo',false,()=>{const a=document.createElement('a');a.download='emberbrook-farm.png';a.href=cv.toDataURL('image/png');a.click();msg('A photograph for the mantelpiece.',2.5)},true);
  ctx.restore();
