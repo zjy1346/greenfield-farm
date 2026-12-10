@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emberbrook Farm — Golden-Hour Terraced Farming: 12 Multi-Stage Crops, Hens/Cows/Beehives/Orchard, 4 Villagers with Hearts, 4 Seasonal Festivals incl. Lantern Night, Skill Shop, Order Board, Foraging & 10-Recipe Kitchen</title>
+<title>Emberbrook Farm — Golden-Hour Terraced Farming: 24 Multi-Stage Crops, Hens/Cows/Beehives/Orchard, 4 Villagers with Hearts, 4 Seasonal Festivals incl. Lantern Night, Skill Shop, Order Board, Foraging & 16-Recipe Kitchen</title>
 <style>html,body{margin:0;height:100%;background:#16220f;overflow:hidden}canvas{display:block;width:100vw;height:100vh}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head>
 <body><canvas id="game" width="1280" height="800" aria-label="Emberbrook Farm farming game"></canvas><p id="status" role="status"></p>
 <script>
 "use strict";
 /* =====================================================================
-   Emberbrook Farm — Golden-Hour Terraced Farming: 12 Multi-Stage
+   Emberbrook Farm — Golden-Hour Terraced Farming: 24 Multi-Stage
    Crops, Hens/Cows/Beehives/Orchard, 4 Villagers with Hearts,
    4 Seasonal Festivals incl. Lantern Night, Skill Shop, Order
-   Board, Foraging & 10-Recipe Kitchen. One offline file.
-   SYSTEMS: till/plant/water/grow/harvest/sell loop · 12 seasonal crops
+   Board, Foraging & 16-Recipe Kitchen. One offline file.
+   SYSTEMS: till/plant/water/grow/harvest/sell loop · 24 seasonal crops
    with silver/gold/sparkle quality tiers · order board (timed contracts)
    · weather + forecast (rain waters, storms boost, snow slows) ·
    skill shop (7 skills x 3 levels) · hens, cows, beehives & orchard
    (eggs, milk, honey, apples) · Pepper the farm dog & Biscuit the cat
    · 4 villagers with daily favours and friendship hearts · daily
-   foraging (seasonal wild foods) · kitchen (10 recipes) · 4 seasonal
+   foraging (seasonal wild foods) · kitchen (16 recipes) · 4 seasonal
    festivals incl. Lantern Night, where friendship pays back in gold ·
    market days + 7 morning events · fishing · crows & scarecrow ·
-   12-crop almanac · 12 achievement deeds · story with mailbox letters ·
+   24-crop almanac · 20 achievement deeds · story with mailbox letters ·
    8-step tutorial guide · settings panel · pause · endgame Farm
    Legend goal with yearly grading · generative seasonal music +
    29 synthesized sound effects · localStorage autosave.
@@ -163,7 +163,19 @@ const CROPS=[
  {id:'grape',name:'Grape',season:2,seed:20,sell:58,days:5,emoji:'🍇',col:'#8e44ad',leaf:'#3a7d44'},
  {id:'potato',name:'Potato',season:3,seed:8,sell:22,days:3,emoji:'🥔',col:'#c9a06a',leaf:'#4a7d5a'},
  {id:'cabbage',name:'Cabbage',season:3,seed:10,sell:26,days:4,emoji:'🥬',col:'#9ccc65',leaf:'#558b2f'},
- {id:'frostberry',name:'Frostberry',season:3,seed:20,sell:62,days:5,emoji:'🫐',col:'#5b7fd9',leaf:'#3a6ea5'}];
+ {id:'frostberry',name:'Frostberry',season:3,seed:20,sell:62,days:5,emoji:'🫐',col:'#5b7fd9',leaf:'#3a6ea5'},
+ {id:'carrot',name:'Carrot',season:0,seed:7,sell:19,days:3,emoji:'🥕',col:'#f28c28',leaf:'#4e9a3e'},
+ {id:'lettuce',name:'Lettuce',season:0,seed:6,sell:17,days:2,emoji:'🥬',col:'#9ccc65',leaf:'#58a34c'},
+ {id:'tulip',name:'Tulip',season:0,seed:15,sell:42,days:4,emoji:'🌷',col:'#e88bb0',leaf:'#3e8e4f'},
+ {id:'pepper',name:'Pepper',season:1,seed:13,sell:36,days:4,emoji:'🫑',col:'#3e9a4e',leaf:'#2e7d32'},
+ {id:'eggplant',name:'Eggplant',season:1,seed:15,sell:41,days:4,emoji:'🍆',col:'#7b4a9e',leaf:'#3a7d44'},
+ {id:'peach',name:'Peach',season:1,seed:22,sell:64,days:6,emoji:'🍑',col:'#f6a97c',leaf:'#4e8c3a'},
+ {id:'garliccrop',name:'Garlic',season:2,seed:9,sell:25,days:3,emoji:'🧄',col:'#f5f0dc',leaf:'#7a9a4e'},
+ {id:'pear',name:'Pear',season:2,seed:17,sell:50,days:5,emoji:'🍐',col:'#c9d66a',leaf:'#4e8c3a'},
+ {id:'chestnut',name:'Chestnut',season:2,seed:12,sell:34,days:4,emoji:'🌰',col:'#8a5a34',leaf:'#6d7d2e'},
+ {id:'broccoli',name:'Broccoli',season:3,seed:11,sell:30,days:4,emoji:'🥦',col:'#3e8e4f',leaf:'#2f6530'},
+ {id:'beet',name:'Beet',season:3,seed:9,sell:24,days:3,emoji:'🫜',col:'#b03a5e',leaf:'#4a7d5a'},
+ {id:'kale',name:'Kale',season:3,seed:7,sell:20,days:3,emoji:'🥬',col:'#2f7d4a',leaf:'#256b3a'}];
 const CROP={};CROPS.forEach(c=>CROP[c.id]=c);
 const WEATHERS={sunny:{n:'Sunny',e:'☀️',grow:1},cloudy:{n:'Cloudy',e:'⛅',grow:.9},windy:{n:'Windy',e:'🍃',grow:1},rain:{n:'Rain',e:'🌧️',grow:1.25},storm:{n:'Storm',e:'⛈️',grow:1.35},snow:{n:'Snow',e:'❄️',grow:.6}};
 function rollWeather(season){const r=Math.random();if(season===3)return r<.35?'snow':r<.5?'cloudy':r<.6?'windy':'sunny';if(season===1)return r<.18?'storm':r<.42?'rain':r<.6?'cloudy':'sunny';if(season===0)return r<.3?'rain':r<.5?'cloudy':r<.6?'windy':'sunny';return r<.2?'rain':r<.45?'cloudy':r<.55?'windy':'sunny'}
@@ -190,6 +202,14 @@ const ACH=[
  {id:'beekeeper',e:'🐝',name:'Beekeeper',test:()=>(S.hives||0)>=2,reward:110},
  {id:'orchard',e:'🍎',name:'Orchard keeper',test:()=>(S.trees||0)>=3,reward:140},
  {id:'pepper',e:'🐶',name:'Pepper’s person',test:()=>!!S.dog,reward:60},
+ {id:'harvest50',e:'🧺',name:'Fifty picked',test:()=>S.totalHarvest>=50,reward:100},
+ {id:'harvest200',e:'🚜',name:'Two hundred',test:()=>S.totalHarvest>=200,reward:250},
+ {id:'orders25',e:'📬',name:'Twenty-five orders',test:()=>S.ordersDone>=25,reward:200},
+ {id:'earn3000',e:'💰',name:'3,000 earned',test:()=>S.totalEarned>=3000,reward:180},
+ {id:'skills10',e:'📚',name:'Ten skills',test:()=>Object.values(S.skills||{}).reduce((a,b)=>a+b,0)>=10,reward:220},
+ {id:'almanac12',e:'🌿',name:'Half the almanac',test:()=>Object.keys(S.seenCrops||{}).length>=12,reward:150},
+ {id:'almanac24',e:'🌳',name:'Full almanac',test:()=>Object.keys(S.seenCrops||{}).length>=24,reward:400},
+ {id:'expand2',e:'🏔️',name:'Terrace master',test:()=>S.expand>=2,reward:160},
  {id:'legend',e:'🏆',name:'Farm Legend',test:()=>S.totalEarned>=GOAL,reward:0}];
 // ---- v5: the kitchen, the neighbour, the festival ----
 const RECIPES=[
@@ -202,7 +222,13 @@ const RECIPES=[
  {id:'pickles',e:'🫙',name:'Valley pickles',a:'turnip',b:'garlic',sell:110,energy:30},
  {id:'risotto',e:'🍄',name:'Mushroom risotto',a:'mushroom',b:'wheat',sell:160,energy:55},
  {id:'honeycake',e:'🍰',name:'Honey cake',a:'honey',b:'wheat',sell:170,energy:50},
- {id:'applepie',e:'🥧',name:'Orchard apple pie',a:'apple',b:'wheat',sell:210,energy:55}];
+ {id:'applepie',e:'🥧',name:'Orchard apple pie',a:'apple',b:'wheat',sell:210,energy:55},
+ {id:'soup',e:'🥣',name:'Carrot soup',a:'carrot',b:'potato',sell:105,energy:40},
+ {id:'salad',e:'🥗',name:'Spring salad',a:'lettuce',b:'pea',sell:90,energy:30},
+ {id:'ratatouille',e:'🍲',name:'Valley ratatouille',a:'eggplant',b:'pepper',sell:165,energy:50},
+ {id:'peachjam',e:'🍑',name:'Peach preserves',a:'peach',b:'honey',sell:205,energy:45},
+ {id:'pearcrumble',e:'🍐',name:'Pear crumble',a:'pear',b:'wheat',sell:175,energy:50},
+ {id:'winterpot',e:'🥘',name:'Winter hotpot',a:'broccoli',b:'beet',sell:130,energy:45}];
 const ING={egg:{e:'🥚',name:'Egg',sell:20},milk:{e:'🥛',name:'Milk',sell:50},honey:{e:'🍯',name:'Valley honey',sell:45},apple:{e:'🍎',name:'Orchard apple',sell:70},
  garlic:{e:'🧄',name:'Wild garlic',sell:18},berry:{e:'🫐',name:'Hedgerow berries',sell:28},
  mushroom:{e:'🍄',name:'Field mushrooms',sell:34},truffle:{e:'🌰',name:'Winter truffle',sell:60},
@@ -401,7 +427,7 @@ function stageShot(name){S.chickens=4;S.cows=2;S.hives=3;S.honeyReady=2;S.trees=
  S.martaHearts=4;rollForage();S.forageBag={mushroom:2,garlic:1,berry:3};const set=(i,crop,stage,wd)=>{const p=S.plots[i%S.plots.length];p.tilled=true;if(crop){p.crop=crop;p.stage=stage;p.grow=CROP[crop].days;p.watered=true;p.waterDays=wd||3}};
  if(name==='orders'){S.day=4;S.time=9.5;S.tut=3;for(let i=0;i<24;i++){set(i,null,0);if(i%3===0)set(i,'pea',i%4,3);if(i%7===0)set(i,'strawberry',3,4)}S.plots[2].quality=2;S.bag.pea.n=3;S.bag.strawberry.n=2;S.gold=340;S.totalEarned=420;S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1};S.orders=[{crop:'pea',qty:3,days:3,bonus:35,done:false},{crop:'strawberry',qty:4,days:4,bonus:50,done:false},{crop:'turnip',qty:2,days:2,bonus:25,done:false}];S.px=420;S.py=470;S.tool='seed'}
  if(name==='rain'){S.season=1;S.day=6;S.time=13;S.weather='rain';S.forecast='storm';S.tut=3;S.expand=1;S.plots=blankPlots(40);for(let i=0;i<40;i++){set(i,null,0);if(i%2===0)set(i,i%4===0?'melon':'tomato',(i%3)+1,4);if(i%9===0)set(i,'corn',3,5)}S.plots[8].quality=2;S.plots[18].sparkle=true;S.gold=412;S.totalEarned=860;S.can=2;S.seed='tomato';S.orders=[{crop:'melon',qty:3,days:4,bonus:45,done:false},{crop:'tomato',qty:5,days:3,bonus:30,done:false}];S.bag.tomato.n=2;S.tab='shop';S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1};S.px=520;S.py=520;S.tool='water'}
- if(name==='farm'){S.season=2;S.day=8;S.time=17.3;S.tut=3;S.expand=2;S.plots=blankPlots(60);S.gold=1380;S.totalEarned=2140;S.sprinkler=true;S.can=3;for(let i=0;i<60;i++){set(i,null,0);if(i%5!==4)set(i,['pumpkin','grape','wheat'][i%3],i%4,4)}S.plots[7].quality=2;S.plots[13].sparkle=true;S.orders=[{crop:'pumpkin',qty:4,days:4,bonus:50,done:false},{crop:'grape',qty:3,days:5,bonus:60,done:false}];S.bag.pumpkin.n=3;S.seed='pumpkin';S.seeds.pumpkin=6;S.tab='skills';S.skills={boots:2,thumb:1,lucky:2,tongue:1,hands:1};S.ach={first:true,earn1000:true,expand:true};S.scarecrow=true;S.martaHearts=4;S.chickens=5;S.cows=2;S.eggsReady=3;S.milkReady=2;S.ranch={egg:4,milk:2};rollForage();S.forageBag={mushroom:2,garlic:1,berry:3};S.villagers={rosa:{hearts:3,quest:{crop:'wheat',qty:3,reward:180},doneDay:0},mayor:{hearts:2,quest:null,doneDay:0},finn:{hearts:1,quest:null,doneDay:0}};S.letterQueue=['autumn'];S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1,wheat:1,pumpkin:1,grape:1};S.dishes={pie:2};S.catX=486;S.catY=496;S.fishOn=5;burst(560,430,'#e8a33d',26);floater(500,390,'+44G · pumpkin, combo ×5');S.px=540;S.py=480;S.tool='harvest'}
+ if(name==='farm'){S.season=2;S.day=8;S.time=17.3;S.tut=3;S.expand=2;S.plots=blankPlots(60);S.gold=1380;S.totalEarned=2140;S.sprinkler=true;S.can=3;for(let i=0;i<60;i++){set(i,null,0);if(i%5!==4)set(i,['pumpkin','grape','wheat','pear','chestnut','garliccrop'][i%6],i%4,4)}S.plots[7].quality=2;S.plots[13].sparkle=true;S.orders=[{crop:'pumpkin',qty:4,days:4,bonus:50,done:false},{crop:'grape',qty:3,days:5,bonus:60,done:false}];S.bag.pumpkin.n=3;S.seed='pumpkin';S.seeds.pumpkin=6;S.tab='skills';S.skills={boots:2,thumb:1,lucky:2,tongue:1,hands:1};S.ach={first:true,earn1000:true,expand:true};S.scarecrow=true;S.martaHearts=4;S.chickens=5;S.cows=2;S.eggsReady=3;S.milkReady=2;S.ranch={egg:4,milk:2};rollForage();S.forageBag={mushroom:2,garlic:1,berry:3};S.villagers={rosa:{hearts:3,quest:{crop:'wheat',qty:3,reward:180},doneDay:0},mayor:{hearts:2,quest:null,doneDay:0},finn:{hearts:1,quest:null,doneDay:0}};S.letterQueue=['autumn'];S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1,wheat:1,pumpkin:1,grape:1};S.dishes={pie:2};S.catX=486;S.catY=496;S.fishOn=5;burst(560,430,'#e8a33d',26);floater(500,390,'+44G · pumpkin, combo ×5');S.px=540;S.py=480;S.tool='harvest'}
  if(name==='dusk'){S.season=3;S.day=8;S.time=18.6;S.tut=3;S.weather='snow';S.forecast='sunny';S.expand=1;S.plots=blankPlots(40);for(let i=0;i<40;i++){set(i,null,0);if(i%2===0)set(i,'frostberry',1+(i%3),3)}S.gold=920;S.totalEarned=3260;S.tab='bag';S.bag.frostberry.n=4;S.dishes={stew:1,custard:2};S.px=420;S.py=520;S.tool='harvest';S.catX=380;S.catY=540}}
 if(shot){stageShot(shot);S.msg='';S.msgT=0;S.title=false;S.tut=8}
 /* =====================================================================
@@ -720,12 +746,12 @@ function drawUI(t){buttons=[];
    yy+=82}
   yy+=2;ctx.fillStyle=MUTED;ctx.font='500 12.5px '+SANS;['Orders pay half again over market,','plus a bonus for showing up.','Plain produce goes first;','your ★ gold stays yours.'].forEach(l=>{ctx.fillText(l,966,yy);yy+=19});
   yy+=10;ctx.strokeStyle=HAIR;ctx.beginPath();ctx.moveTo(966,yy);ctx.lineTo(1244,yy);ctx.stroke();yy+=24;
-  const seen=Object.keys(S.seenCrops||{}).length;ctx.fillStyle=MUTED;ctx.font='600 11px '+SANS;ctx.fillText('THE ALMANAC · '+seen+' OF 12 GROWN',966,yy);yy+=12;
-  CROPS.forEach((c,i)=>{const x=966+(i%6)*47,y2=yy+Math.floor(i/6)*34;ctx.globalAlpha=S.seenCrops&&S.seenCrops[c.id]?1:.28;ctx.font='21px sans-serif';ctx.fillText(c.emoji,x+8,y2+24);ctx.globalAlpha=1})}
+  const seen=Object.keys(S.seenCrops||{}).length;ctx.fillStyle=MUTED;ctx.font='600 11px '+SANS;ctx.fillText('THE ALMANAC · '+seen+' OF 24 GROWN',966,yy);yy+=12;
+  CROPS.forEach((c,i)=>{const x=966+(i%8)*35,y2=yy+Math.floor(i/8)*27;ctx.globalAlpha=S.seenCrops&&S.seenCrops[c.id]?1:.28;ctx.font='18px sans-serif';ctx.fillText(c.emoji,x+5,y2+20);ctx.globalAlpha=1})}
  if(S.tab==='shop'){ctx.fillStyle=INK;ctx.font='700 19px '+SERIF;ctx.fillText('Seeds for '+SEASONS[S.season].toLowerCase(),966,yy);yy+=22;
   for(const c of CROPS.filter(c=>c.season===S.season)){ctx.font='20px sans-serif';ctx.fillText(c.emoji,966,yy+16);
    ctx.fillStyle=INK;ctx.font='700 14px '+SANS;ctx.fillText(c.name,996,yy+8);ctx.fillStyle=MUTED;ctx.font='500 12px '+SANS;ctx.fillText('×'+S.seeds[c.id]+' in hand · '+c.days+' days · sells '+c.sell+' G',996,yy+26);
-   btn(1176,yy-4,68,28,'Buy '+c.seed+' G',false,()=>{if(S.gold>=c.seed){S.gold-=c.seed;S.seeds[c.id]++;sfx('coin');guideAdvance(6);save()}else{sfx('error');msg('Not enough gold for that.')}},true);yy+=40}
+   btn(1176,yy-4,68,26,'Buy '+c.seed+' G',false,()=>{if(S.gold>=c.seed){S.gold-=c.seed;S.seeds[c.id]++;sfx('coin');guideAdvance(6);save()}else{sfx('error');msg('Not enough gold for that.')}},true);yy+=33}
   yy+=8;ctx.strokeStyle=HAIR;ctx.beginPath();ctx.moveTo(966,yy);ctx.lineTo(1244,yy);ctx.stroke();yy+=30;
   ctx.fillStyle=INK;ctx.font='700 19px '+SERIF;ctx.fillText('Make the farm bigger',966,yy);yy+=20;
   const ups=[['Watering can, level '+S.can,S.can>=3?'It reaches five beds now.':'Water more beds at once.',S.can===1?150:S.can===2?350:null,()=>{S.can++;sfx('level');msg('A better can. It waters '+(S.can===2?'three':'five')+' beds at once.')}],
@@ -738,7 +764,7 @@ function drawUI(t){buttons=[];
    ['More land',EXPAND[S.expand+1]?('Open the field to '+EXPAND[S.expand+1].cols+'×'+EXPAND[S.expand+1].rows+' beds.'):'Every bed you could want.',EXPAND[S.expand+1]?EXPAND[S.expand+1].cost:null,()=>{const nx=EXPAND[S.expand+1];const old=S.plots;S.expand++;const np=blankPlots(nx.cols*nx.rows);old.forEach((p,i)=>np[i]=p);S.plots=np;sfx('level');msg('New beds, fresh soil. '+nx.cols+'×'+nx.rows+' now.')}]];
   for(const u of ups){ctx.fillStyle=INK;ctx.font='700 14px '+SANS;ctx.fillText(u[0],966,yy+8);ctx.fillStyle=MUTED;ctx.font='500 12px '+SANS;ctx.fillText(u[1],966,yy+26);
    if(u[2]!=null)btn(1176,yy-4,68,28,u[2]+' G',false,()=>{if(S.gold>=u[2]){S.gold-=u[2];u[3]();save()}else{sfx('error');msg('Not enough gold for that.')}},true);
-   else{ctx.fillStyle=LEAF;ctx.font='700 12px '+SANS;ctx.textAlign='right';ctx.fillText('yours',1244,yy+14);ctx.textAlign='left'}yy+=35}}
+   else{ctx.fillStyle=LEAF;ctx.font='700 12px '+SANS;ctx.textAlign='right';ctx.fillText('yours',1244,yy+14);ctx.textAlign='left'}yy+=30}}
  if(S.tab==='skills'){ctx.fillStyle=INK;ctx.font='700 19px '+SERIF;ctx.fillText('The skill shop',966,yy);yy+=6;
   ctx.fillStyle=MUTED;ctx.font='500 12.5px '+SANS;ctx.fillText('Gold buys know-how. Three levels deep.',966,yy+16);yy+=28;
   for(const sk of SKILLS){const lv=skillLv(sk.id),maxed=lv>=3,cost=maxed?null:sk.cost[lv];
@@ -751,8 +777,8 @@ function drawUI(t){buttons=[];
    else btn(1170,yy+6,62,28,'Learn '+cost,false,()=>{if(S.gold>=cost){S.gold-=cost;S.skills[sk.id]=lv+1;sfx('level');guideAdvance(6);burst(S.px,S.py-60,'#d99a26',26);S.bannerReq={title:sk.e+' '+sk.name+' '+(lv+1),sub:sk.desc};checkAch();save()}else{sfx('error');msg('Not enough gold. The orders board pays well.')}},true);
    yy+=41}
   yy+=2;ctx.fillStyle=MUTED;ctx.font='600 11px '+SANS;ctx.fillText('DEEDS',966,yy+8);yy+=16;
-  ACH.forEach((a,i)=>{const x=966+(i%3)*94,y2=yy+Math.floor(i/3)*23,done=S.ach&&S.ach[a.id];
-   rr(x,y2,88,24,8,done?'#f2ecd2':'rgba(255,252,244,.55)');ctx.strokeStyle=done?'rgba(217,154,38,.5)':HAIR;ctx.beginPath();ctx.roundRect(x+.5,y2+.5,87,23,8);ctx.stroke();
+  ACH.forEach((a,i)=>{const x=966+(i%3)*94,y2=yy+Math.floor(i/3)*20,done=S.ach&&S.ach[a.id];
+   rr(x,y2,88,21,8,done?'#f2ecd2':'rgba(255,252,244,.55)');ctx.strokeStyle=done?'rgba(217,154,38,.5)':HAIR;ctx.beginPath();ctx.roundRect(x+.5,y2+.5,87,23,8);ctx.stroke();
    ctx.globalAlpha=done?1:.45;ctx.font='12px sans-serif';ctx.fillText(a.e,x+7,y2+16.5);ctx.fillStyle=INK;ctx.font='600 9.5px '+SANS;ctx.fillText(a.name,x+24,y2+16);ctx.globalAlpha=1})}
  if(S.tab==='bag'){ctx.fillStyle=INK;ctx.font='700 19px '+SERIF;ctx.fillText('What you have picked',966,yy);yy+=22;
   let any=false;for(const c of CROPS){const b=S.bag[c.id],tot=b.n+b.s+b.g+b.sp;if(!tot)continue;any=true;

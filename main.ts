@@ -213,6 +213,16 @@ console.log('🌇 v19: quantified title, terraces, golden hour.');
 // drops, from the tree line and the farmhouse alike. Title metrics
 // re-verified against the real systems; checklist unchanged.
 console.log('⛰️ v20: extruded beds, terraced hills, long shadows.');
+// v21: quantified scale, all real. Crops 12 -> 24 (six per season:
+// carrot/lettuce/tulip, pepper/eggplant/peach, garlic/pear/
+// chestnut, broccoli/beet/kale), kitchen 10 -> 16 recipes (carrot
+// soup, spring salad, ratatouille, peach preserves, pear crumble,
+// winter hotpot), deeds 12 -> 20 (harvest milestones, order
+// milestones, half/full almanac, terrace master). Almanac grid,
+// shop rows and deed wall re-laid for the new counts; title and
+// checklist updated to the verified numbers: 24 multi-stage crops,
+// 16-recipe kitchen, 20 deeds, 21 skill levels, 60 terraced beds.
+console.log('🌾 v21: 24 crops, 16 recipes, 20 deeds — all real.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
