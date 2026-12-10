@@ -14,7 +14,7 @@ Tend a hillside farm above Emberbrook's millstream. Fill orders at the village b
 
 ## Play offline
 
-Generate the offline bundle first (`npm ci && npm run build`, which inlines `src/` and Three.js into `game/index.html`), then open `game/index.html` in a browser with WebGL 2. The single file includes Three.js, fonts, game logic and procedural art and audio. It makes zero network requests. Saves use the existing `emberbrook-v2` browser storage key.
+Serve the repository folder with any static file server (for example `npx serve .`) and open `game/index.html` — no build step, everything runs offline from `game/` in a browser with WebGL 2. The single file includes Three.js, fonts, game logic and procedural art and audio. It makes zero network requests. Saves use the existing `emberbrook-v2` browser storage key.
 
 - **Work a bed.** Click it with the selected tool. Use **1–5** to select Hoe, Plant, Water, Harvest or Feed. Move with **WASD** or the arrow keys and press **E** or **Space** to work the nearest bed. Choose seeds from the pouch or press **Tab** while the field is focused.
 - **Meet the valley.** Click a villager, the mailbox, animals, hives, orchard trees, or a forage spot. Fish by clicking the pond when it ripples. Use the journal to sell goods, cook, buy seeds, fulfill orders, train skills and review your deeds.

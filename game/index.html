@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202a24">
+<meta name="description" content="Tend a terraced farm, fill village orders, and stay for Lantern Night in this offline 3D farming game.">
+<link rel="icon" href="data:,">
+<title>Emberbrook Farm — True 3D Golden-Hour Terraced Valley: 60 Crops × 4 Stages, 72 Terraced Beds, 80 Upgrades, 80 Deeds, 50 Recipes, 14 Animal Species, 12 Tools × 3 Tiers, 6 Villagers with Hearts, 4 Seasonal Festivals incl. Lantern Night, Skill Shop, 5-Slot Order Board &amp; Foraging</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<main id="homestead">
+  <header class="masthead">
+    <div class="wordmark">
+      <span class="crest" aria-hidden="true">✷</span>
+      <div><h1>Emberbrook<span> Farm</span></h1></div>
+    </div>
+    <div class="conditions" id="conditions"></div>
+    <div class="header-actions">
+      <button type="button" data-top="help" title="Help (H)">?</button>
+      <button type="button" data-top="settings"
+        aria-label="Settings" title="Settings">⚙</button>
+    </div>
+  </header>
+  <div class="layout">
+    <section class="farm" aria-label="The valley">
+      <div id="landscape" tabindex="0" role="region"
+        aria-label="3D farm. Click to use your tool, or use WASD to walk.">
+        <div class="sunwash"></div>
+        <canvas id="world" aria-hidden="true"></canvas>
+        <canvas id="effects" aria-hidden="true"></canvas>
+        <div class="shade"></div>
+        <div id="landmark"></div>
+        <div id="markers"></div>
+        <div id="hover-tip" class="hover-tip" hidden></div>
+        <div id="event-banner" class="event-banner" hidden></div>
+        <div id="toast" class="toast" hidden></div>
+        <div class="camera-controls" aria-label="Camera controls">
+          <button type="button" data-view="turn"
+            aria-label="Rotate view" title="Rotate view (R)">↻</button>
+          <button type="button" data-view="out"
+            aria-label="Zoom out" title="Zoom out">−</button>
+          <button type="button" data-view="in"
+            aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" data-view="photo"
+            aria-label="Take a photo" title="Take a photo">◉</button>
+        </div>
+        <div id="render-error" hidden></div>
+      </div>
+      <section class="toolbelt" aria-label="Tools">
+        <div id="tools"></div>
+        <div class="seed-picker" id="seed-picker"></div>
+      </section>
+    </section>
+    <aside class="journal" aria-labelledby="journal-title">
+      <header class="journal-heading">
+        <div><h2 id="journal-title">Farm journal</h2></div>
+        <div class="journal-seal" aria-hidden="true">✦</div>
+      </header>
+      <nav id="tabs" aria-label="Farm journal sections"></nav>
+      <section id="pages" tabindex="0"
+        aria-label="Journal contents"></section>
+      <footer class="journal-foot" id="journal-foot"></footer>
+    </aside>
+  </div>
+</main>
+<dialog id="modal"></dialog>
+<p id="status" class="sr-only" role="status"></p>
+<!-- Static game, no build step: rules, then the 3D valley
+     (Three.js from vendor/), then UI and the valley extras.
+     Everything runs offline from these files. -->
+<script src="game.js"></script>
+<script type="module">
+  import { createValley } from './world.js';
+  window.EmberWorld = { createValley };
+  const extras = [
+    'ui.js',
+    'field-guide.js',
+    'valley-journal.js',
+    'valley-recipes.js',
+    'valley-songs.js',
+    'valley-map.js',
+    'valley-audio.js',
+  ];
+  for (const src of extras) {
+    await new Promise((resolve, reject) => {
+      const tag = document.createElement('script');
+      tag.src = src;
+      tag.onload = resolve;
+      tag.onerror = reject;
+      document.body.appendChild(tag);
+    });
+  }
+</script>
+</body>
+</html>
