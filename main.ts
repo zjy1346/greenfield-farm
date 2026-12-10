@@ -180,6 +180,14 @@ console.log('🐝 v15: beehives, valley honey, honey cake.');
 // (eleven deeds). Trees and the apple indicator are staged into
 // every screenshot; README checklist updated the same day.
 console.log('🍎 v16: orchard apple trees, apple pie.');
+// v17: Pepper the farm dog. Adopt her in the shop (400 G); she
+// trots at your heel opposite Biscuit the cat, tail wagging, and
+// digs up seeds by the fence most mornings. Bark joins the sound
+// vocabulary (29 effects, verified against the source). Pepper's
+// person deed (twelve deeds). Consistency audit: README, main.ts
+// and in-game counts agree — 12 crops, 7x3 skills, 10 recipes,
+// 4 villagers, 4 festivals, 12 deeds, 29 effects.
+console.log('🐶 v17: Pepper the farm dog, consistency audit.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
