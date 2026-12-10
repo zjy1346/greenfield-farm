@@ -6,6 +6,7 @@
 
 **Emberbrook Farm** — an original, fully offline 2D farming *game* in a single static page: a warm storybook farm at golden hour, flat gouache shapes, and one quiet paper-and-ink interface (serif headlines, hairline cards, one accent colour, motion that lifts 2px and never bounces). Under the paint, a real game with goals, weather and an economy that matters:
 
+- **The yard** — buy hens (150 G, up to 6) and cows (600 G, up to 3) in the Bag tab; they live on the farm, peck and graze and tail-swish, and leave eggs and milk every morning to collect by clicking them; sell eggs (25 G) and milk (60 G) plain, or cook the new valley omelette and Emberbrook custard; a Full yard deed rewards a busy farm
 - **A story, told plainly** — your grandfather left you twelve beds, a kind roof, and a note: earn 5,000 G by winter's end and the farm is yours for good. A title screen opens the year; letters arrive in the mailbox each season (grandfather, Old Marta, the valley council, the bank); Marta warms to you heart by heart; the farmhouse visibly mends as you earn — paint, window boxes, a painted sign, festival lights; the legend ending closes the story
 - **An 8-step guide** — till, sow, water, sleep, harvest, fill an order, spend gold, cook or fish; each step highlighted with a pulsing ring and rewarded, plus a Help panel (button or H)
 - **The kitchen** — cook two crops into jam, salsa, pumpkin pie or frostberry stew; dishes sell dear (double on festival day) or restore serious energy
