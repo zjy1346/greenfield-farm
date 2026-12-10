@@ -223,6 +223,16 @@ console.log('⛰️ v20: extruded beds, terraced hills, long shadows.');
 // checklist updated to the verified numbers: 24 multi-stage crops,
 // 16-recipe kitchen, 20 deeds, 21 skill levels, 60 terraced beds.
 console.log('🌾 v21: 24 crops, 16 recipes, 20 deeds — all real.');
+// v22: scale again, still honest. Kitchen 16 -> 30 recipes (tulip
+// tea, cornbread, melon sorbet, grape jelly, roast chestnuts, kale
+// crisps, beetroot soup, frostberry tart, pear & kale salad,
+// pepper jam, carrot cake, turnip mash, truffle pie, pond
+// chowder) in a two-column compact grid; deeds 20 -> 32 (harvest
+// 500, orders 50, deep forager, valley beloved, every skill, brass
+// can, self-watering, crow diplomacy, three hives, second spring).
+// Verified counts: 24 crops x 4 stages, 30 recipes, 32 deeds,
+// 21 skill levels, 60 terraced beds, 4 villagers, 4 festivals.
+console.log('🍲 v22: 30 recipes, 32 deeds — scale, verified.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
