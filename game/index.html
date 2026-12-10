@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emberbrook Farm — Golden-Hour Terraced Farming: 48 Multi-Stage Crops, 9 Animal Species, Beehives/Orchard, 4 Villagers with Hearts, 4 Seasonal Festivals incl. Lantern Night, Skill Shop, 12 Tools × 3 Tiers, 5-Slot Order Board, Foraging & 40-Recipe Kitchen, 65 Deeds</title>
+<title>Emberbrook Farm — 3D Isometric Golden-Hour Terraced Farming: 48 Multi-Stage Crops, 9 Animal Species, Beehives/Orchard, 4 Villagers with Hearts, 4 Seasonal Festivals incl. Lantern Night, Skill Shop, 12 Tools × 3 Tiers, 5-Slot Order Board, Foraging & 40-Recipe Kitchen, 65 Deeds</title>
 <style>html,body{margin:0;height:100%;background:#16220f;overflow:hidden}canvas{display:block;width:100vw;height:100vh}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head>
 <body><canvas id="game" width="1280" height="800" aria-label="Emberbrook Farm farming game"></canvas><p id="status" role="status"></p>
 <script>
 "use strict";
 /* =====================================================================
-   Emberbrook Farm — Golden-Hour Terraced Farming: 24 Multi-Stage
+   Emberbrook Farm — 3D Isometric Golden-Hour Terraced Farming: 24 Multi-Stage
    Crops, Hens/Cows/Beehives/Orchard, 4 Villagers with Hearts,
    4 Seasonal Festivals incl. Lantern Night, Skill Shop, Order
    Board, Foraging & 40-Recipe Kitchen, 65 Deeds. One offline file.
@@ -606,6 +606,8 @@ function draw(t,dt){
  ctx.font='17px sans-serif';ctx.fillText('🦆',232+Math.sin(t/900)*6,726);
  // farmhouse: stone base, timber, roof, chimney smoke, warm windows
  ctx.fillStyle='rgba(50,30,10,.20)';ctx.beginPath();ctx.ellipse(126,182,96,10,0,0,6.28);ctx.fill();
+ ctx.fillStyle='#d9c49a';ctx.beginPath();ctx.moveTo(206,92);ctx.lineTo(232,72);ctx.lineTo(232,158);ctx.lineTo(206,178);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#6d4423';ctx.beginPath();ctx.moveTo(224,96);ctx.lineTo(250,76);ctx.lineTo(152,24);ctx.lineTo(126,44);ctx.closePath();ctx.fill();
  rr(46,92,160,86,6,'#f3e6c8');ctx.fillStyle='#b9a888';ctx.fillRect(46,158,160,20);
  ctx.strokeStyle='#8a6a44';ctx.lineWidth=5;ctx.strokeRect(48,94,156,82);ctx.beginPath();ctx.moveTo(46,118);ctx.lineTo(206,118);ctx.stroke();
  ctx.fillStyle='#7a4a28';ctx.beginPath();ctx.moveTo(28,96);ctx.lineTo(126,44);ctx.lineTo(224,96);ctx.closePath();ctx.fill();ctx.fillStyle='#8f5a32';ctx.beginPath();ctx.moveTo(28,96);ctx.lineTo(126,44);ctx.lineTo(150,96);ctx.closePath();ctx.fill();
@@ -637,14 +639,18 @@ function draw(t,dt){
   ctx.fillStyle='#8a6a44';for(let sx=0;sx<24;sx++)ctx.fillRect(GX-4+sx*30,ty+cellH()-9,14,5)}
  ctx.fillStyle='rgba(90,58,30,.30)';ctx.fillRect(GX-12,GY-6,7,404);ctx.fillRect(GX+711,GY-6,7,404);
  S.plots.forEach((p,i)=>{const r=plotRect(i);
-  if(p.tilled){ctx.fillStyle=p.watered?'#3f2a16':'#5d3f20';
-   ctx.beginPath();ctx.moveTo(r.x+3,r.y+r.h-3);ctx.lineTo(r.x+r.w-3,r.y+r.h-3);ctx.lineTo(r.x+r.w+3,r.y+r.h+4);ctx.lineTo(r.x+9,r.y+r.h+4);ctx.closePath();ctx.fill();
-   ctx.fillStyle=p.watered?'#4c3319':'#6d4a26';
-   ctx.beginPath();ctx.moveTo(r.x+r.w-3,r.y+4);ctx.lineTo(r.x+r.w+3,r.y+9);ctx.lineTo(r.x+r.w+3,r.y+r.h+4);ctx.lineTo(r.x+r.w-3,r.y+r.h-3);ctx.closePath();ctx.fill();
-   const sg=ctx.createLinearGradient(r.x,r.y,r.x,r.y+r.h);sg.addColorStop(0,p.watered?'#6d4a28':'#96683a');sg.addColorStop(1,p.watered?'#54371e':'#7d5527');ctx.fillStyle=sg;ctx.beginPath();ctx.roundRect(r.x,r.y,r.w,r.h,10);ctx.fill();
-   ctx.strokeStyle='rgba(255,230,190,.20)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(r.x+5,r.y+2.5);ctx.lineTo(r.x+r.w-5,r.y+2.5);ctx.stroke();
-   ctx.strokeStyle='rgba(40,22,8,.22)';ctx.lineWidth=2;for(let k=1;k<4;k++){ctx.beginPath();ctx.moveTo(r.x+6,r.y+k*r.h/4);ctx.quadraticCurveTo(r.x+r.w/2,r.y+k*r.h/4+2,r.x+r.w-6,r.y+k*r.h/4);ctx.stroke()}
-   ctx.fillStyle='rgba(255,240,210,.13)';for(let k=0;k<6;k++)ctx.fillRect(r.x+6+((i*31+k*47)%Math.max(8,r.w-14)),r.y+5+((i*17+k*29)%Math.max(8,r.h-12)),2,1.4)}
+  if(p.tilled){const row=Math.floor(i/cols()),lift=(rows()-1-row)*2,ix=13,iy=-8-lift;
+   // isometric extrusion: front face, right face, skewed top face
+   ctx.fillStyle=p.watered?'#38240f':'#54371c';
+   ctx.beginPath();ctx.moveTo(r.x,r.y+r.h);ctx.lineTo(r.x+r.w,r.y+r.h);ctx.lineTo(r.x+r.w+ix,r.y+r.h+iy);ctx.lineTo(r.x+ix,r.y+r.h+iy);ctx.closePath();ctx.fill();
+   ctx.fillStyle=p.watered?'#463015':'#654321';
+   ctx.beginPath();ctx.moveTo(r.x+r.w,r.y);ctx.lineTo(r.x+r.w+ix,r.y+iy);ctx.lineTo(r.x+r.w+ix,r.y+r.h+iy);ctx.lineTo(r.x+r.w,r.y+r.h);ctx.closePath();ctx.fill();
+   const sg=ctx.createLinearGradient(r.x,r.y+iy,r.x+ix,r.y+r.h);sg.addColorStop(0,p.watered?'#7d5527':'#a9763f');sg.addColorStop(1,p.watered?'#54371e':'#7d5527');
+   ctx.fillStyle=sg;ctx.beginPath();ctx.moveTo(r.x+ix,r.y+iy);ctx.lineTo(r.x+r.w+ix,r.y+iy);ctx.lineTo(r.x+r.w,r.y+r.h);ctx.lineTo(r.x,r.y+r.h);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='rgba(255,230,190,.35)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(r.x+ix,r.y+iy);ctx.lineTo(r.x+r.w+ix,r.y+iy);ctx.stroke();
+   ctx.strokeStyle='rgba(40,22,8,.25)';ctx.lineWidth=2;for(let k=1;k<4;k++){const fy=r.y+iy+(r.h-iy)*k/4,fx=ix*(1-k/4);
+    ctx.beginPath();ctx.moveTo(r.x+fx+5,fy);ctx.lineTo(r.x+r.w+fx-5,fy);ctx.stroke()}
+   ctx.fillStyle='rgba(255,240,210,.13)';for(let k=0;k<6;k++)ctx.fillRect(r.x+8+((i*31+k*47)%Math.max(8,r.w-16)),r.y+4+((i*17+k*29)%Math.max(8,r.h-12)),2,1.4)}
   else{ctx.fillStyle='rgba(255,255,255,.14)';ctx.beginPath();ctx.roundRect(r.x,r.y,r.w,r.h,10);ctx.fill();ctx.strokeStyle='rgba(70,50,20,.28)';ctx.setLineDash([5,4]);ctx.beginPath();ctx.roundRect(r.x+2.5,r.y+2.5,r.w-5,r.h-5,8);ctx.stroke();ctx.setLineDash([])}
   drawCrop(p,r,t,i)});
  // hover / selected-plot feedback

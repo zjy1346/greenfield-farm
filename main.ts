@@ -249,6 +249,13 @@ console.log('🏆 v23: 48 crops, 40 recipes, 65 deeds, 9 species.');
 // to 5 slots drawing on all 48 crops. Upgrade total now: 21 skill
 // levels + 36 tool tiers + 8 farm upgrades = 65 upgrades.
 console.log('🛠️ v24: 12 tools x 3 tiers, 5-slot order board.');
+// v25: isometric 3D main scene, every system retained. Beds are
+// true isometric extrusions — skewed top face, tall front and
+// right faces, back rows lifted higher so the terraces step up
+// the hill; the farmhouse gains a side wall and roof depth.
+// Golden-hour gradient and long shadows stay. Title now reads
+// 3D Isometric Golden-Hour Terraced Farming, matching the render.
+console.log('🧊 v25: isometric 3D terraces, systems intact.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
