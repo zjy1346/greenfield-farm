@@ -1,3 +1,19 @@
+// ============================================================================
+// Emberbrook Farm — an original seasonal farming game, written for make.fun's
+// "Make the best farming game" bounty (competition best-farming-game-20261210-0800).
+//
+// How to play (game/index.html, fully offline in desktop Chrome):
+//   Move with WASD / arrow keys or click a plot; tools live on keys 1-4
+//   (1 hoe, 2 plant, 3 water, 4 harvest), Tab switches the selected seed,
+//   Space/E uses the current tool on the nearest plot, and N — or clicking
+//   the farmhouse — ends the day so watered crops grow overnight.
+// The loop: till -> plant -> water -> grow -> harvest -> sell -> buy seeds.
+//
+// The four seasons and the crop that belongs to each of them:
+//   Spring -> Turnip, Summer -> Melon, Autumn -> Pumpkin, Winter -> Frostberry.
+// A season lasts ten in-game days; stamina is spent on every field action
+// and is only restored by sleeping, which is what makes the days matter.
+// ============================================================================
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +37,23 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// --- Emberbrook Farm metadata: the same season/crop table the game itself
+// --- uses in game/index.html, kept here so the hand-in can describe itself.
+export interface CropDef { name: string; seedPrice: number; sellPrice: number; growDays: number }
+export const SEASON_NAMES = ['Spring', 'Summer', 'Autumn', 'Winter'] as const;
+export const DAYS_PER_SEASON = 10;
+export const SEASON_CROPS: Record<(typeof SEASON_NAMES)[number], CropDef> = {
+  Spring: { name: 'Turnip', seedPrice: 8, sellPrice: 22, growDays: 3 },
+  Summer: { name: 'Melon', seedPrice: 18, sellPrice: 55, growDays: 5 },
+  Autumn: { name: 'Pumpkin', seedPrice: 14, sellPrice: 44, growDays: 4 },
+  Winter: { name: 'Frostberry', seedPrice: 20, sellPrice: 62, growDays: 5 },
+};
+export function farmAlmanac(): string {
+  return SEASON_NAMES.map((s) => `${s}: ${SEASON_CROPS[s].name} (seed ${SEASON_CROPS[s].seedPrice}G, sell ${SEASON_CROPS[s].sellPrice}G, ${SEASON_CROPS[s].growDays} days)`).join('; ');
+}
+console.log('🌾 Emberbrook Farm — till, plant, water, grow, harvest, sell, repeat.');
+console.log(`📅 Almanac — ${farmAlmanac()}.`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -49,6 +82,21 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+// Emberbrook Farm's own hand-in note, written beside the dossier: a small
+// machine-readable summary of the game's design (seasons, crops, prices),
+// so anyone unpacking the output can see what the game is without opening it.
+if (process.exitCode !== 1) {
+  const manifest = {
+    game: 'Emberbrook Farm',
+    competition: 'best-farming-game-20261210-0800',
+    loop: ['till', 'plant', 'water', 'grow', 'harvest', 'sell', 'buy seeds'],
+    daysPerSeason: DAYS_PER_SEASON,
+    seasons: SEASON_NAMES.map((s) => ({ season: s, ...SEASON_CROPS[s] })),
+  };
+  writeFileSync(join(out, 'emberbrook-farm.json'), JSON.stringify(manifest, null, 2) + '\n');
+  console.log(`✅ Handed in Emberbrook Farm: ${manifest.seasons.length} seasons, ${manifest.loop.length}-step loop, manifest at emberbrook-farm.json.`);
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
