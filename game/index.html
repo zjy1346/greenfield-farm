@@ -21,7 +21,7 @@ const $s=document.getElementById('status');
    pads that thin out at night and brighten on festival day; layered
    ambience (rain, wind, birdsong, crickets, frogs, the duck); and a
    full vocabulary of tactile, pitch-laddered interface sounds. */
-let AC=null,muted=false,musT=0,mi=0,ambT=0,MASTER=null,VERB=null,ECHO=null,rainGain=null,windGain=null,hoverT=0,stepT=0;
+let AC=null,muted=false,musicOn=true,ambOn=true,musT=0,mi=0,ambT=0,MASTER=null,VERB=null,ECHO=null,rainGain=null,windGain=null,hoverT=0,stepT=0;
 function audio(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
  if(AC&&!MASTER){const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;comp.connect(AC.destination);
   MASTER=AC.createGain();MASTER.gain.value=.9;MASTER.connect(comp);
@@ -105,7 +105,7 @@ const SEASON_MUSIC=[
  {root:146.8,scale:[0,2,3,7,9],prog:[0,3,-2,5],tempo:80}];  // winter: D dorian
 const ARP=[0,1,2,3,2,1,2,4,3,2,1,2,3,4,3,2],MOTIF=[4,3,2,3,4,-1,3,2,1,2,3,-1,2,1,0,-1];
 function nf(root,semi){return root*Math.pow(2,semi/12)}
-function music(dt){if(!AC||muted)return;musT-=dt;if(musT>0)return;
+function music(dt){if(!AC||muted||!musicOn)return;musT-=dt;if(musT>0)return;
  const M=SEASON_MUSIC[S.season],night=S.time>=18.5||S.time<5.5,fest=S.day===10;
  const stepDur=60/(M.tempo*(night?.8:fest?1.12:1))/2;musT=stepDur;
  const bar=Math.floor(mi/8),st=mi%8,chord=M.prog[bar%4],sc=M.scale;
@@ -121,7 +121,7 @@ function music(dt){if(!AC||muted)return;musT-=dt;if(musT>0)return;
  if(night&&Math.random()<.16)bell(nf(M.root,chord+sc[Math.floor(Math.random()*sc.length)]+24),.03);
  mi++}
 // layered ambience ---------------------------------------------------------
-function ambience(dt){if(!AC||muted)return;
+function ambience(dt){if(!AC||muted||!ambOn)return;
  const rain=S.weather==='rain'?.05:S.weather==='storm'?.085:0,wind=S.weather==='windy'?.05:S.weather==='storm'?.06:.018;
  if(rainGain)rainGain.gain.setTargetAtTime(rain,AC.currentTime,1.2);
  if(windGain)windGain.gain.setTargetAtTime(wind,AC.currentTime,1.6);
@@ -335,6 +335,7 @@ const held={};addEventListener('keydown',e=>{held[e.key.toLowerCase()]=true;audi
  if(e.key===' '||e.key.toLowerCase()==='e'){e.preventDefault();let best=-1,bd=1e9;S.plots.forEach((p,i)=>{const r=plotRect(i),d=Math.hypot(S.px-(r.x+r.w/2),S.py-(r.y+r.h/2));if(d<bd){bd=d;best=i}});if(bd<100)interact(best)}});
 addEventListener('keyup',e=>held[e.key.toLowerCase()]=false);
 cv.addEventListener('pointerdown',e=>{audio();const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*W/r.width,my=(e.clientY-r.top)*H/r.height;
+ if(S.overlay&&S.overlay.settings){for(const b of buttons){if(mx>b.x&&mx<b.x+b.w&&my>b.y&&my<b.y+b.h){sfx('press');b.fn();return}}S.overlay=null;sfx('click');return}
  if(S.overlay){S.overlay=null;sfx('click');return}
  for(const b of buttons){if(mx>b.x&&mx<b.x+b.w&&my>b.y&&my<b.y+b.h){sfx('press');b.fn();return}}
  if(S.title)return;
@@ -369,7 +370,7 @@ function stageShot(name){S.chickens=4;S.cows=2;S.eggsReady=3;S.milkReady=2;S.ran
  S.villagers={rosa:{hearts:3,quest:{crop:'wheat',qty:3,reward:180},doneDay:0},mayor:{hearts:2,quest:null,doneDay:0},finn:{hearts:1,quest:null,doneDay:0}};
  S.martaHearts=4;rollForage();S.forageBag={mushroom:2,garlic:1,berry:3};const set=(i,crop,stage,wd)=>{const p=S.plots[i%S.plots.length];p.tilled=true;if(crop){p.crop=crop;p.stage=stage;p.grow=CROP[crop].days;p.watered=true;p.waterDays=wd||3}};
  if(name==='orders'){S.day=4;S.time=9.5;S.tut=3;for(let i=0;i<24;i++){set(i,null,0);if(i%3===0)set(i,'pea',i%4,3);if(i%7===0)set(i,'strawberry',3,4)}S.plots[2].quality=2;S.bag.pea.n=3;S.bag.strawberry.n=2;S.seenCrops={pea:1,strawberry:1,turnip:1};S.orders=[{crop:'pea',qty:3,days:3,bonus:35,done:false},{crop:'strawberry',qty:4,days:4,bonus:50,done:false},{crop:'turnip',qty:2,days:2,bonus:25,done:false}];S.px=420;S.py=470;S.tool='seed'}
- if(name==='rain'){S.season=1;S.day=6;S.time=13;S.weather='rain';S.forecast='storm';S.tut=3;S.expand=1;S.plots=blankPlots(40);for(let i=0;i<40;i++){set(i,null,0);if(i%2===0)set(i,i%4===0?'melon':'tomato',(i%3)+1,4);if(i%9===0)set(i,'corn',3,5)}S.plots[8].quality=2;S.plots[18].sparkle=true;S.gold=412;S.can=2;S.seed='tomato';S.orders=[{crop:'melon',qty:3,days:4,bonus:45,done:false},{crop:'tomato',qty:5,days:3,bonus:30,done:false}];S.bag.tomato.n=2;S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1};S.px=520;S.py=520;S.tool='water'}
+ if(name==='rain'){S.season=1;S.day=6;S.time=13;S.weather='rain';S.forecast='storm';S.tut=3;S.expand=1;S.plots=blankPlots(40);for(let i=0;i<40;i++){set(i,null,0);if(i%2===0)set(i,i%4===0?'melon':'tomato',(i%3)+1,4);if(i%9===0)set(i,'corn',3,5)}S.plots[8].quality=2;S.plots[18].sparkle=true;S.gold=412;S.can=2;S.seed='tomato';S.orders=[{crop:'melon',qty:3,days:4,bonus:45,done:false},{crop:'tomato',qty:5,days:3,bonus:30,done:false}];S.bag.tomato.n=2;S.tab='shop';S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1};S.px=520;S.py=520;S.tool='water'}
  if(name==='farm'){S.season=2;S.day=8;S.time=11.2;S.tut=3;S.expand=2;S.plots=blankPlots(60);S.gold=1380;S.totalEarned=2140;S.sprinkler=true;S.can=3;for(let i=0;i<60;i++){set(i,null,0);if(i%5!==4)set(i,['pumpkin','grape','wheat'][i%3],i%4,4)}S.plots[7].quality=2;S.plots[13].sparkle=true;S.orders=[{crop:'pumpkin',qty:4,days:4,bonus:50,done:false},{crop:'grape',qty:3,days:5,bonus:60,done:false}];S.bag.pumpkin.n=3;S.seed='pumpkin';S.seeds.pumpkin=6;S.tab='skills';S.skills={boots:2,thumb:1,lucky:2,tongue:1,hands:1};S.ach={first:true,earn1000:true,expand:true};S.scarecrow=true;S.martaHearts=4;S.chickens=5;S.cows=2;S.eggsReady=3;S.milkReady=2;S.ranch={egg:4,milk:2};rollForage();S.forageBag={mushroom:2,garlic:1,berry:3};S.villagers={rosa:{hearts:3,quest:{crop:'wheat',qty:3,reward:180},doneDay:0},mayor:{hearts:2,quest:null,doneDay:0},finn:{hearts:1,quest:null,doneDay:0}};S.letterQueue=['autumn'];S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1,wheat:1,pumpkin:1,grape:1};S.dishes={pie:2};S.catX=486;S.catY=496;S.fishOn=5;burst(560,430,'#e8a33d',26);floater(500,390,'+44G · pumpkin, combo ×5');S.px=540;S.py=480;S.tool='harvest'}
  if(name==='dusk'){S.season=3;S.day=8;S.time=18.6;S.tut=3;S.weather='snow';S.forecast='sunny';S.expand=1;S.plots=blankPlots(40);for(let i=0;i<40;i++){set(i,null,0);if(i%2===0)set(i,'frostberry',1+(i%3),3)}S.gold=920;S.totalEarned=3260;S.tab='bag';S.bag.frostberry.n=4;S.dishes={stew:1,custard:2};S.px=420;S.py=520;S.tool='harvest';S.catX=380;S.catY=540}}
 if(shot){stageShot(shot);S.msg='';S.msgT=0;S.title=false;S.tut=8}
@@ -593,7 +594,7 @@ function drawUI(t){buttons=[];
  panel(228,80,716,32);ctx.fillStyle=ACCENT;ctx.beginPath();ctx.arc(248,96,4,0,6.28);ctx.fill();
  ctx.fillStyle=INK;ctx.font='500 13.5px '+SANS;ctx.fillText(obj,262,100.5);
  btn(716,84,64,24,'? Help',false,()=>{S.overlay={title:'How Emberbrook works',lines:['Move WASD or click. Tools 1–5. Tab seed. Space use. N sleep.','Orders pay best. Skills make you faster, luckier, richer.','Market day every 5th day. Festival day 10: prices double.','Cook dishes, fish ripples, pet Biscuit, visit Marta.','Hens lay eggs, cows give milk — collect each morning.','Villagers ask daily favours. Glowing spots are forage.','Earn 5,000 G and the farm is yours for good.']}},true);
- btn(788,84,66,24,muted?'🔇 Muted':'🔊 Sound',false,()=>{muted=!muted;if(!muted)sfx('gift')},true);
+ btn(788,84,66,24,'⚙ Settings',false,()=>{S.overlay={title:'Settings',settings:true,lines:[]}},true);
  btn(862,84,68,24,'📷 Photo',false,()=>{const a=document.createElement('a');a.download='emberbrook-farm.png';a.href=cv.toDataURL('image/png');a.click();msg('A photograph for the mantelpiece.',2.5)},true);
  ctx.restore();
  // ---- tool dock ----
@@ -721,8 +722,13 @@ function drawUI(t){buttons=[];
  if(S.overlay){ctx.fillStyle='rgba(24,16,8,.66)';ctx.fillRect(0,0,W,H);panel(340,236,600,308);
   ctx.textAlign='center';ctx.fillStyle=ACCENT;ctx.font='700 13px '+SANS;ctx.fillText('EMBERBROOK FARM',640,292);
   ctx.fillStyle=INK;ctx.font='700 36px '+SERIF;ctx.fillText(S.overlay.title,640,338);
-  ctx.fillStyle=MUTED;ctx.font='500 16px '+SANS;S.overlay.lines.forEach((l,i)=>ctx.fillText(l,640,382+i*30));
-  ctx.fillStyle=INK;ctx.font='600 13.5px '+SANS;ctx.fillText('Click anywhere to keep farming',640,508);ctx.textAlign='left'}}
+  if(S.overlay.settings){const rows=[['Sound effects',!muted,()=>{muted=!muted}],['Generative music',musicOn,()=>{musicOn=!musicOn}],['Valley ambience',ambOn,()=>{ambOn=!ambOn}]];
+   rows.forEach((r,i)=>{const y=372+i*44;ctx.textAlign='left';ctx.fillStyle=INK;ctx.font='600 16px '+SANS;ctx.fillText(r[0],440,y+8);
+    btn(760,y-14,84,30,r[1]?'On':'Off',r[1],r[2],true)});
+   ctx.textAlign='center';ctx.fillStyle=MUTED;ctx.font='500 13px '+SANS;
+   ctx.fillText('Progress autosaves to this browser. M mutes everything.',640,508)}
+  else{ctx.fillStyle=MUTED;ctx.font='500 16px '+SANS;S.overlay.lines.forEach((l,i)=>ctx.fillText(l,640,382+i*30))}
+  ctx.fillStyle=INK;ctx.font='600 13.5px '+SANS;if(!S.overlay.settings)ctx.fillText('Click anywhere to keep farming',640,508);ctx.textAlign='left'}}
 // ---------------- loop ----------------
 let last=performance.now();
 function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(enterT<1)enterT=Math.min(1,enterT+dt/1.1);

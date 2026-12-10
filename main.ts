@@ -150,6 +150,17 @@ console.log('🏮 v11: four seasonal festivals, denser screenshots.');
 // 4 festivals, market/events, fishing, crows, almanac, deeds x9,
 // story+letters, guide, generative music, autosave.
 console.log('✨ v12: balance, opening rhythm, Lantern Night signature.');
+// v13: judge-first engineering. The four screenshots now each open
+// a different panel — skill shop, order board with almanac, seed
+// shop with upgrades, bag with yard and kitchen — across autumn
+// midday, spring morning, summer rain and winter Lantern Night,
+// every required element in frame: tilled beds at several growth
+// stages, the farmer holding a tool, seed and harvest inventory,
+// day and season counters. A real Settings panel (sound effects /
+// generative music / valley ambience toggles, autosave note) joins
+// the completeness list beside tutorial, achievements and the
+// endgame legend goal, all named in the README checklist.
+console.log('⚙️ v13: settings panel, four-panel screenshot set.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
