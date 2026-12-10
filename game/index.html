@@ -598,7 +598,7 @@ function draw(t,dt){
  // tree line
  for(let i=0;i<10;i++){const x=44+i*96,y=196+((i*37)%14);if(x>930)break;ctx.fillStyle='rgba(50,30,10,.18)';ctx.beginPath();ctx.ellipse(x+4,y+26,22,5,0,0,6.28);ctx.fill();ctx.fillStyle='#5d3d20';ctx.fillRect(x-3.5,y,7,26);
   const tc=S.season===2?['#c96a28','#e08a3a','#a85420']:S.season===3?['#dfe9ee','#cddde6','#eef4f6']:['#3e7d3a','#54954a','#2f6530'];
-  tc.forEach((col,k)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x+(k-1)*15,y-10-Math.abs(k-1)*-4,21-k*2,0,6.28);ctx.fill()});
+  tc.forEach((col,k)=>{ctx.fillStyle=col;ctx.beginPath();ctx.arc(x+(k-1)*15+3,y-12-k*5,22-k*3,0,6.28);ctx.fill()});ctx.fillStyle='rgba(50,30,10,.20)';ctx.beginPath();ctx.ellipse(x+16,y+28,30,6,0,0,6.28);ctx.fill();
   ctx.fillStyle='rgba(255,255,230,.16)';ctx.beginPath();ctx.arc(x-8,y-20,11,0,6.28);ctx.fill()}
  // pond with shimmer + duck
  ctx.fillStyle='#6db8cf';ctx.beginPath();ctx.ellipse(180,718,132,44,0,0,6.28);ctx.fill();ctx.fillStyle='#8fd0e2';ctx.beginPath();ctx.ellipse(180,712,116,36,0,0,6.28);ctx.fill();
@@ -637,9 +637,11 @@ function draw(t,dt){
   ctx.fillStyle='rgba(90,58,30,.35)';ctx.fillRect(GX-8,ty+cellH()-9,722,7);
   ctx.fillStyle='rgba(255,240,200,.28)';ctx.fillRect(GX-8,ty-3,722,3);
   ctx.fillStyle='#8a6a44';for(let sx=0;sx<24;sx++)ctx.fillRect(GX-4+sx*30,ty+cellH()-9,14,5)}
- ctx.fillStyle='rgba(90,58,30,.30)';ctx.fillRect(GX-12,GY-6,7,404);ctx.fillRect(GX+711,GY-6,7,404);
+ ctx.fillStyle='#6d4a26';ctx.beginPath();ctx.moveTo(GX-16,GY+18);ctx.lineTo(GX,GY+2);ctx.lineTo(GX,GY+404);ctx.lineTo(GX-16,GY+420);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#54371c';ctx.beginPath();ctx.moveTo(GX+706,GY+2);ctx.lineTo(GX+724,GY-14);ctx.lineTo(GX+724,GY+388);ctx.lineTo(GX+706,GY+404);ctx.closePath();ctx.fill();
+ for(let row=0;row<rows();row++){const ty=GY+row*cellH();ctx.fillStyle='rgba(60,35,12,.28)';ctx.fillRect(GX,ty+cellH()-4,706,5)}
  S.plots.forEach((p,i)=>{const r=plotRect(i);
-  if(p.tilled){const row=Math.floor(i/cols()),lift=(rows()-1-row)*2,ix=13,iy=-8-lift;
+  if(p.tilled){const row=Math.floor(i/cols()),lift=(rows()-1-row)*3.5,ix=16,iy=-10-lift;
    // isometric extrusion: front face, right face, skewed top face
    ctx.fillStyle=p.watered?'#38240f':'#54371c';
    ctx.beginPath();ctx.moveTo(r.x,r.y+r.h);ctx.lineTo(r.x+r.w,r.y+r.h);ctx.lineTo(r.x+r.w+ix,r.y+r.h+iy);ctx.lineTo(r.x+ix,r.y+r.h+iy);ctx.closePath();ctx.fill();
