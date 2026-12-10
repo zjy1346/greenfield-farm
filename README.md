@@ -18,7 +18,7 @@
 - **Upgrades & expansion** — watering-can levels (waters 1→3→5 plots), fertilizer, an auto-sprinkler, and land expansion 6×4 → 8×5 → 10×6
 - **A real goal** — earn 5,000 G total for the Farm Legend ending; every winter's end grades your year; endless play after
 - **Stamina trade-offs** — work costs energy, eating your own produce restores it, exhaustion slows you down
-- Day/season/year counter, smooth day–night light, seasonal particles and music variations, synthesized birdsong/rain/thunder ambience, harvest combos with magnet pickups, a 3-step tutorial goal bar, fences/flowers/a duck pond — and **localStorage autosave**, so your farm survives a refresh. No assets, no network requests: all art, sound and music are generated in code.
+- Day/season/year counter, smooth day–night light, seasonal particles and music variations, a full synthesized sound engine — generative seasonal music (chord progressions, plucked arpeggios, bass and pads that thin out at night and brighten on festival day) through generated reverb and echo, layered ambience (rain, wind, birdsong, crickets, frogs, an owl, the duck), pitch-laddered harvest marimbas, coin cascades, a purring cat, footsteps, and tactile UI ticks; Sound button or M to mute, harvest combos with magnet pickups, a 3-step tutorial goal bar, fences/flowers/a duck pond — and **localStorage autosave**, so your farm survives a refresh. No assets, no network requests: all art, sound and music are generated in code.
 
 Play: move with WASD/arrows or click a plot, tools on keys 1–5, Tab switches seed, Space/E uses a tool, N (or clicking the farmhouse) sleeps. The right-hand panel tabs between Orders, Shop and Bag.
 

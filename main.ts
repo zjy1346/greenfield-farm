@@ -88,6 +88,14 @@ console.log(`🎓 v4: ${SKILL_COUNT} skills in the shop, market days, morning ev
 // growth rings with days-left labels, and a Photo button that saves
 // a PNG of your farm.
 console.log('🍳 v5: kitchen recipes, Old Marta, festival day, crows, almanac, photo mode.');
+// v6: the sound engine — master compression, generated-impulse
+// reverb and echo; instruments (pluck, marimba, bass, pad, bells);
+// generative seasonal music with chord progressions that adapt to
+// night and festival day; layered ambience (rain and wind loops,
+// birdsong, crickets, frogs, owl, duck); 26 tactile effects from
+// pitch-laddered harvest marimbas and coin cascades to a purring cat,
+// footsteps, cooking sizzle and UI hover ticks. All synthesized.
+console.log('🎵 v6: generative seasonal music, reverb, layered ambience, 26 effects.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
