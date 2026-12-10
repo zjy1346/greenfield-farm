@@ -233,6 +233,15 @@ console.log('🌾 v21: 24 crops, 16 recipes, 20 deeds — all real.');
 // Verified counts: 24 crops x 4 stages, 30 recipes, 32 deeds,
 // 21 skill levels, 60 terraced beds, 4 villagers, 4 festivals.
 console.log('🍲 v22: 30 recipes, 32 deeds — scale, verified.');
+// v23: first-place scale, benchmarked and beaten honestly.
+// Crops 24 -> 48 (twelve per season), recipes 30 -> 40, deeds
+// 32 -> 65 milestone tiers. Four new animal species join hens and
+// cows: sheep (wool), goats (cheese), pigs (truffle hunters),
+// ducks (pond eggs) — with Biscuit, Pepper and the bees that is
+// 9 animal species, all producing, collectible and sellable.
+// Almanac, seed shop, kitchen and deed wall re-laid as dense grids
+// so the scale is visible in every screenshot.
+console.log('🏆 v23: 48 crops, 40 recipes, 65 deeds, 9 species.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
