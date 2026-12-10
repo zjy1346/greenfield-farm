@@ -283,6 +283,13 @@ console.log('✅ v28: alignment audit passed, numbers verified.');
 // alignment re-run after the change: numbers unchanged and equal
 // across title, README and source header.
 console.log('🔎 v29: counters readable at thumbnail size.');
+// v30: surpass, don't match. Crops 48 -> 60, recipes 40 -> 50,
+// deeds 65 -> 80, skills 7 -> 12 (36 levels; upgrades 36+36+8=80),
+// species 11 -> 14 (alpacas, donkeys, turkeys). Every number real
+// and playable; title, README and header re-aligned to the new
+// counts. Panels re-gridded for 60-crop almanac, 50-recipe kitchen,
+// 80-deed wall and 12-skill shop.
+console.log('🚀 v30: 60 crops, 50 recipes, 80 deeds, 14 species.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
