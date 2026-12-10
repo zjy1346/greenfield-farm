@@ -108,6 +108,8 @@ function draw(t,dt){
  // day/night tint
  let dark=0;if(S.time>17)dark=Math.min(.48,(S.time-17)*.14);if(S.time<6)dark=.4;
  if(dark>0){ctx.fillStyle=`rgba(18,22,60,${dark})`;ctx.fillRect(0,0,W,H);ctx.fillStyle='rgba(255,220,120,.28)';ctx.beginPath();ctx.ellipse(125,135,70,55,0,0,6.28);ctx.fill()}
+ // vignette for depth
+ const vg=ctx.createRadialGradient(640,400,320,640,400,760);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(20,10,0,.20)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
  // ---- UI top bar ----
  rr(230,18,700,54,12,'rgba(20,30,16,.78)');ctx.fillStyle='#fff';ctx.font='bold 19px sans-serif';
  ctx.fillText(`📅 Day ${S.day} · ${SEASONS[S.season]} · Year ${S.year}`,246,52);ctx.fillText(`🕐 ${String(Math.floor(S.time)).padStart(2,'0')}:${String(Math.floor((S.time%1)*60)).padStart(2,'0')}`,560,52);ctx.fillStyle='#ffd94d';ctx.fillText(`🪙 ${S.gold} G`,700,52);
