@@ -74,6 +74,13 @@ console.log(`✨ v2: ${V2_CROPS_PER_SEASON} crops per season · features: ${V2_F
 // rewritten plain and human. Gameplay systems unchanged from v2.
 export const ART_DIRECTION = 'storybook gouache farm, paper-and-ink interface' as const;
 console.log(`🎨 v3 art direction: ${ART_DIRECTION}.`);
+// v4: the skill shop — seven skills bought with gold, three levels deep
+// (Swift Boots, Green Thumb, Lucky Charm, Strong Back, Merchant's
+// Tongue, Harvest Hands, Rain Friend), plus a living valley: market
+// days, morning events (rainbow, merchant, bees, the duck), pond
+// fishing, a farm cat companion, and six earnable deeds.
+export const SKILL_COUNT = 7;
+console.log(`🎓 v4: ${SKILL_COUNT} skills in the shop, market days, morning events, fishing, a cat.`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });

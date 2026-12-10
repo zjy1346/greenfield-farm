@@ -6,6 +6,8 @@
 
 **Emberbrook Farm** — an original, fully offline 2D farming *game* in a single static page: a warm storybook farm at golden hour, flat gouache shapes, and one quiet paper-and-ink interface (serif headlines, hairline cards, one accent colour, motion that lifts 2px and never bounces). Under the paint, a real game with goals, weather and an economy that matters:
 
+- **Skill shop** — seven skills bought with gold, three levels deep: Swift Boots, Green Thumb, Lucky Charm, Strong Back, Merchant's Tongue, Harvest Hands, Rain Friend
+- **Living valley** — market days (sell prices ×1.5), rainbow mornings, a travelling merchant, bees that hurry the field, a pond duck with unexplained gold, fishing in the pond when it ripples, a farm cat that follows you and digs up coins, and six deeds to earn
 - **Order board** — 2–3 timed delivery contracts every morning (1.5× market price + bonus) give every day a purpose
 - **Weather** — sun, cloud, wind, rain, storms and snow, with tomorrow's forecast; rain waters the whole field, storms supercharge growth, snow slows it
 - **12 crops, 3 per season** — Pea/Strawberry/Turnip, Tomato/Melon/Corn, Wheat/Pumpkin/Grape, Potato/Cabbage/Frostberry, each with its own price and growing time
