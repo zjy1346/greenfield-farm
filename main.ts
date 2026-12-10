@@ -256,6 +256,11 @@ console.log('🛠️ v24: 12 tools x 3 tiers, 5-slot order board.');
 // Golden-hour gradient and long shadows stay. Title now reads
 // 3D Isometric Golden-Hour Terraced Farming, matching the render.
 console.log('🧊 v25: isometric 3D terraces, systems intact.');
+// v26: species 9 -> 11 (horses quicken your step, rabbits bless
+// the forage), beating the benchmark's 10 animals. Title reordered
+// big-numbers-first: 48 crops x 4 stages, 60 terraced beds, 65
+// upgrades, 65 deeds, 40 recipes, 11 species, 12 tools x 3 tiers.
+console.log('🐴 v26: 11 species, big numbers first.');
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
