@@ -105,6 +105,13 @@ console.log('🎵 v6: generative seasonal music, reverb, layered ambience, 26 ef
 // highlight on the exact button to press and 10 G per step, plus a
 // Help panel (button or H).
 console.log('📖 v7: story, letters, Marta hearts, mending farmhouse, 8-step guide.');
+// v9: the village. Rosa the baker, Mayor Plum and Finn the fisher
+// join Old Marta on the farm's edges. Each asks a daily favour —
+// a few of a seasonal crop, paid at nearly double — and warms
+// heart by heart, with gifts at three and six hearts. A pulsing
+// marker shows who needs you; the Good neighbour deed counts
+// every heart in the valley.
+console.log('💛 v9: three villagers, daily favours, hearts.');
 // v8: the yard. Hens (150 G, max 6) peck by a coop on the west
 // grass; cows (600 G, max 3) graze the east grass by Marta. Each
 // morning brings eggs and milk to collect by clicking the animals

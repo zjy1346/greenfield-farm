@@ -170,6 +170,7 @@ const ACH=[
  {id:'expand',e:'🗺️',name:'Bigger fields',test:()=>S.expand>=1,reward:80},
  {id:'skills5',e:'🎓',name:'Five skills',test:()=>Object.values(S.skills||{}).reduce((a,b)=>a+b,0)>=5,reward:150},
  {id:'rancher',e:'🐔',name:'Full yard',test:()=>(S.chickens||0)+(S.cows||0)>=4,reward:120},
+ {id:'neighbourly',e:'💛',name:'Good neighbour',test:()=>VILLAGERS.reduce((a,v)=>a+((S.villagers||{})[v.id]?.hearts||0),0)+(S.martaHearts||0)>=8,reward:150},
  {id:'legend',e:'🏆',name:'Farm Legend',test:()=>S.totalEarned>=GOAL,reward:0}];
 // ---- v5: the kitchen, the neighbour, the festival ----
 const RECIPES=[
@@ -183,6 +184,18 @@ const ING={egg:{e:'🥚',name:'Egg',sell:25},milk:{e:'🥛',name:'Milk',sell:60}
 function ingCount(id){return ING[id]?(S.ranch[id]||0):bagCount(id)}
 function ingTake(id){if(ING[id]){if(S.ranch[id]>0){S.ranch[id]--;return true}return false}return takeOne(id)}
 function ingEmoji(id){return ING[id]?ING[id].e:CROP[id].emoji}
+// ---- v9: the village ----
+const VILLAGERS=[
+ {id:'rosa',name:'Rosa the baker',x:706,y:198,coat:'#c96a7d',hat:'#f8f1de',e:'🥐',
+  lines:['A good crust needs patience. So does a farm.','Bring me wheat and I will owe you a loaf.','The festival pie contest is mine this year.','Your grandfather traded me eggs for bread. Fair man.'],
+  ask:'The bakery is short. Could you bring me '},
+ {id:'mayor',name:'Mayor Plum',x:436,y:198,coat:'#4e5d8a',hat:'#2b2118',e:'🎩',
+  lines:['The valley budget is mostly jam, if I am honest.','A tidy farm lifts the whole lane.','The duck and I are not rivals. Officially.','Market day brings the whole valley out.'],
+  ask:'For the valley stores, I need '},
+ {id:'finn',name:'Finn the fisher',x:486,y:662,coat:'#3f7d6b',hat:'#e8c15a',e:'🎣',
+  lines:['Fish bite when the pond ripples. Patience, mostly.','Biscuit watches me fish. Biscuit eats well.','Rain makes the pond generous.','Trade you a story for a strawberry.'],
+  ask:'Supper wants company. Could you spare '}];
+function villagerState(id){S.villagers=S.villagers||{};if(!S.villagers[id])S.villagers[id]={hearts:0,quest:null,doneDay:0};return S.villagers[id]}
 const NEIGHBOUR_LINES=['Rain tomorrow, mark my words.','Your cat owes me a fish.','Market day is the day to sell.','Gold crops? Water every single day.','The duck knows things.','Festival on the tenth. Bring pies.','A scarecrow saves more than it costs.','Fish bite when the pond ripples.'];
 // ---- v7: the story of Emberbrook, told plainly ----
 const STORY={
@@ -218,11 +231,11 @@ function checkAch(){S.ach=S.ach||{};for(const a of ACH){if(!S.ach[a.id]&&a.test(
 let S,buttons=[],saveT=0;
 function blankPlots(n){const a=[];for(let i=0;i<n;i++)a.push({tilled:false,crop:null,grow:0,stage:0,watered:false,waterDays:0,fert:false,quality:0,sparkle:false});return a}
 function newOrder(){const pool=CROPS.filter(c=>c.season===S.season||c.season===(S.season+1)%4);const c=pool[Math.floor(Math.random()*pool.length)];const qty=2+Math.floor(Math.random()*4);return{crop:c.id,qty,days:3+Math.floor(Math.random()*3),bonus:20+Math.floor(Math.random()*41),done:false}}
-function newGame(){S={day:1,season:0,year:1,gold:80,stamina:100,time:7.5,tool:'hoe',seed:'pea',tab:'orders',weather:'sunny',forecast:rollWeather(0),seeds:{},bag:{},plots:blankPlots(24),expand:0,can:1,fert:0,sprinkler:false,orders:[],totalEarned:0,totalHarvest:0,combo:0,comboT:0,goalShown:false,yearEndShown:false,overlay:null,msg:'',msgT:0,particles:[],floaters:[],pickups:[],px:300,py:640,dir:1,walk:0,toolAnim:0,tut:0,shake:0,skills:{},ach:{},ordersDone:0,fishT:9,fishOn:0,catX:260,catY:660,catT:40,bannerReq:null,rainbow:false,dishes:{},seenCrops:{},scarecrow:false,neighbourDay:0,petDay:0,title:true,letterQueue:['start'],martaHearts:0,storySeen:{},chickens:0,cows:0,eggsReady:0,milkReady:0,ranch:{egg:0,milk:0}};
+function newGame(){S={day:1,season:0,year:1,gold:80,stamina:100,time:7.5,tool:'hoe',seed:'pea',tab:'orders',weather:'sunny',forecast:rollWeather(0),seeds:{},bag:{},plots:blankPlots(24),expand:0,can:1,fert:0,sprinkler:false,orders:[],totalEarned:0,totalHarvest:0,combo:0,comboT:0,goalShown:false,yearEndShown:false,overlay:null,msg:'',msgT:0,particles:[],floaters:[],pickups:[],px:300,py:640,dir:1,walk:0,toolAnim:0,tut:0,shake:0,skills:{},ach:{},ordersDone:0,fishT:9,fishOn:0,catX:260,catY:660,catT:40,bannerReq:null,rainbow:false,dishes:{},seenCrops:{},scarecrow:false,neighbourDay:0,petDay:0,title:true,letterQueue:['start'],martaHearts:0,storySeen:{},chickens:0,cows:0,eggsReady:0,milkReady:0,ranch:{egg:0,milk:0},villagers:{}};
  CROPS.forEach(c=>{S.seeds[c.id]=c.season===0?3:0;S.bag[c.id]={n:0,s:0,g:0,sp:0}});
  S.orders=[newOrder(),newOrder()];S.msg='Emberbrook Farm. Twelve beds, one order board, and a year to make it sing.';S.msgT=5}
 function save(){if(q.get('shot'))return;try{const d={...S,particles:[],floaters:[],pickups:[],overlay:null,msgT:0,title:false};localStorage.setItem('emberbrook-v2',JSON.stringify(d))}catch(e){}}
-function load(){try{const raw=localStorage.getItem('emberbrook-v2');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.plots)return false;newGame();Object.assign(S,d);S.skills=S.skills||{};S.ach=S.ach||{};S.ordersDone=S.ordersDone||0;S.fishT=9;S.fishOn=0;S.catX=S.px-40;S.catY=S.py+20;S.catT=40;S.bannerReq=null;S.rainbow=false;S.dishes=S.dishes||{};S.seenCrops=S.seenCrops||{};S.scarecrow=!!S.scarecrow;S.neighbourDay=S.neighbourDay||0;S.petDay=S.petDay||0;S.title=true;S.letterQueue=S.letterQueue||[];S.martaHearts=S.martaHearts||0;S.storySeen=S.storySeen||{};S.chickens=S.chickens||0;S.cows=S.cows||0;S.eggsReady=S.eggsReady||0;S.milkReady=S.milkReady||0;S.ranch=S.ranch||{egg:0,milk:0};S.particles=[];S.floaters=[];S.pickups=[];S.overlay=null;return true}catch(e){return false}}
+function load(){try{const raw=localStorage.getItem('emberbrook-v2');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.plots)return false;newGame();Object.assign(S,d);S.skills=S.skills||{};S.ach=S.ach||{};S.ordersDone=S.ordersDone||0;S.fishT=9;S.fishOn=0;S.catX=S.px-40;S.catY=S.py+20;S.catT=40;S.bannerReq=null;S.rainbow=false;S.dishes=S.dishes||{};S.seenCrops=S.seenCrops||{};S.scarecrow=!!S.scarecrow;S.neighbourDay=S.neighbourDay||0;S.petDay=S.petDay||0;S.title=true;S.letterQueue=S.letterQueue||[];S.martaHearts=S.martaHearts||0;S.storySeen=S.storySeen||{};S.chickens=S.chickens||0;S.cows=S.cows||0;S.eggsReady=S.eggsReady||0;S.milkReady=S.milkReady||0;S.ranch=S.ranch||{egg:0,milk:0};S.villagers=S.villagers||{};S.particles=[];S.floaters=[];S.pickups=[];S.overlay=null;return true}catch(e){return false}}
 const q=new URLSearchParams(location.search),shot=q.get('shot');
 if(shot){newGame()}else if(!load()){newGame()}
 // ---------------- helpers ----------------
@@ -298,7 +311,20 @@ cv.addEventListener('pointerdown',e=>{audio();const r=cv.getBoundingClientRect()
  if(Math.hypot(mx-228,my-166)<30){if(S.letterQueue&&S.letterQueue.length){const L=LETTERS[S.letterQueue.shift()];S.overlay={title:L.from,lines:L.lines};sfx('gift');save()}else msg('The mailbox is empty. The valley is quiet today.',3);return}
  if(mx>36&&mx<214&&my>52&&my<180){sleep();return}
  if(S.chickens>0&&mx<116&&my>230&&my<640){if(S.eggsReady>0){S.ranch.egg+=S.eggsReady;floater(70,300,'+'+S.eggsReady+' eggs','#fff3d6');S.eggsReady=0;sfx('cluck');save()}else{sfx('cluck');msg('The hens are thinking about it. Eggs come with the morning.',3)}return}
- if(S.cows>0&&Math.hypot(mx-884,my-300)<58){if(S.milkReady>0){S.ranch.milk+=S.milkReady;floater(884,240,'+'+S.milkReady+' milk','#fff3d6');S.milkReady=0;sfx('moo');save()}else{sfx('moo');msg('She is saving it for tomorrow morning.',3)}return}
+ if(S.cows>0&&Math.hypot(mx-884,my-276)<58){if(S.milkReady>0){S.ranch.milk+=S.milkReady;floater(884,240,'+'+S.milkReady+' milk','#fff3d6');S.milkReady=0;sfx('moo');save()}else{sfx('moo');msg('She is saving it for tomorrow morning.',3)}return}
+ for(const v of VILLAGERS){if(Math.hypot(mx-v.x,my-(v.y-24))<40){const st=villagerState(v.id),key=S.year*100+S.season*10+S.day;
+   if(st.quest&&bagCount(st.quest.crop)>=st.quest.qty){for(let k=0;k<st.quest.qty;k++)takeOne(st.quest.crop);
+    gainGold(st.quest.reward);st.hearts++;const rw=st.quest.reward;st.quest=null;st.doneDay=key;sfx('order');
+    floater(v.x,v.y-78,'+'+rw+' G · ❤️','#ffd9e8');msg(v.name+': “You are a friend of the valley.” +'+rw+' G.',4);
+    if(st.hearts===3){gainGold(100);S.bannerReq={title:v.name+' trusts you',sub:'A hundred gold, and the good gossip.'}}
+    if(st.hearts===6){gainGold(250);S.bannerReq={title:v.name+'’s favourite farmer',sub:'Two hundred and fifty gold. Do not tell Marta.'}}
+    checkAch();save()}
+   else if(st.quest){msg(v.name+' still needs '+st.quest.qty+' '+CROP[st.quest.crop].name.toLowerCase()+' — you have '+bagCount(st.quest.crop)+'.',4)}
+   else if(st.doneDay!==key){const pool=CROPS.filter(c=>c.season===S.season);const c=pool[Math.floor(Math.random()*pool.length)];
+    const qty=2+Math.floor(Math.random()*3);st.quest={crop:c.id,qty,reward:Math.round(c.sell*qty*1.8)+30};
+    sfx('gift');msg(v.name+': “'+v.ask+qty+' '+c.name.toLowerCase()+'? I will pay '+st.quest.reward+' G.”',5);save()}
+   else msg(v.name+': “'+v.lines[(S.day+S.season)%v.lines.length]+'”',4);
+   return}}
  if(Math.hypot(mx-884,my-430)<42){const key=S.year*100+S.season*10+S.day;if(S.neighbourDay!==key){S.neighbourDay=key;S.martaHearts=(S.martaHearts||0)+1;
    if(S.martaHearts===3){S.seeds[CROPS.filter(c=>c.season===S.season)[0].id]+=5;S.bannerReq={title:'Marta approves of you',sub:'Five seeds, and the good chair on her porch.'}}
    if(S.martaHearts===7){gainGold(200);S.bannerReq={title:'Marta’s favourite neighbour',sub:'She pressed 200 G into your hand. “For the roof.”'}}const pool=CROPS.filter(c=>c.season===S.season);const c=pool[Math.floor(Math.random()*pool.length)];S.seeds[c.id]+=2;sfx('gift');floater(884,378,'+2 '+c.name+' seeds','#ffe9a8');msg('Old Marta presses two '+c.name.toLowerCase()+' seeds into your hand. "Plant them well."',4)}else msg('Old Marta: "'+NEIGHBOUR_LINES[(S.day+S.season)%NEIGHBOUR_LINES.length]+'"',4);save();return}
@@ -309,7 +335,7 @@ cv.addEventListener('pointerdown',e=>{audio();const r=cv.getBoundingClientRect()
 function stageShot(name){const set=(i,crop,stage,wd)=>{const p=S.plots[i%S.plots.length];p.tilled=true;if(crop){p.crop=crop;p.stage=stage;p.grow=CROP[crop].days;p.watered=true;p.waterDays=wd||3}};
  if(name==='orders'){S.day=4;S.time=9.5;S.tut=3;for(let i=0;i<24;i++){set(i,null,0);if(i%3===0)set(i,'pea',i%4,3);if(i%7===0)set(i,'strawberry',3,4)}S.plots[2].quality=2;S.bag.pea.n=3;S.bag.strawberry.n=2;S.seenCrops={pea:1,strawberry:1,turnip:1};S.orders=[{crop:'pea',qty:3,days:3,bonus:35,done:false},{crop:'strawberry',qty:4,days:4,bonus:50,done:false},{crop:'turnip',qty:2,days:2,bonus:25,done:false}];S.px=420;S.py=470;S.tool='seed'}
  if(name==='rain'){S.season=1;S.day=6;S.time=13;S.weather='rain';S.forecast='storm';S.tut=3;S.expand=1;S.plots=blankPlots(40);for(let i=0;i<40;i++){set(i,null,0);if(i%2===0)set(i,i%4===0?'melon':'tomato',(i%3)+1,4);if(i%9===0)set(i,'corn',3,5)}S.plots[8].quality=2;S.plots[18].sparkle=true;S.gold=412;S.can=2;S.seed='tomato';S.orders=[{crop:'melon',qty:3,days:4,bonus:45,done:false},{crop:'tomato',qty:5,days:3,bonus:30,done:false}];S.bag.tomato.n=2;S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1};S.px=520;S.py=520;S.tool='water'}
- if(name==='farm'){S.season=2;S.day=8;S.time=15.5;S.tut=3;S.expand=2;S.plots=blankPlots(60);S.gold=1380;S.totalEarned=2140;S.sprinkler=true;S.can=3;for(let i=0;i<60;i++){set(i,null,0);if(i%5!==4)set(i,['pumpkin','grape','wheat'][i%3],i%4,4)}S.plots[7].quality=2;S.plots[13].sparkle=true;S.orders=[{crop:'pumpkin',qty:4,days:4,bonus:50,done:false},{crop:'grape',qty:3,days:5,bonus:60,done:false}];S.bag.pumpkin.n=3;S.seed='pumpkin';S.seeds.pumpkin=6;S.tab='skills';S.skills={boots:2,thumb:1,lucky:2,tongue:1,hands:1};S.ach={first:true,earn1000:true,expand:true};S.scarecrow=true;S.martaHearts=4;S.chickens=5;S.cows=2;S.eggsReady=3;S.milkReady=2;S.ranch={egg:4,milk:2};S.letterQueue=['autumn'];S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1,wheat:1,pumpkin:1,grape:1};S.dishes={pie:2};S.catX=486;S.catY=496;S.fishOn=5;burst(560,430,'#e8a33d',26);floater(500,390,'+44G · pumpkin, combo ×5');S.px=540;S.py=480;S.tool='harvest'}
+ if(name==='farm'){S.season=2;S.day=8;S.time=15.5;S.tut=3;S.expand=2;S.plots=blankPlots(60);S.gold=1380;S.totalEarned=2140;S.sprinkler=true;S.can=3;for(let i=0;i<60;i++){set(i,null,0);if(i%5!==4)set(i,['pumpkin','grape','wheat'][i%3],i%4,4)}S.plots[7].quality=2;S.plots[13].sparkle=true;S.orders=[{crop:'pumpkin',qty:4,days:4,bonus:50,done:false},{crop:'grape',qty:3,days:5,bonus:60,done:false}];S.bag.pumpkin.n=3;S.seed='pumpkin';S.seeds.pumpkin=6;S.tab='skills';S.skills={boots:2,thumb:1,lucky:2,tongue:1,hands:1};S.ach={first:true,earn1000:true,expand:true};S.scarecrow=true;S.martaHearts=4;S.chickens=5;S.cows=2;S.eggsReady=3;S.milkReady=2;S.ranch={egg:4,milk:2};S.villagers={rosa:{hearts:3,quest:{crop:'wheat',qty:3,reward:180},doneDay:0},mayor:{hearts:2,quest:null,doneDay:0},finn:{hearts:1,quest:null,doneDay:0}};S.letterQueue=['autumn'];S.seenCrops={pea:1,strawberry:1,turnip:1,tomato:1,melon:1,corn:1,wheat:1,pumpkin:1,grape:1};S.dishes={pie:2};S.catX=486;S.catY=496;S.fishOn=5;burst(560,430,'#e8a33d',26);floater(500,390,'+44G · pumpkin, combo ×5');S.px=540;S.py=480;S.tool='harvest'}
  if(name==='dusk'){S.season=0;S.day=7;S.time=19.4;S.tut=3;for(let i=0;i<24;i++){set(i,null,0);if(i%2===0)set(i,'strawberry',1+(i%3),3)}S.weather='sunny';S.px=360;S.py=520;S.tool='water'}}
 if(shot){stageShot(shot);S.msg='';S.msgT=0;S.title=false;S.tut=8}
 /* =====================================================================
@@ -440,8 +466,8 @@ function draw(t,dt){
  ctx.font='22px sans-serif';ctx.fillText({hoe:'⛏️',seed:'🌱',water:'💧',harvest:'🧺',fert:'🧪'}[S.tool],x+(20+sw)*S.dir-8,y-2+sw*.4);
  // the farm cat, never far away
  // ---- the yard: hens by the coop, cows on the east grass ----
- if(S.chickens>0){rr(28,196,64,40,6,'#a8542c');ctx.fillStyle='#7c3a1e';ctx.beginPath();ctx.moveTo(22,198);ctx.lineTo(60,176);ctx.lineTo(98,198);ctx.closePath();ctx.fill();
-  rr(48,210,24,26,4,'#5a3a22');ctx.fillStyle='#f8f1de';ctx.font='700 9px '+SANS;ctx.fillText('COOP',46,206);
+ if(S.chickens>0){rr(28,232,64,36,6,'#a8542c');ctx.fillStyle='#7c3a1e';ctx.beginPath();ctx.moveTo(22,234);ctx.lineTo(60,214);ctx.lineTo(98,234);ctx.closePath();ctx.fill();
+  rr(48,244,24,24,4,'#5a3a22');ctx.fillStyle='#f8f1de';ctx.font='700 9px '+SANS;ctx.fillText('COOP',46,242);
   for(let i=0;i<S.chickens;i++){const ax=44+(i%2)*34+Math.sin(t/900+i*2.1)*9,ay=292+i*56+Math.cos(t/1100+i*1.7)*7,peck=Math.max(0,Math.sin(t/380+i*2.4))*.5;
    ctx.fillStyle='rgba(50,30,10,.2)';ctx.beginPath();ctx.ellipse(ax,ay+9,11,3,0,0,6.28);ctx.fill();
    ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.ellipse(ax,ay,12,9.5,0,0,6.28);ctx.fill();
@@ -449,8 +475,8 @@ function draw(t,dt){
    ctx.fillStyle='#c9533c';ctx.beginPath();ctx.arc(ax+10,ay-12+peck*7,3,0,6.28);ctx.fill();
    ctx.fillStyle='#e8a33d';ctx.beginPath();ctx.moveTo(ax+15,ay-6+peck*7);ctx.lineTo(ax+20,ay-4+peck*7);ctx.lineTo(ax+15,ay-2+peck*7);ctx.closePath();ctx.fill();
    ctx.strokeStyle='#e8a33d';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(ax-3,ay+8);ctx.lineTo(ax-3,ay+13);ctx.moveTo(ax+4,ay+8);ctx.lineTo(ax+4,ay+13);ctx.stroke()}
-  if(S.eggsReady>0){ctx.font='16px sans-serif';ctx.fillText('🥚',52,262);ctx.fillStyle='#fff3d6';ctx.font='700 12px '+SANS;ctx.fillText('×'+S.eggsReady,72,266)}}
- for(let i=0;i<(S.cows||0);i++){const ax=884,ay=300+i*86+Math.sin(t/1400+i)*3;
+  if(S.eggsReady>0){ctx.font='16px sans-serif';ctx.fillText('🥚',52,286);ctx.fillStyle='#fff3d6';ctx.font='700 12px '+SANS;ctx.fillText('×'+S.eggsReady,72,290)}}
+ for(let i=0;i<(S.cows||0);i++){const ax=884,ay=[276,348,612][i]+Math.sin(t/1400+i)*3;
   ctx.fillStyle='rgba(50,30,10,.22)';ctx.beginPath();ctx.ellipse(ax,ay+24,30,6,0,0,6.28);ctx.fill();
   rr(ax-30,ay-16,58,34,14,'#fffaf0');
   ctx.fillStyle='#5a4632';ctx.beginPath();ctx.ellipse(ax-12,ay-2,11,8,.4,0,6.28);ctx.ellipse(ax+14,ay+4,9,7,-.3,0,6.28);ctx.fill();
@@ -460,6 +486,20 @@ function draw(t,dt){
   ctx.strokeStyle='#fffaf0';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(ax-18,ay+16);ctx.lineTo(ax-18,ay+28);ctx.moveTo(ax+16,ay+16);ctx.lineTo(ax+16,ay+28);ctx.stroke();
   ctx.strokeStyle='#5a4632';ctx.lineWidth=2.4;const sw=Math.sin(t/500+i*2)*6;ctx.beginPath();ctx.moveTo(ax-30,ay-12);ctx.quadraticCurveTo(ax-38,ay+4,ax-34+sw,ay+18);ctx.stroke();
   if(i===0&&S.milkReady>0){ctx.font='16px sans-serif';ctx.fillText('🥛',ax-8,ay-40);ctx.fillStyle='#fff3d6';ctx.font='700 12px '+SANS;ctx.fillText('×'+S.milkReady,ax+12,ay-36)}}
+ for(const v of VILLAGERS){const st=villagerState(v.id),bob=Math.sin(t/620+v.x)*1.6;
+  ctx.fillStyle='rgba(50,30,10,.22)';ctx.beginPath();ctx.ellipse(v.x,v.y+2,14,4,0,0,6.28);ctx.fill();
+  rr(v.x-11,v.y-34+bob,22,32,9,v.coat);
+  ctx.fillStyle='#f2c79b';ctx.beginPath();ctx.arc(v.x,v.y-42+bob,9.5,0,6.28);ctx.fill();
+  ctx.fillStyle=v.hat;ctx.beginPath();ctx.ellipse(v.x,v.y-49+bob,13,4.4,0,0,6.28);ctx.fill();rr(v.x-8,v.y-60+bob,16,12,5,v.hat);
+  ctx.fillStyle='#2b2118';ctx.beginPath();ctx.arc(v.x-3.4,v.y-42+bob,1.5,0,6.28);ctx.arc(v.x+3.4,v.y-42+bob,1.5,0,6.28);ctx.fill();
+  ctx.strokeStyle='#2b2118';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(v.x,v.y-38+bob,3.6,.25,2.9);ctx.stroke();
+  ctx.font='14px sans-serif';ctx.fillText(v.e,v.x+10,v.y-18+bob);
+  rr(v.x-34,v.y+6,68,17,8,'rgba(248,241,222,.88)');ctx.fillStyle=INK;ctx.font='600 10px '+SANS;ctx.textAlign='center';ctx.fillText(v.name,v.x,v.y+18);ctx.textAlign='left';
+  if(st.hearts>0){ctx.font='10px sans-serif';ctx.fillText('❤️'.repeat(Math.min(5,st.hearts)),v.x-15,v.y-66+bob)}
+  const key=S.year*100+S.season*10+S.day;
+  if(st.quest||st.doneDay!==key){const pu=1+Math.sin(t/260)*.14;ctx.save();ctx.translate(v.x+18,v.y-62+bob);ctx.scale(pu,pu);
+   ctx.fillStyle=st.quest?'#c9533c':'#d99a26';ctx.beginPath();ctx.arc(0,0,9,0,6.28);ctx.fill();
+   ctx.fillStyle='#fff';ctx.font='700 12px '+SANS;ctx.textAlign='center';ctx.fillText(st.quest?'?':'!',0,4.4);ctx.textAlign='left';ctx.restore()}}
  const cxp=S.catX,cyp=S.catY+Math.sin(t/300)*1.2;ctx.fillStyle='rgba(50,30,10,.22)';ctx.beginPath();ctx.ellipse(cxp,cyp+3,13,3.6,0,0,6.28);ctx.fill();
  ctx.fillStyle='#e08a3a';ctx.beginPath();ctx.ellipse(cxp,cyp-6,13,8,0,0,6.28);ctx.fill();ctx.beginPath();ctx.arc(cxp+11,cyp-12,7,0,6.28);ctx.fill();
  ctx.beginPath();ctx.moveTo(cxp+6,cyp-17);ctx.lineTo(cxp+8,cyp-23);ctx.lineTo(cxp+11,cyp-18);ctx.moveTo(cxp+12,cyp-18);ctx.lineTo(cxp+16,cyp-23);ctx.lineTo(cxp+17,cyp-16);ctx.fill();
@@ -501,7 +541,7 @@ function drawUI(t){buttons=[];
  // ---- objective strip: quiet, one line ----
  ctx.save();ctx.globalAlpha=e2;ctx.translate(0,(1-e2)*-10);
  const tutTxt=S.tut<8?('Guide '+(S.tut+1)+'/8 · '+GUIDE[S.tut]):null;
- const obj=tutTxt||(S.day===10?'Festival day. Everything sells for double. Bring pies.':marketDay()?'Market day: everything sells half again as dear. Sell, sell.':S.orders.length?'Fill the orders on the board. Earn '+GOAL.toLocaleString('en-US')+' G in total and the valley calls you a legend.':'A quiet day. Plant something you would like to eat.');
+ const obj=tutTxt||(S.day===10?'Festival day. Everything sells for double. Bring pies.':marketDay()?'Market day: everything sells half again as dear.':S.orders.length?'Fill orders. Earn '+GOAL.toLocaleString('en-US')+' G and the valley calls you a legend.':'A quiet day. Plant something you would like to eat.');
  panel(228,80,716,32);ctx.fillStyle=ACCENT;ctx.beginPath();ctx.arc(248,96,4,0,6.28);ctx.fill();
  ctx.fillStyle=INK;ctx.font='500 13.5px '+SANS;ctx.fillText(obj,262,100.5);
  btn(716,84,64,24,'? Help',false,()=>{S.overlay={title:'How Emberbrook works',lines:['Move WASD or click. Tools 1–5. Tab seed. Space use. N sleep.','Orders pay best. Skills make you faster, luckier, richer.','Market day every 5th day. Festival day 10: prices double.','Cook dishes, fish ripples, pet Biscuit, visit Marta.','Earn 5,000 G and the farm is yours for good.']}},true);
