@@ -33,7 +33,10 @@
     ['🍞', '40 baked goods'],
     ['🍯', '30 valley honeys'],
     ['🧶', '30 textiles'],
-    ['✨', '400 collections'],
+    ['🏺', '40 pottery'],
+    ['🕯️', '30 candles'],
+    ['🧰', '30 craft tools'],
+    ['✨', '500 collections'],
   ];
   const style = document.createElement('style');
   style.textContent = [
