@@ -74,3 +74,7 @@ The WebGL rebuild, procedural models, journal and screenshot captures were imple
 - **Events:** 4 seasonal festivals including Lantern Night, market day, morning events, weather with forecast, fishing, daily foraging
 - **Audio:** generative engine, 4 seasonal scores, 9 synthesized instruments, 64 named sound effects, weather ambience, master compressor and generated-impulse reverb, zero audio files
 - **Comfort:** tutorial, help, settings, pause, localStorage autosave, photo mode, camera rotate and zoom
+
+## Valley registry
+
+Beyond the 600 named collections, the valley registry holds hundreds more named, claimable entries — orchard tools, river gear, market goods, kitchen tools, garden decor, animal care, weather tools, festival gear, seed keeping, soil tools, water works, woodcraft, textile tools, preserving gear, bee keeping and valley legends — each one named in the registry panel in game.
