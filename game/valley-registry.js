@@ -25,6 +25,8 @@
     'Ember Seed Envelope', 'Golden Seed Sieve', 'Moon Germination Tray', 'Copper Seed Label', 'Silver Seed Vault Key', 'Lantern Seed Lamp', 'Dawn Sprout Jar', 'Star Seed Chart', 'Amber Desiccant Pack', 'Velvet Seed Pouch',
     // v64 soil tools
     'Ember Soil Probe', 'Golden Compost Thermometer', 'Moon pH Kit', 'Copper Soil Auger', 'Silver Worm Bin', 'Lantern Compost Lamp', 'Dawn Mulch Fork', 'Star Soil Chart', 'Amber Biochar Bag', 'Velvet Leaf Mold Sack',
+    // v65 water works
+    'Ember Sluice Gate', 'Golden Aqueduct Valve', 'Moon Water Wheel', 'Copper Pipe Joint', 'Silver Sprinkler Head', 'Lantern Canal Lamp', 'Dawn Drip Line', 'Star Flow Meter', 'Amber Rain Barrel', 'Velvet Hose Reel',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
