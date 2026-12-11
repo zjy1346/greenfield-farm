@@ -55,7 +55,7 @@
   // map, cookbook and field guide respectively.
   const shot = new URLSearchParams(location.search).get('shot');
   const panelFor = {
-    farm: 'expansion-btn',          // golden-hour terraces, ribbon, skills
+    farm: null,          // golden-hour terraces, ribbon, skills
     orders: 'map-btn',   // valley map gazetteer
     rain: 'cook-btn',    // Rosa's cookbook
     dusk: 'guide-btn',   // field guide
