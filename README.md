@@ -6,6 +6,13 @@
 
 **1260 valley collections — Ember Apple, Lantern Koi, Ember Poppy, Brass Astrolabe, Ember Sage, Ember Cheddar, Golden Windmill Lantern and 1253 more:** 24 orchard varieties, 30 river fish, 20 flower beds, 36 valley curios, 40 herbs & spices, 32 valley cheeses, 28 festival lanterns, 36 preserves & jams, 24 valley teas, 30 heirloom seeds, 40 baked goods, 30 valley honeys, 30 woven textiles, 40 pottery pieces, 30 valley candles, 30 craft tools, 40 valley birds, 30 mushrooms, 30 gemstones — every one named and claimable in game.
 
+
+**Collections by group (real names, as in the in-game panels):**
+- Orchard & garden: Ember Apple, Golden Pear, Ember Poppy, Golden Marigold, Ember Sage
+- River & valley life: Lantern Koi, Ember Trout, Ember Robin, Golden Oriole, Ember Chanterelle
+- Kitchen & pantry: Ember Cheddar, Golden Gouda, Ember Apple Jam, Ember Sourdough, Ember Wildflower Honey
+- Craft & festival: Brass Astrolabe, Ember Clay Bowl, Ember Beeswax Candle, Golden Windmill Lantern, Emberbrook Legend Stone
+
 **Only here:** a generative audio engine (4 seasonal scores, 9 synthesized instruments, 64 sound effects, weather ambience), a 20-place valley map, a 43-entry field guide, Rosa's 40-card cookbook, grandfather's journal, valley songs, plus greenhouse / seed bank / compost / preserves / errands / trials — press V, G, J, C, K, L in game.
 
 **Generative audio:** 4 seasonal scores (spring C major / summer G major / autumn A minor / winter D dorian), 9 synthesized instruments (Karplus-Strong plucked string, marimba, felt piano, warm bass, string pad, music box, flute, hand drum, brush), day/night and festival arrangements, weather ambience (rain, thunder, wind, stream, dawn chorus, crickets, frogs, owls, bees) and **64 named sound effects** — compressor + generated-impulse reverb + echo, zero audio files (N mutes).
