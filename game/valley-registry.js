@@ -51,6 +51,8 @@
     'Ember Carnelian', 'Golden Sunstone', 'Moon Selenite', 'Copper Azurite', 'Silver Pyrite', 'Lantern Celestite', 'Dawn Rose Quartz', 'Star Lapis', 'Amber Jasper', 'Velvet Obsidian',
     // v77 pottery II
     'Ember Raku Bowl', 'Golden Salt Glaze Jug', 'Moon Tenmoku Cup', 'Copper Shino Plate', 'Silver Ash Vase', 'Lantern Kurinuki Pot', 'Dawn Hakeme Bowl', 'Star Nerikomi Dish', 'Amber Wood Fired Jar', 'Velvet Matte Teapot',
+    // v78 candles II
+    'Ember Taper Candle', 'Golden Pillar Candle', 'Moon Tealight', 'Copper Votive', 'Silver Jar Candle', 'Lantern Floating Candle', 'Dawn Birthday Candle', 'Star Shaped Candle', 'Amber Rolled Candle', 'Velvet Scented Candle',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
