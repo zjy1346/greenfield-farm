@@ -37,7 +37,7 @@
     'font-family:Georgia,serif}',
     '#stat-ribbon span{background:rgba(43,33,24,.82);color:#f3e6c8;',
     'border:1px solid #c9973f;border-radius:999px;padding:3px 10px;',
-    'font-size:12.5px;font-weight:700;letter-spacing:.02em;',
+    'font-size:13.5px;font-weight:700;letter-spacing:.02em;',
     'text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap}',
     '@media(max-width:900px){#stat-ribbon{display:none}}',
   ].join('');
@@ -55,7 +55,7 @@
   // map, cookbook and field guide respectively.
   const shot = new URLSearchParams(location.search).get('shot');
   const panelFor = {
-    farm: null,          // golden-hour terraces, ribbon, skills
+    farm: 'expansion-btn',          // golden-hour terraces, ribbon, skills
     orders: 'map-btn',   // valley map gazetteer
     rain: 'cook-btn',    // Rosa's cookbook
     dusk: 'guide-btn',   // field guide
