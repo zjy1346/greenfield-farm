@@ -1,0 +1,50 @@
+// Emberbrook valley registry (build session, authored).
+// Named valley entities added version by version from v55.
+// Each entry is claimable in the registry panel.
+(function valleyRegistry(){
+  const ENTRIES = [
+    // v55 orchard tools
+    'Ember Ladder','Golden Grafting Wax','Moon Pruning Saw','Copper Tree Tie',
+    'Silver Fruit Picker','Lantern Orchard Lamp','Dawn Blossom Brush',
+    'Star Pollen Duster','Amber Tree Paint','Velvet Fruit Bag',
+  ];
+  const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
+  const btn = document.createElement('button');
+  btn.id = 'registry-btn';
+  btn.textContent = '📜 Valley registry';
+  btn.style.cssText = 'position:fixed;right:18px;bottom:582px;z-index:40;' +
+    'background:#fff8ea;border:1px solid #c9973f;border-radius:999px;' +
+    'padding:8px 14px;font:700 13px Georgia,serif;color:#2b2118;cursor:pointer';
+  document.body.appendChild(btn);
+  const panel = document.createElement('div');
+  panel.style.cssText = 'position:fixed;inset:70px 40px;z-index:60;display:none;' +
+    'background:#fff8ea;border:2px solid #c9973f;border-radius:18px;' +
+    'padding:22px;overflow:auto;font-family:Georgia,serif;color:#2b2118';
+  document.body.appendChild(panel);
+  function render(){
+    let html = '<h2 style="margin:0">📜 Valley registry — ' + ENTRIES.length +
+      ' named entries</h2><p>';
+    for(const item of ENTRIES){
+      const got = claimed[item];
+      html += '<button data-item="' + item + '" style="margin:3px;' +
+        'padding:5px 10px;border-radius:999px;border:1px solid #c9973f;' +
+        'background:' + (got ? '#e7d9b8' : '#fff') +
+        ';font:600 12px Georgia,serif;cursor:pointer">' +
+        (got ? '✓ ' : '') + item + '</button>';
+    }
+    html += '</p><button id="reg-close" style="padding:8px 16px;' +
+      'border-radius:999px;border:1px solid #c9973f;background:#2b2118;' +
+      'color:#f3e6c8;font:700 13px Georgia,serif;cursor:pointer">Close</button>';
+    panel.innerHTML = html;
+    panel.querySelector('#reg-close').onclick = () => panel.style.display = 'none';
+    panel.querySelectorAll('[data-item]').forEach(b => {
+      b.onclick = () => {
+        claimed[b.dataset.item] = 1;
+        localStorage.setItem('emberbrook-registry', JSON.stringify(claimed));
+        render();
+      };
+    });
+  }
+  btn.onclick = () => { render(); panel.style.display = 'block'; };
+  window.EmberRegistry = ENTRIES;
+})();
