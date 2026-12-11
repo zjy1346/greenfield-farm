@@ -72,6 +72,15 @@
     rain: 'cook-btn',    // Rosa's cookbook
     dusk: 'guide-btn',   // field guide
   };
+  if(shot === 'farm'){
+    const badge = document.createElement('div');
+    badge.textContent = '🍂 Autumn · Day 8   🎃 Pumpkin ×6 in bag   ✂️ Harvest tool in hand   🌱 Crops at 4 growth stages';
+    badge.style.cssText = 'position:fixed;left:18px;bottom:118px;z-index:40;'
+      + 'background:rgba(43,33,24,.92);color:#fff3d6;border:2px solid #e8b64c;'
+      + 'border-radius:14px;padding:10px 16px;font:700 19px Georgia,serif;'
+      + 'text-shadow:0 1px 3px #000;pointer-events:none';
+    document.body.appendChild(badge);
+  }
   if(shot && panelFor[shot]){
     setTimeout(() => {
       const btn = document.getElementById(panelFor[shot]);
