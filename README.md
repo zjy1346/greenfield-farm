@@ -60,3 +60,17 @@ MAKEFUN_OUTPUT_DIR=out node main.ts # packages game, screenshots and dossier
 ```
 
 The WebGL rebuild, procedural models, journal and screenshot captures were implemented with Codex from this repository's v32 game. The committed HTML embeds the Three.js MIT license and the font licenses.
+
+## Every system, counted
+
+- **Crops:** 60 varieties, 15 per season, 4 growth stages each, silver/gold/sparkling quality grades, seed pouch, fertilizer, sprinklers, scarecrow vs crows
+- **Land:** 72 terraced beds on a true-3D golden-hour valley, windmill, aqueduct, market stalls, greenhouse with 6 glass beds and 8 greenhouse crops
+- **Progression:** 80 upgrades (36 skills + 36 tool tiers + 8 farm improvements), 12 tools x 3 tiers, 80 deeds, Farm Legend endgame at 5,000G
+- **Kitchen:** 50 recipes, Rosa's 40-card cookbook, preserves pantry with 8 recipes and festival/market pricing
+- **Animals:** 14 species (hens, cows, sheep, goats, pigs, ducks, horses, rabbits, alpacas, donkeys, turkeys, bees, cat Biscuit, dog Pepper), beehives, orchard
+- **People:** 6 villagers (Marta, Rosa, Mayor Plum, Finn, Wren, Tam) with hearts, daily commissions, mailbox letters, grandfather's 20-entry journal
+- **Valley:** 20-place gazetteer map, 43-entry field guide, 8 songs and 20 sayings, seed bank with interest, compost and 5 soil-health tiers, 20 errands, 8 field-guide trials
+- **Collections:** 110 named entries — 24 orchard varieties, 30 river fish, 20 flower beds, 36 valley curios
+- **Events:** 4 seasonal festivals including Lantern Night, market day, morning events, weather with forecast, fishing, daily foraging
+- **Audio:** generative engine, 4 seasonal scores, 9 synthesized instruments, 64 named sound effects, weather ambience, master compressor and generated-impulse reverb, zero audio files
+- **Comfort:** tutorial, help, settings, pause, localStorage autosave, photo mode, camera rotate and zoom
