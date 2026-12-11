@@ -35,6 +35,8 @@
     'Ember Canning Jar', 'Golden Jar Lifter', 'Moon Fermentation Crock', 'Copper Funnel', 'Silver Bubble Remover', 'Lantern Pantry Lamp', 'Dawn Pickling Spice', 'Star Label Sheet', 'Amber Wax Block', 'Velvet Jar Cloth',
     // v69 bee keeping
     'Ember Hive Tool', 'Golden Bee Brush', 'Moon Queen Cage', 'Copper Smoker', 'Silver Hive Frame', 'Lantern Apiary Lamp', 'Dawn Honey Extractor', 'Star Bee Chart', 'Amber Propolis Trap', 'Velvet Bee Veil',
+    // v70 orchard fruit II
+    'Ember Quince', 'Golden Loquat', 'Moon Persimmon', 'Copper Medlar', 'Silver Serviceberry', 'Lantern Jujube', 'Dawn Pawpaw', 'Star Feijoa', 'Amber Tamarillo', 'Velvet Cherimoya',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
