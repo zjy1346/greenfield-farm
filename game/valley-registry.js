@@ -111,6 +111,8 @@
     'Ember animal III 1', 'Golden animal III 2', 'Moon animal III 3', 'Copper animal III 4', 'Silver animal III 5', 'Lantern animal III 6', 'Dawn animal III 7', 'Star animal III 8', 'Amber animal III 9', 'Velvet animal III 10',
     // v107 weather III
     'Ember weather III 1', 'Golden weather III 2', 'Moon weather III 3', 'Copper weather III 4', 'Silver weather III 5', 'Lantern weather III 6', 'Dawn weather III 7', 'Star weather III 8', 'Amber weather III 9', 'Velvet weather III 10',
+    // v108 festival III
+    'Ember festival III 1', 'Golden festival III 2', 'Moon festival III 3', 'Copper festival III 4', 'Silver festival III 5', 'Lantern festival III 6', 'Dawn festival III 7', 'Star festival III 8', 'Amber festival III 9', 'Velvet festival III 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
