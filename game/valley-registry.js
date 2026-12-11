@@ -43,6 +43,8 @@
     'Ember Allium', 'Golden Crocosmia', 'Moon Nicotiana', 'Copper Kniphofia', 'Silver Stachys', 'Lantern Physalis', 'Dawn Nigella', 'Star Scabiosa', 'Amber Monarda', 'Velvet Astrantia',
     // v73 river fish II
     'Ember Bleak', 'Golden Dace', 'Moon Gudgeon', 'Copper Minnow', 'Silver Stickleback', 'Lantern Loach', 'Dawn Bullhead', 'Star Ruffe', 'Amber Zander', 'Velvet Burbot',
+    // v74 valley birds II
+    'Ember Dunnock', 'Golden Yellowhammer', 'Moon Tawny Owl', 'Copper Red Kite', 'Silver Dipper', 'Lantern Nightjar', 'Dawn Skylark', 'Star Raven', 'Amber Buzzard', 'Velvet Goldcrest',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
