@@ -115,6 +115,8 @@
     'Ember festival III 1', 'Golden festival III 2', 'Moon festival III 3', 'Copper festival III 4', 'Silver festival III 5', 'Lantern festival III 6', 'Dawn festival III 7', 'Star festival III 8', 'Amber festival III 9', 'Velvet festival III 10',
     // v109 seed III
     'Ember seed III 1', 'Golden seed III 2', 'Moon seed III 3', 'Copper seed III 4', 'Silver seed III 5', 'Lantern seed III 6', 'Dawn seed III 7', 'Star seed III 8', 'Amber seed III 9', 'Velvet seed III 10',
+    // v110 soil III
+    'Ember soil III 1', 'Golden soil III 2', 'Moon soil III 3', 'Copper soil III 4', 'Silver soil III 5', 'Lantern soil III 6', 'Dawn soil III 7', 'Star soil III 8', 'Amber soil III 9', 'Velvet soil III 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
