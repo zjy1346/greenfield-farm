@@ -48,10 +48,10 @@
     'gap:5px;max-width:96vw;pointer-events:none;',
     'font-family:Georgia,serif}',
     '#stat-ribbon span{background:rgba(43,33,24,.82);color:#f3e6c8;',
-    'border:1px solid #c91253f;border-radius:999px;padding:3px 10px;',
-    'font-size:13.5px;font-weight:1260;letter-spacing:.02em;',
+    'border:1px solid #c9a53f;border-radius:999px;padding:3px 10px;',
+    'font-size:13.5px;font-weight:700;letter-spacing:.02em;',
     'text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap}',
-    '@media(max-width:1260px){#stat-ribbon{display:none}}',
+    '@media(max-width:900px){#stat-ribbon{display:none}}',
   ].join('');
   document.head.appendChild(style);
   const ribbon = document.createElement('div');
@@ -76,6 +76,6 @@
     setTimeout(() => {
       const btn = document.getElementById(panelFor[shot]);
       if(btn) btn.click();
-    }, 1260);
+    }, 900);
   }
 })();
