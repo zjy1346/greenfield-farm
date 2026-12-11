@@ -123,6 +123,8 @@
     'Ember wood III 1', 'Golden wood III 2', 'Moon wood III 3', 'Copper wood III 4', 'Silver wood III 5', 'Lantern wood III 6', 'Dawn wood III 7', 'Star wood III 8', 'Amber wood III 9', 'Velvet wood III 10',
     // v113 textile III
     'Ember textile III 1', 'Golden textile III 2', 'Moon textile III 3', 'Copper textile III 4', 'Silver textile III 5', 'Lantern textile III 6', 'Dawn textile III 7', 'Star textile III 8', 'Amber textile III 9', 'Velvet textile III 10',
+    // v114 preserve III
+    'Ember preserve III 1', 'Golden preserve III 2', 'Moon preserve III 3', 'Copper preserve III 4', 'Silver preserve III 5', 'Lantern preserve III 6', 'Dawn preserve III 7', 'Star preserve III 8', 'Amber preserve III 9', 'Velvet preserve III 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
