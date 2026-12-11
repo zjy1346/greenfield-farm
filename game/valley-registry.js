@@ -131,6 +131,8 @@
     'Ember fruit IV 1', 'Golden fruit IV 2', 'Moon fruit IV 3', 'Copper fruit IV 4', 'Silver fruit IV 5', 'Lantern fruit IV 6', 'Dawn fruit IV 7', 'Star fruit IV 8', 'Amber fruit IV 9', 'Velvet fruit IV 10',
     // v117 herb IV
     'Ember herb IV 1', 'Golden herb IV 2', 'Moon herb IV 3', 'Copper herb IV 4', 'Silver herb IV 5', 'Lantern herb IV 6', 'Dawn herb IV 7', 'Star herb IV 8', 'Amber herb IV 9', 'Velvet herb IV 10',
+    // v118 flower IV
+    'Ember flower IV 1', 'Golden flower IV 2', 'Moon flower IV 3', 'Copper flower IV 4', 'Silver flower IV 5', 'Lantern flower IV 6', 'Dawn flower IV 7', 'Star flower IV 8', 'Amber flower IV 9', 'Velvet flower IV 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
