@@ -97,6 +97,8 @@
     'Ember fish III 1', 'Golden fish III 2', 'Moon fish III 3', 'Copper fish III 4', 'Silver fish III 5', 'Lantern fish III 6', 'Dawn fish III 7', 'Star fish III 8', 'Amber fish III 9', 'Velvet fish III 10',
     // v100 legend II
     'Ember legend II 1', 'Golden legend II 2', 'Moon legend II 3', 'Copper legend II 4', 'Silver legend II 5', 'Lantern legend II 6', 'Dawn legend II 7', 'Star legend II 8', 'Amber legend II 9', 'Velvet legend II 10',
+    // v101 orchard IV
+    'Ember orchard IV 1', 'Golden orchard IV 2', 'Moon orchard IV 3', 'Copper orchard IV 4', 'Silver orchard IV 5', 'Lantern orchard IV 6', 'Dawn orchard IV 7', 'Star orchard IV 8', 'Amber orchard IV 9', 'Velvet orchard IV 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
