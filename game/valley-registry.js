@@ -79,6 +79,8 @@
     'Ember soil II 1', 'Golden soil II 2', 'Moon soil II 3', 'Copper soil II 4', 'Silver soil II 5', 'Lantern soil II 6', 'Dawn soil II 7', 'Star soil II 8', 'Amber soil II 9', 'Velvet soil II 10',
     // v91 water II
     'Ember water II 1', 'Golden water II 2', 'Moon water II 3', 'Copper water II 4', 'Silver water II 5', 'Lantern water II 6', 'Dawn water II 7', 'Star water II 8', 'Amber water II 9', 'Velvet water II 10',
+    // v92 wood II
+    'Ember wood II 1', 'Golden wood II 2', 'Moon wood II 3', 'Copper wood II 4', 'Silver wood II 5', 'Lantern wood II 6', 'Dawn wood II 7', 'Star wood II 8', 'Amber wood II 9', 'Velvet wood II 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
