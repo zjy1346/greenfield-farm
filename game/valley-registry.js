@@ -55,6 +55,8 @@
     'Ember Taper Candle', 'Golden Pillar Candle', 'Moon Tealight', 'Copper Votive', 'Silver Jar Candle', 'Lantern Floating Candle', 'Dawn Birthday Candle', 'Star Shaped Candle', 'Amber Rolled Candle', 'Velvet Scented Candle',
     // v79 baked goods II
     'Ember Fruit Tart', 'Golden Eccles Cake', 'Moon Bakewell Tart', 'Copper Parkin', 'Silver Madeira Cake', 'Lantern Simnel Cake', 'Dawn Chelsea Bun', 'Star Bath Bun', 'Amber Lardy Cake', 'Velvet Battenberg',
+    // v80 valley legends
+    'Emberbrook Legend Stone', 'Golden Terrace Crown', 'Moon Aqueduct Key', 'Copper Windmill Gear', 'Silver Lantern Heart', 'Lantern Night Star', 'Dawn Harvest Horn', 'Star Valley Seal', 'Amber Legend Ribbon', 'Velvet Legend Cloak',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
