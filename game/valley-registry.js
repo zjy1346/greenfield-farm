@@ -23,6 +23,8 @@
     'Ember Festival Flag', 'Golden Bunting', 'Moon Paper Fan', 'Copper Drum', 'Silver Bell Garland', 'Lantern Festival Mask', 'Dawn Ribbon Wand', 'Star Sparkler', 'Amber Confetti Cone', 'Velvet Festival Sash',
     // v63 seed keeping
     'Ember Seed Envelope', 'Golden Seed Sieve', 'Moon Germination Tray', 'Copper Seed Label', 'Silver Seed Vault Key', 'Lantern Seed Lamp', 'Dawn Sprout Jar', 'Star Seed Chart', 'Amber Desiccant Pack', 'Velvet Seed Pouch',
+    // v64 soil tools
+    'Ember Soil Probe', 'Golden Compost Thermometer', 'Moon pH Kit', 'Copper Soil Auger', 'Silver Worm Bin', 'Lantern Compost Lamp', 'Dawn Mulch Fork', 'Star Soil Chart', 'Amber Biochar Bag', 'Velvet Leaf Mold Sack',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
