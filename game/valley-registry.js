@@ -93,6 +93,8 @@
     'Ember herb III 1', 'Golden herb III 2', 'Moon herb III 3', 'Copper herb III 4', 'Silver herb III 5', 'Lantern herb III 6', 'Dawn herb III 7', 'Star herb III 8', 'Amber herb III 9', 'Velvet herb III 10',
     // v98 flower III
     'Ember flower III 1', 'Golden flower III 2', 'Moon flower III 3', 'Copper flower III 4', 'Silver flower III 5', 'Lantern flower III 6', 'Dawn flower III 7', 'Star flower III 8', 'Amber flower III 9', 'Velvet flower III 10',
+    // v99 fish III
+    'Ember fish III 1', 'Golden fish III 2', 'Moon fish III 3', 'Copper fish III 4', 'Silver fish III 5', 'Lantern fish III 6', 'Dawn fish III 7', 'Star fish III 8', 'Amber fish III 9', 'Velvet fish III 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
