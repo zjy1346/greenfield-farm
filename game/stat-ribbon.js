@@ -24,6 +24,10 @@
     ['🐟', '30 river fish'],
     ['🌸', '20 flower beds'],
     ['🔮', '36 valley curios'],
+    ['🌿', '40 herbs & spices'],
+    ['🧀', '32 valley cheeses'],
+    ['🏮', '28 festival lanterns'],
+    ['✨', '210 collections'],
   ];
   const style = document.createElement('style');
   style.textContent = [
