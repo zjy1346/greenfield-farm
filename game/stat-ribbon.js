@@ -39,7 +39,7 @@
     ['🐦', '40 valley birds'],
     ['🍄', '30 mushrooms'],
     ['💎', '30 gemstones'],
-    ['✨', '620 collections'],
+    ['✨', '630 collections'],
   ];
   const style = document.createElement('style');
   style.textContent = [

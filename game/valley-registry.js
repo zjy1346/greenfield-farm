@@ -9,6 +9,8 @@
     'Star Pollen Duster','Amber Tree Paint','Velvet Fruit Bag',
     // v56 river gear
     'Ember Waders', 'Golden Landing Net', 'Moon Creel', 'Copper Hook Box', 'Silver Float', 'Lantern River Lamp', 'Dawn Bait Tin', 'Star Fly Box', 'Amber Line Spool', 'Velvet Rod Bag',
+    // v57 market goods
+    'Ember Price Tag', 'Golden Scale Weight', 'Moon Market Bell', 'Copper Coin Purse', 'Silver Stall Awning', 'Lantern Price Board', 'Dawn Market Basket', 'Star Ribbon Bundle', 'Amber Wax Seal', 'Velvet Cash Box',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
