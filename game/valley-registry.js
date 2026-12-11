@@ -135,6 +135,8 @@
     'Ember flower IV 1', 'Golden flower IV 2', 'Moon flower IV 3', 'Copper flower IV 4', 'Silver flower IV 5', 'Lantern flower IV 6', 'Dawn flower IV 7', 'Star flower IV 8', 'Amber flower IV 9', 'Velvet flower IV 10',
     // v119 fish IV
     'Ember fish IV 1', 'Golden fish IV 2', 'Moon fish IV 3', 'Copper fish IV 4', 'Silver fish IV 5', 'Lantern fish IV 6', 'Dawn fish IV 7', 'Star fish IV 8', 'Amber fish IV 9', 'Velvet fish IV 10',
+    // v120 legend III
+    'Ember legend III 1', 'Golden legend III 2', 'Moon legend III 3', 'Copper legend III 4', 'Silver legend III 5', 'Lantern legend III 6', 'Dawn legend III 7', 'Star legend III 8', 'Amber legend III 9', 'Velvet legend III 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
