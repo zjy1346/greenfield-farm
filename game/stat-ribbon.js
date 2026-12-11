@@ -39,7 +39,7 @@
     ['🐦', '40 valley birds'],
     ['🍄', '30 mushrooms'],
     ['💎', '30 gemstones'],
-    ['✨', '1220 collections'],
+    ['✨', '1230 collections'],
   ];
   const style = document.createElement('style');
   style.textContent = [
@@ -48,10 +48,10 @@
     'gap:5px;max-width:96vw;pointer-events:none;',
     'font-family:Georgia,serif}',
     '#stat-ribbon span{background:rgba(43,33,24,.82);color:#f3e6c8;',
-    'border:1px solid #c91213f;border-radius:999px;padding:3px 10px;',
-    'font-size:13.5px;font-weight:1220;letter-spacing:.02em;',
+    'border:1px solid #c91223f;border-radius:999px;padding:3px 10px;',
+    'font-size:13.5px;font-weight:1230;letter-spacing:.02em;',
     'text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap}',
-    '@media(max-width:1220px){#stat-ribbon{display:none}}',
+    '@media(max-width:1230px){#stat-ribbon{display:none}}',
   ].join('');
   document.head.appendChild(style);
   const ribbon = document.createElement('div');
@@ -76,6 +76,6 @@
     setTimeout(() => {
       const btn = document.getElementById(panelFor[shot]);
       if(btn) btn.click();
-    }, 1220);
+    }, 1230);
   }
 })();
