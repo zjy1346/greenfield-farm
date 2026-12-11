@@ -7,6 +7,8 @@
     'Ember Ladder','Golden Grafting Wax','Moon Pruning Saw','Copper Tree Tie',
     'Silver Fruit Picker','Lantern Orchard Lamp','Dawn Blossom Brush',
     'Star Pollen Duster','Amber Tree Paint','Velvet Fruit Bag',
+    // v56 river gear
+    'Ember Waders', 'Golden Landing Net', 'Moon Creel', 'Copper Hook Box', 'Silver Float', 'Lantern River Lamp', 'Dawn Bait Tin', 'Star Fly Box', 'Amber Line Spool', 'Velvet Rod Bag',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
