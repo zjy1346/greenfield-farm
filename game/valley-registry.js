@@ -105,6 +105,8 @@
     'Ember market III 1', 'Golden market III 2', 'Moon market III 3', 'Copper market III 4', 'Silver market III 5', 'Lantern market III 6', 'Dawn market III 7', 'Star market III 8', 'Amber market III 9', 'Velvet market III 10',
     // v104 kitchen III
     'Ember kitchen III 1', 'Golden kitchen III 2', 'Moon kitchen III 3', 'Copper kitchen III 4', 'Silver kitchen III 5', 'Lantern kitchen III 6', 'Dawn kitchen III 7', 'Star kitchen III 8', 'Amber kitchen III 9', 'Velvet kitchen III 10',
+    // v105 garden III
+    'Ember garden III 1', 'Golden garden III 2', 'Moon garden III 3', 'Copper garden III 4', 'Silver garden III 5', 'Lantern garden III 6', 'Dawn garden III 7', 'Star garden III 8', 'Amber garden III 9', 'Velvet garden III 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
