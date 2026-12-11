@@ -45,6 +45,8 @@
     'Ember Bleak', 'Golden Dace', 'Moon Gudgeon', 'Copper Minnow', 'Silver Stickleback', 'Lantern Loach', 'Dawn Bullhead', 'Star Ruffe', 'Amber Zander', 'Velvet Burbot',
     // v74 valley birds II
     'Ember Dunnock', 'Golden Yellowhammer', 'Moon Tawny Owl', 'Copper Red Kite', 'Silver Dipper', 'Lantern Nightjar', 'Dawn Skylark', 'Star Raven', 'Amber Buzzard', 'Velvet Goldcrest',
+    // v75 mushrooms II
+    'Ember Blewit', 'Golden Chanterelle', 'Moon Parasol', 'Copper Velvet Shank', 'Silver Cloud Ear', 'Lantern Glow Cap', 'Dawn St George Mushroom', 'Star Earthstar', 'Amber Wood Blewit', 'Velvet Shaggy Parasol',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
