@@ -37,6 +37,8 @@
     'Ember Hive Tool', 'Golden Bee Brush', 'Moon Queen Cage', 'Copper Smoker', 'Silver Hive Frame', 'Lantern Apiary Lamp', 'Dawn Honey Extractor', 'Star Bee Chart', 'Amber Propolis Trap', 'Velvet Bee Veil',
     // v70 orchard fruit II
     'Ember Quince', 'Golden Loquat', 'Moon Persimmon', 'Copper Medlar', 'Silver Serviceberry', 'Lantern Jujube', 'Dawn Pawpaw', 'Star Feijoa', 'Amber Tamarillo', 'Velvet Cherimoya',
+    // v71 herb garden II
+    'Ember Borage', 'Golden Calendula', 'Moon Chamomile', 'Copper Comfrey', 'Silver Feverfew', 'Lantern Lemon Balm', 'Dawn Meadowsweet', 'Star Valerian', 'Amber Wormwood', 'Velvet Yarrow',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
