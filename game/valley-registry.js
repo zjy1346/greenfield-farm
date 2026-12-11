@@ -11,6 +11,8 @@
     'Ember Waders', 'Golden Landing Net', 'Moon Creel', 'Copper Hook Box', 'Silver Float', 'Lantern River Lamp', 'Dawn Bait Tin', 'Star Fly Box', 'Amber Line Spool', 'Velvet Rod Bag',
     // v57 market goods
     'Ember Price Tag', 'Golden Scale Weight', 'Moon Market Bell', 'Copper Coin Purse', 'Silver Stall Awning', 'Lantern Price Board', 'Dawn Market Basket', 'Star Ribbon Bundle', 'Amber Wax Seal', 'Velvet Cash Box',
+    // v58 kitchen tools
+    'Ember Rolling Pin', 'Golden Whisk', 'Moon Mixing Bowl', 'Copper Saucepan', 'Silver Ladle', 'Lantern Oven Mitt', 'Dawn Bread Knife', 'Star Cookie Cutter', 'Amber Spice Mortar', 'Velvet Apron String',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
