@@ -81,6 +81,8 @@
     'Ember water II 1', 'Golden water II 2', 'Moon water II 3', 'Copper water II 4', 'Silver water II 5', 'Lantern water II 6', 'Dawn water II 7', 'Star water II 8', 'Amber water II 9', 'Velvet water II 10',
     // v92 wood II
     'Ember wood II 1', 'Golden wood II 2', 'Moon wood II 3', 'Copper wood II 4', 'Silver wood II 5', 'Lantern wood II 6', 'Dawn wood II 7', 'Star wood II 8', 'Amber wood II 9', 'Velvet wood II 10',
+    // v93 textile II
+    'Ember textile II 1', 'Golden textile II 2', 'Moon textile II 3', 'Copper textile II 4', 'Silver textile II 5', 'Lantern textile II 6', 'Dawn textile II 7', 'Star textile II 8', 'Amber textile II 9', 'Velvet textile II 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
