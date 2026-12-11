@@ -36,7 +36,10 @@
     ['🏺', '40 pottery'],
     ['🕯️', '30 candles'],
     ['🧰', '30 craft tools'],
-    ['✨', '500 collections'],
+    ['🐦', '40 valley birds'],
+    ['🍄', '30 mushrooms'],
+    ['💎', '30 gemstones'],
+    ['✨', '600 collections'],
   ];
   const style = document.createElement('style');
   style.textContent = [
