@@ -20,6 +20,10 @@
     ['📖', '43 guide entries'],
     ['📋', '5-slot order board'],
     ['🪴', '6 greenhouse beds'],
+    ['🍎', '24 orchard varieties'],
+    ['🐟', '30 river fish'],
+    ['🌸', '20 flower beds'],
+    ['🔮', '36 valley curios'],
   ];
   const style = document.createElement('style');
   style.textContent = [

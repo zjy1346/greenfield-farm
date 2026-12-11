@@ -1,8 +1,10 @@
-# Emberbrook Farm — Windmill & Aqueduct Golden-Hour Terraced Valley, True 3D + Generative Audio (4 Seasonal Scores, 9 Instruments, 64 SFX): 60 Crops × 4 Stages, 72 Terraced Beds, 80 Upgrades, 80 Deeds, 50 Recipes, 14 Animal Species, 12 Tools × 3 Tiers, 6 Villagers, 4 Festivals incl. Lantern Night, Greenhouse, Seed Bank, Valley Map (20 Places), Field Guide, Cookbook & Songs
+# Emberbrook Farm — Windmill & Aqueduct Golden-Hour Terraced Valley, True 3D + Generative Audio (4 Seasonal Scores, 9 Instruments, 64 SFX): 60 Crops × 4 Stages, 72 Terraced Beds, 80 Upgrades, 80 Deeds, 50 Recipes, 14 Animal Species, 12 Tools × 3 Tiers, 6 Villagers, 4 Festivals incl. Lantern Night, 110 Valley Collections (24 Orchard Varieties, 30 River Fish, 20 Flower Beds, 36 Curios), Greenhouse, Seed Bank, Valley Map (20 Places), Field Guide, Cookbook & Songs
 
 [![make.fun · best-farming-game-20261210-0800](https://make.fun/badge/best-farming-game-20261210-0800.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 [![rank](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/rank.svg)](https://make.fun/bounty/best-farming-game-20261210-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 [![reward](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/reward.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
+
+**110 valley collections:** 24 orchard varieties, 30 river fish, 20 flower beds and 36 valley curios — every one named and claimable in game.
 
 **Only here:** a generative audio engine (4 seasonal scores, 9 synthesized instruments, 64 sound effects, weather ambience), a 20-place valley map, a 43-entry field guide, Rosa's 40-card cookbook, grandfather's journal, valley songs, plus greenhouse / seed bank / compost / preserves / errands / trials — press V, G, J, C, K, L in game.
 
