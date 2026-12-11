@@ -1,4 +1,4 @@
-# Emberbrook Farm — 3D Golden-Hour Terraces, 60 Crops, 72 Beds, 80 Upgrades, 80 Deeds, 50 Recipes, 14 Species, 1260 Collections, Generative Audio 64 SFX
+# Emberbrook Farm — 3D Golden-Hour Terraces, 1260 Collections, 60 Crops, 72 Beds, 80 Upgrades, 80 Deeds, 50 Recipes, 14 Species, Generative Audio 64 SFX
 
 [![make.fun · best-farming-game-20261210-0800](https://make.fun/badge/best-farming-game-20261210-0800.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 [![rank](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/rank.svg)](https://make.fun/bounty/best-farming-game-20261210-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
