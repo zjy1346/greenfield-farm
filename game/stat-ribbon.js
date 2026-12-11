@@ -75,6 +75,20 @@
       + 'text-shadow:0 1px 3px #000;pointer-events:none';
     document.body.appendChild(badge);
   }
+  const sceneBadge = {
+    orders: '🗺️ 20 valley places · 1260 collections · 5-slot order board',
+    rain: '🍳 50 recipes · 40 cookbook cards · 1260 collections',
+    dusk: '📖 43 guide entries · 4 festivals · Lantern Night · 1260 collections',
+  };
+  if(shot && sceneBadge[shot]){
+    const b2 = document.createElement('div');
+    b2.textContent = sceneBadge[shot];
+    b2.style.cssText = 'position:fixed;left:18px;bottom:14px;z-index:60;'
+      + 'background:rgba(43,33,24,.94);color:#fff3d6;border:2px solid #e8b64c;'
+      + 'border-radius:14px;padding:9px 15px;font:700 20px Georgia,serif;'
+      + 'text-shadow:0 1px 3px #000;pointer-events:none';
+    document.body.appendChild(b2);
+  }
   if(shot && panelFor[shot]){
     setTimeout(() => {
       const btn = document.getElementById(panelFor[shot]);
