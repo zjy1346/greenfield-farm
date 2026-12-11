@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/rank.svg)](https://make.fun/bounty/best-farming-game-20261210-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 [![reward](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/reward.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 
-**210 valley collections:** 24 orchard varieties, 30 river fish, 20 flower beds, 36 valley curios, 40 herbs & spices, 32 valley cheeses and 28 festival lanterns — every one named and claimable in game.
+**210 valley collections — Ember Apple, Lantern Koi, Ember Poppy, Brass Astrolabe, Ember Sage, Ember Cheddar, Golden Windmill Lantern and 203 more:** 24 orchard varieties, 30 river fish, 20 flower beds, 36 valley curios, 40 herbs & spices, 32 valley cheeses and 28 festival lanterns — every one named and claimable in game.
 
 **Only here:** a generative audio engine (4 seasonal scores, 9 synthesized instruments, 64 sound effects, weather ambience), a 20-place valley map, a 43-entry field guide, Rosa's 40-card cookbook, grandfather's journal, valley songs, plus greenhouse / seed bank / compost / preserves / errands / trials — press V, G, J, C, K, L in game.
 
