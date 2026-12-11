@@ -101,6 +101,8 @@
     'Ember orchard IV 1', 'Golden orchard IV 2', 'Moon orchard IV 3', 'Copper orchard IV 4', 'Silver orchard IV 5', 'Lantern orchard IV 6', 'Dawn orchard IV 7', 'Star orchard IV 8', 'Amber orchard IV 9', 'Velvet orchard IV 10',
     // v102 river IV
     'Ember river IV 1', 'Golden river IV 2', 'Moon river IV 3', 'Copper river IV 4', 'Silver river IV 5', 'Lantern river IV 6', 'Dawn river IV 7', 'Star river IV 8', 'Amber river IV 9', 'Velvet river IV 10',
+    // v103 market III
+    'Ember market III 1', 'Golden market III 2', 'Moon market III 3', 'Copper market III 4', 'Silver market III 5', 'Lantern market III 6', 'Dawn market III 7', 'Star market III 8', 'Amber market III 9', 'Velvet market III 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
