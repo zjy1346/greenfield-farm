@@ -34,6 +34,8 @@ const farm = {
   villagers: 6,
   festivals: 4,
   orderSlots: 5,
+  collections: 1260,
+  collectionGroups: '600 named collections (orchard, fish, flowers, curios, herbs, cheeses, lanterns, jams, teas, seeds, baked goods, honeys, textiles, pottery, candles, craft tools, birds, mushrooms, gemstones) plus 660 valley registry entries',
   features: [
     'Raycast farm actions, camera rotation and zoom, in-game photo capture',
     'Seasonal crops, quality tiers, foraging, livestock, beehives and orchard',
