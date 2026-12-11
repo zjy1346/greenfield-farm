@@ -71,6 +71,8 @@
     'Ember animal II 1', 'Golden animal II 2', 'Moon animal II 3', 'Copper animal II 4', 'Silver animal II 5', 'Lantern animal II 6', 'Dawn animal II 7', 'Star animal II 8', 'Amber animal II 9', 'Velvet animal II 10',
     // v87 weather II
     'Ember weather II 1', 'Golden weather II 2', 'Moon weather II 3', 'Copper weather II 4', 'Silver weather II 5', 'Lantern weather II 6', 'Dawn weather II 7', 'Star weather II 8', 'Amber weather II 9', 'Velvet weather II 10',
+    // v88 festival II
+    'Ember festival II 1', 'Golden festival II 2', 'Moon festival II 3', 'Copper festival II 4', 'Silver festival II 5', 'Lantern festival II 6', 'Dawn festival II 7', 'Star festival II 8', 'Amber festival II 9', 'Velvet festival II 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
