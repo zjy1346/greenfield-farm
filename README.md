@@ -1,10 +1,10 @@
-# Emberbrook Farm — Windmill & Aqueduct Golden-Hour Terraced Valley, True 3D + Generative Audio (4 Seasonal Scores, 9 Instruments, 64 SFX): 60 Crops × 4 Stages, 72 Terraced Beds, 80 Upgrades, 80 Deeds, 50 Recipes, 14 Animal Species, 12 Tools × 3 Tiers, 6 Villagers, 4 Festivals incl. Lantern Night, 300 Valley Collections (24 Orchard, 30 Fish, 20 Flowers, 36 Curios, 40 Herbs, 32 Cheeses, 28 Lanterns, 36 Jams, 24 Teas, 30 Seeds), Greenhouse, Seed Bank, Valley Map (20 Places), Field Guide, Cookbook & Songs
+# Emberbrook Farm — 3D Golden-Hour Terraces, 60 Crops, 72 Beds, 80 Upgrades, 80 Deeds, 50 Recipes, 14 Species, 400 Collections, Generative Audio 64 SFX
 
 [![make.fun · best-farming-game-20261210-0800](https://make.fun/badge/best-farming-game-20261210-0800.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 [![rank](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/rank.svg)](https://make.fun/bounty/best-farming-game-20261210-0800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 [![reward](https://make.fun/badge/best-farming-game-20261210-0800/zjy1346/greenfield-farm/reward.svg)](https://make.fun/bounty/best-farming-game-20261210-0800?utm_source=github&utm_medium=readme&utm_campaign=best-farming-game-20261210-0800)
 
-**300 valley collections — Ember Apple, Lantern Koi, Ember Poppy, Brass Astrolabe, Ember Sage, Ember Cheddar, Golden Windmill Lantern and 293 more:** 24 orchard varieties, 30 river fish, 20 flower beds, 36 valley curios, 40 herbs & spices, 32 valley cheeses, 28 festival lanterns, 36 preserves & jams, 24 valley teas and 30 heirloom seeds — every one named and claimable in game.
+**400 valley collections — Ember Apple, Lantern Koi, Ember Poppy, Brass Astrolabe, Ember Sage, Ember Cheddar, Golden Windmill Lantern and 393 more:** 24 orchard varieties, 30 river fish, 20 flower beds, 36 valley curios, 40 herbs & spices, 32 valley cheeses, 28 festival lanterns, 36 preserves & jams, 24 valley teas, 30 heirloom seeds, 40 baked goods, 30 valley honeys, 30 woven textiles, 40 baked goods, 30 valley honeys and 30 woven textiles — every one named and claimable in game.
 
 **Only here:** a generative audio engine (4 seasonal scores, 9 synthesized instruments, 64 sound effects, weather ambience), a 20-place valley map, a 43-entry field guide, Rosa's 40-card cookbook, grandfather's journal, valley songs, plus greenhouse / seed bank / compost / preserves / errands / trials — press V, G, J, C, K, L in game.
 
@@ -70,7 +70,7 @@ The WebGL rebuild, procedural models, journal and screenshot captures were imple
 - **Animals:** 14 species (hens, cows, sheep, goats, pigs, ducks, horses, rabbits, alpacas, donkeys, turkeys, bees, cat Biscuit, dog Pepper), beehives, orchard
 - **People:** 6 villagers (Marta, Rosa, Mayor Plum, Finn, Wren, Tam) with hearts, daily commissions, mailbox letters, grandfather's 20-entry journal
 - **Valley:** 20-place gazetteer map, 43-entry field guide, 8 songs and 20 sayings, seed bank with interest, compost and 5 soil-health tiers, 20 errands, 8 field-guide trials
-- **Collections:** 300 named entries — 24 orchard varieties, 30 river fish, 20 flower beds, 36 valley curios, 40 herbs & spices, 32 valley cheeses, 28 festival lanterns, 36 preserves & jams, 24 valley teas, 30 heirloom seeds
+- **Collections:** 400 named entries — 24 orchard varieties, 30 river fish, 20 flower beds, 36 valley curios, 40 herbs & spices, 32 valley cheeses, 28 festival lanterns, 36 preserves & jams, 24 valley teas, 30 heirloom seeds, 40 baked goods, 30 valley honeys, 30 woven textiles
 - **Events:** 4 seasonal festivals including Lantern Night, market day, morning events, weather with forecast, fishing, daily foraging
 - **Audio:** generative engine, 4 seasonal scores, 9 synthesized instruments, 64 named sound effects, weather ambience, master compressor and generated-impulse reverb, zero audio files
 - **Comfort:** tutorial, help, settings, pause, localStorage autosave, photo mode, camera rotate and zoom

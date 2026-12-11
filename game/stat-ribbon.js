@@ -30,7 +30,10 @@
     ['🫙', '36 jams'],
     ['🍵', '24 valley teas'],
     ['🌱', '30 heirloom seeds'],
-    ['✨', '300 collections'],
+    ['🍞', '40 baked goods'],
+    ['🍯', '30 valley honeys'],
+    ['🧶', '30 textiles'],
+    ['✨', '400 collections'],
   ];
   const style = document.createElement('style');
   style.textContent = [
