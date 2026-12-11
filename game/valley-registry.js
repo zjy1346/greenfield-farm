@@ -15,6 +15,8 @@
     'Ember Rolling Pin', 'Golden Whisk', 'Moon Mixing Bowl', 'Copper Saucepan', 'Silver Ladle', 'Lantern Oven Mitt', 'Dawn Bread Knife', 'Star Cookie Cutter', 'Amber Spice Mortar', 'Velvet Apron String',
     // v59 garden decor
     'Ember Garden Gnome', 'Golden Sundial', 'Moon Bird Bath', 'Copper Wind Spinner', 'Silver Rain Chain', 'Lantern Garden Arch', 'Dawn Stepping Stone', 'Star Mosaic Tile', 'Amber Terracotta Frog', 'Velvet Moss Bench',
+    // v60 animal care
+    'Ember Hoof Pick', 'Golden Curry Comb', 'Moon Stable Blanket', 'Copper Feed Bucket', 'Silver Egg Basket', 'Lantern Barn Lamp', 'Dawn Milk Pail', 'Star Bridle Charm', 'Amber Salt Lick', 'Velvet Lead Rope',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
