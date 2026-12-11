@@ -127,6 +127,8 @@
     'Ember preserve III 1', 'Golden preserve III 2', 'Moon preserve III 3', 'Copper preserve III 4', 'Silver preserve III 5', 'Lantern preserve III 6', 'Dawn preserve III 7', 'Star preserve III 8', 'Amber preserve III 9', 'Velvet preserve III 10',
     // v115 bee III
     'Ember bee III 1', 'Golden bee III 2', 'Moon bee III 3', 'Copper bee III 4', 'Silver bee III 5', 'Lantern bee III 6', 'Dawn bee III 7', 'Star bee III 8', 'Amber bee III 9', 'Velvet bee III 10',
+    // v116 fruit IV
+    'Ember fruit IV 1', 'Golden fruit IV 2', 'Moon fruit IV 3', 'Copper fruit IV 4', 'Silver fruit IV 5', 'Lantern fruit IV 6', 'Dawn fruit IV 7', 'Star fruit IV 8', 'Amber fruit IV 9', 'Velvet fruit IV 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
