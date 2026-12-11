@@ -85,6 +85,8 @@
     'Ember textile II 1', 'Golden textile II 2', 'Moon textile II 3', 'Copper textile II 4', 'Silver textile II 5', 'Lantern textile II 6', 'Dawn textile II 7', 'Star textile II 8', 'Amber textile II 9', 'Velvet textile II 10',
     // v94 preserve II
     'Ember preserve II 1', 'Golden preserve II 2', 'Moon preserve II 3', 'Copper preserve II 4', 'Silver preserve II 5', 'Lantern preserve II 6', 'Dawn preserve II 7', 'Star preserve II 8', 'Amber preserve II 9', 'Velvet preserve II 10',
+    // v95 bee II
+    'Ember bee II 1', 'Golden bee II 2', 'Moon bee II 3', 'Copper bee II 4', 'Silver bee II 5', 'Lantern bee II 6', 'Dawn bee II 7', 'Star bee II 8', 'Amber bee II 9', 'Velvet bee II 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
