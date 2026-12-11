@@ -49,6 +49,8 @@
     'Ember Blewit', 'Golden Chanterelle', 'Moon Parasol', 'Copper Velvet Shank', 'Silver Cloud Ear', 'Lantern Glow Cap', 'Dawn St George Mushroom', 'Star Earthstar', 'Amber Wood Blewit', 'Velvet Shaggy Parasol',
     // v76 gemstones II
     'Ember Carnelian', 'Golden Sunstone', 'Moon Selenite', 'Copper Azurite', 'Silver Pyrite', 'Lantern Celestite', 'Dawn Rose Quartz', 'Star Lapis', 'Amber Jasper', 'Velvet Obsidian',
+    // v77 pottery II
+    'Ember Raku Bowl', 'Golden Salt Glaze Jug', 'Moon Tenmoku Cup', 'Copper Shino Plate', 'Silver Ash Vase', 'Lantern Kurinuki Pot', 'Dawn Hakeme Bowl', 'Star Nerikomi Dish', 'Amber Wood Fired Jar', 'Velvet Matte Teapot',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
