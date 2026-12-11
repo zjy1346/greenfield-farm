@@ -31,6 +31,8 @@
     'Ember Wood Plane', 'Golden Chisel Set', 'Moon Carving Knife', 'Copper Mallet', 'Silver Wood Rasp', 'Lantern Workshop Lamp', 'Dawn Saw Horse', 'Star Dovetail Jig', 'Amber Beeswax Finish', 'Velvet Sanding Block',
     // v67 textile tools
     'Ember Spinning Wheel', 'Golden Loom Shuttle', 'Moon Drop Spindle', 'Copper Warping Board', 'Silver Heddle', 'Lantern Weaving Lamp', 'Dawn Carding Brush', 'Star Pattern Draft', 'Amber Dye Vat', 'Velvet Bobbin Box',
+    // v68 preserving gear
+    'Ember Canning Jar', 'Golden Jar Lifter', 'Moon Fermentation Crock', 'Copper Funnel', 'Silver Bubble Remover', 'Lantern Pantry Lamp', 'Dawn Pickling Spice', 'Star Label Sheet', 'Amber Wax Block', 'Velvet Jar Cloth',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
