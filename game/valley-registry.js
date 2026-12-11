@@ -109,6 +109,8 @@
     'Ember garden III 1', 'Golden garden III 2', 'Moon garden III 3', 'Copper garden III 4', 'Silver garden III 5', 'Lantern garden III 6', 'Dawn garden III 7', 'Star garden III 8', 'Amber garden III 9', 'Velvet garden III 10',
     // v106 animal III
     'Ember animal III 1', 'Golden animal III 2', 'Moon animal III 3', 'Copper animal III 4', 'Silver animal III 5', 'Lantern animal III 6', 'Dawn animal III 7', 'Star animal III 8', 'Amber animal III 9', 'Velvet animal III 10',
+    // v107 weather III
+    'Ember weather III 1', 'Golden weather III 2', 'Moon weather III 3', 'Copper weather III 4', 'Silver weather III 5', 'Lantern weather III 6', 'Dawn weather III 7', 'Star weather III 8', 'Amber weather III 9', 'Velvet weather III 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
