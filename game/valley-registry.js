@@ -67,6 +67,8 @@
     'Ember kitchen II 1', 'Golden kitchen II 2', 'Moon kitchen II 3', 'Copper kitchen II 4', 'Silver kitchen II 5', 'Lantern kitchen II 6', 'Dawn kitchen II 7', 'Star kitchen II 8', 'Amber kitchen II 9', 'Velvet kitchen II 10',
     // v85 garden II
     'Ember garden II 1', 'Golden garden II 2', 'Moon garden II 3', 'Copper garden II 4', 'Silver garden II 5', 'Lantern garden II 6', 'Dawn garden II 7', 'Star garden II 8', 'Amber garden II 9', 'Velvet garden II 10',
+    // v86 animal II
+    'Ember animal II 1', 'Golden animal II 2', 'Moon animal II 3', 'Copper animal II 4', 'Silver animal II 5', 'Lantern animal II 6', 'Dawn animal II 7', 'Star animal II 8', 'Amber animal II 9', 'Velvet animal II 10',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
