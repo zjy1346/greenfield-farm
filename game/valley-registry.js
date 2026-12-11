@@ -41,6 +41,8 @@
     'Ember Borage', 'Golden Calendula', 'Moon Chamomile', 'Copper Comfrey', 'Silver Feverfew', 'Lantern Lemon Balm', 'Dawn Meadowsweet', 'Star Valerian', 'Amber Wormwood', 'Velvet Yarrow',
     // v72 flower garden II
     'Ember Allium', 'Golden Crocosmia', 'Moon Nicotiana', 'Copper Kniphofia', 'Silver Stachys', 'Lantern Physalis', 'Dawn Nigella', 'Star Scabiosa', 'Amber Monarda', 'Velvet Astrantia',
+    // v73 river fish II
+    'Ember Bleak', 'Golden Dace', 'Moon Gudgeon', 'Copper Minnow', 'Silver Stickleback', 'Lantern Loach', 'Dawn Bullhead', 'Star Ruffe', 'Amber Zander', 'Velvet Burbot',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
