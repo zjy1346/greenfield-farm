@@ -29,6 +29,8 @@
     'Ember Sluice Gate', 'Golden Aqueduct Valve', 'Moon Water Wheel', 'Copper Pipe Joint', 'Silver Sprinkler Head', 'Lantern Canal Lamp', 'Dawn Drip Line', 'Star Flow Meter', 'Amber Rain Barrel', 'Velvet Hose Reel',
     // v66 woodcraft
     'Ember Wood Plane', 'Golden Chisel Set', 'Moon Carving Knife', 'Copper Mallet', 'Silver Wood Rasp', 'Lantern Workshop Lamp', 'Dawn Saw Horse', 'Star Dovetail Jig', 'Amber Beeswax Finish', 'Velvet Sanding Block',
+    // v67 textile tools
+    'Ember Spinning Wheel', 'Golden Loom Shuttle', 'Moon Drop Spindle', 'Copper Warping Board', 'Silver Heddle', 'Lantern Weaving Lamp', 'Dawn Carding Brush', 'Star Pattern Draft', 'Amber Dye Vat', 'Velvet Bobbin Box',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
