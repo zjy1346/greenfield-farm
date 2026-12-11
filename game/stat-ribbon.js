@@ -42,4 +42,20 @@
     .join('');
   document.body.appendChild(ribbon);
   window.EmberStats = STATS;
+  // Screenshot staging: each ?shot= scene opens a different
+  // system face so the four frames cover valley systems,
+  // map, cookbook and field guide respectively.
+  const shot = new URLSearchParams(location.search).get('shot');
+  const panelFor = {
+    farm: null,          // golden-hour terraces, ribbon, skills
+    orders: 'map-btn',   // valley map gazetteer
+    rain: 'cook-btn',    // Rosa's cookbook
+    dusk: 'guide-btn',   // field guide
+  };
+  if(shot && panelFor[shot]){
+    setTimeout(() => {
+      const btn = document.getElementById(panelFor[shot]);
+      if(btn) btn.click();
+    }, 900);
+  }
 })();
