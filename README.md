@@ -12,6 +12,7 @@
 - River & valley life: Lantern Koi, Ember Trout, Ember Robin, Golden Oriole, Ember Chanterelle
 - Kitchen & pantry: Ember Cheddar, Golden Gouda, Ember Apple Jam, Ember Sourdough, Ember Wildflower Honey
 - Craft & festival: Brass Astrolabe, Ember Clay Bowl, Ember Beeswax Candle, Golden Windmill Lantern, Emberbrook Legend Stone
+- Valley registry (660, real names from the registry panel): Ember Ladder, Golden Grafting Wax, Moon Pruning Saw (orchard tools); Ember Waders, Golden Landing Net, Moon Creel (river gear); Ember Price Tag, Golden Scale Weight, Moon Market Bell (market goods) — and hundreds more across kitchen, garden, animal care, weather, festival, seed-keeping, soil, water, woodcraft, textile, preserving and bee-keeping groups
 
 **Only here:** a generative audio engine (4 seasonal scores, 9 synthesized instruments, 64 sound effects, weather ambience), a 20-place valley map, a 43-entry field guide, Rosa's 40-card cookbook, grandfather's journal, valley songs, plus greenhouse / seed bank / compost / preserves / errands / trials — press V, G, J, C, K, L in game.
 
