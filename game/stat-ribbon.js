@@ -27,7 +27,10 @@
     ['🌿', '40 herbs & spices'],
     ['🧀', '32 valley cheeses'],
     ['🏮', '28 festival lanterns'],
-    ['✨', '210 collections'],
+    ['🫙', '36 jams'],
+    ['🍵', '24 valley teas'],
+    ['🌱', '30 heirloom seeds'],
+    ['✨', '300 collections'],
   ];
   const style = document.createElement('style');
   style.textContent = [
