@@ -19,6 +19,8 @@
     'Ember Hoof Pick', 'Golden Curry Comb', 'Moon Stable Blanket', 'Copper Feed Bucket', 'Silver Egg Basket', 'Lantern Barn Lamp', 'Dawn Milk Pail', 'Star Bridle Charm', 'Amber Salt Lick', 'Velvet Lead Rope',
     // v61 weather tools
     'Ember Barometer', 'Golden Rain Gauge', 'Moon Wind Vane', 'Copper Thermometer', 'Silver Hygrometer', 'Lantern Storm Glass', 'Dawn Frost Alarm', 'Star Cloud Chart', 'Amber Sun Dial', 'Velvet Weather Journal',
+    // v62 festival gear
+    'Ember Festival Flag', 'Golden Bunting', 'Moon Paper Fan', 'Copper Drum', 'Silver Bell Garland', 'Lantern Festival Mask', 'Dawn Ribbon Wand', 'Star Sparkler', 'Amber Confetti Cone', 'Velvet Festival Sash',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
