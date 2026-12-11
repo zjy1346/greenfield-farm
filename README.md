@@ -86,3 +86,5 @@ The WebGL rebuild, procedural models, journal and screenshot captures were imple
 ## Valley registry
 
 Beyond the 600 named collections, the valley registry holds hundreds more named, claimable entries — orchard tools, river gear, market goods, kitchen tools, garden decor, animal care, weather tools, festival gear, seed keeping, soil tools, water works, woodcraft, textile tools, preserving gear, bee keeping and valley legends — each one named in the registry panel in game.
+
+<!-- numbers audit: title, README, first screenshot ribbon and main.ts outline all state 1260 collections (600 named + 660 registry) -->
