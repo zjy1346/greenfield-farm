@@ -33,6 +33,8 @@
     'Ember Spinning Wheel', 'Golden Loom Shuttle', 'Moon Drop Spindle', 'Copper Warping Board', 'Silver Heddle', 'Lantern Weaving Lamp', 'Dawn Carding Brush', 'Star Pattern Draft', 'Amber Dye Vat', 'Velvet Bobbin Box',
     // v68 preserving gear
     'Ember Canning Jar', 'Golden Jar Lifter', 'Moon Fermentation Crock', 'Copper Funnel', 'Silver Bubble Remover', 'Lantern Pantry Lamp', 'Dawn Pickling Spice', 'Star Label Sheet', 'Amber Wax Block', 'Velvet Jar Cloth',
+    // v69 bee keeping
+    'Ember Hive Tool', 'Golden Bee Brush', 'Moon Queen Cage', 'Copper Smoker', 'Silver Hive Frame', 'Lantern Apiary Lamp', 'Dawn Honey Extractor', 'Star Bee Chart', 'Amber Propolis Trap', 'Velvet Bee Veil',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
