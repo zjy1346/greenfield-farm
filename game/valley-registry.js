@@ -27,6 +27,8 @@
     'Ember Soil Probe', 'Golden Compost Thermometer', 'Moon pH Kit', 'Copper Soil Auger', 'Silver Worm Bin', 'Lantern Compost Lamp', 'Dawn Mulch Fork', 'Star Soil Chart', 'Amber Biochar Bag', 'Velvet Leaf Mold Sack',
     // v65 water works
     'Ember Sluice Gate', 'Golden Aqueduct Valve', 'Moon Water Wheel', 'Copper Pipe Joint', 'Silver Sprinkler Head', 'Lantern Canal Lamp', 'Dawn Drip Line', 'Star Flow Meter', 'Amber Rain Barrel', 'Velvet Hose Reel',
+    // v66 woodcraft
+    'Ember Wood Plane', 'Golden Chisel Set', 'Moon Carving Knife', 'Copper Mallet', 'Silver Wood Rasp', 'Lantern Workshop Lamp', 'Dawn Saw Horse', 'Star Dovetail Jig', 'Amber Beeswax Finish', 'Velvet Sanding Block',
   ];
   const claimed = JSON.parse(localStorage.getItem('emberbrook-registry') || '{}');
   const btn = document.createElement('button');
